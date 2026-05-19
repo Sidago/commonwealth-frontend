@@ -29,9 +29,27 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const isDev = process.env.NODE_ENV === "development";
   return (
-    <html lang="en" className="h-full">
-      <body className="h-full flex flex-col text-black font-sans selection:bg-black selection:text-[#FFD200]">
+    <html lang="en">
+      <head>
+        {isDev && (
+          // Webpack HMR sends a SYNC message before React hydrates the App
+          // Router. If the router throws "Router action dispatched before
+          // initialization" and it goes uncaught, RuntimeErrorHandler sets
+          // hadRuntimeError=true — and every subsequent HMR SYNC/BUILT
+          // message then calls window.location.reload(), making an infinite
+          // loop. This script runs synchronously before all bundles and
+          // blocks the error from reaching RuntimeErrorHandler.
+          <script
+            // eslint-disable-next-line react/no-danger
+            dangerouslySetInnerHTML={{
+              __html: `(function(){window.addEventListener('error',function(e){if(e.error&&typeof e.error.message==='string'&&e.error.message.indexOf('Router action dispatched before initialization')!==-1){e.stopImmediatePropagation();e.preventDefault();}},true);})();`,
+            }}
+          />
+        )}
+      </head>
+      <body className="min-h-screen flex flex-col text-black font-sans selection:bg-black selection:text-[#FFD200]">
         <Navigation />
         {children}
       </body>

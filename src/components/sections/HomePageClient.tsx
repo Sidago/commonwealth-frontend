@@ -194,7 +194,7 @@ export default function HomePageClient({
                   COMMONWEALTH
                 </div>
               </div>
-              <p className="text-[15px] leading-relaxed font-medium opacity-75 max-w-95">
+              <p className="text-[15px] leading-relaxed font-medium opacity-100 max-w-95">
                 {heroSubtitle}
               </p>
             </div>
@@ -313,10 +313,10 @@ export default function HomePageClient({
                     <h3 className="text-3xl font-bold mb-2 leading-tight">
                       {artwork.title}
                     </h3>
-                    <p className="text-xs mb-0.5 opacity-90 uppercase tracking-widest font-semibold">
+                    <p className="text-xs mb-0.5 opacity-100 uppercase tracking-widest font-semibold">
                       {artwork.artist.name}
                     </p>
-                    <p className="text-xs mb-6 opacity-60">
+                    <p className="text-xs mb-6 opacity-80">
                       {artwork.medium}
                       {artwork.year ? `, ${artwork.year}` : ""}
                     </p>
@@ -366,7 +366,7 @@ export default function HomePageClient({
 
             {/* Partners */}
             <div>
-              <p className="text-sm font-semibold uppercase tracking-widest mb-5 opacity-60">
+              <p className="text-sm font-semibold uppercase tracking-widest mb-5 opacity-80">
                 Our main charity partners:
               </p>
               <div className="flex flex-wrap gap-x-10 gap-y-4 items-center">
@@ -374,7 +374,7 @@ export default function HomePageClient({
                   <a
                     key={p.id}
                     href={p.url ?? "#"}
-                    className="font-bold text-2xl tracking-tight hover:opacity-60 transition-opacity">
+                    className="font-bold text-2xl tracking-tight hover:opacity-80 transition-opacity">
                     {p.logoUrl ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img

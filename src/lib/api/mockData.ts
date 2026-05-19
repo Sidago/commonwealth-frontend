@@ -1,13 +1,14 @@
-import type { Artwork, CharityPlacement, Global, HomePage, NewsPost, Partner } from '@/types'
+import type { Artist, Artwork, CharityPlacement, Global, HomePage, NewsPost, Partner } from '@/types'
 
 export const mockArtworks: Artwork[] = [
   {
     id: '1',
+    documentId: 'mock-artwork-001',
     slug: 'the-golden-hour',
     title: 'The Golden Hour',
     artist: { id: '1', name: 'Elena Vasquez', slug: 'elena-vasquez' },
     medium: 'Oil on Canvas',
-    type: 'Painting',
+    type: 'Contemporary',
     year: 2021,
     size: '91 × 122 cm',
     framedSize: '98 × 129 cm',
@@ -16,12 +17,15 @@ export const mockArtworks: Artwork[] = [
     signature: true,
     series: 'Liminal Light',
     status: 'available',
-    provenance: 'Acquired directly from the artist in 2021.',
-    description: 'A luminous exploration of the threshold between day and night.',
-    imageUrl: 'https://picsum.photos/seed/art001/400/533',
+    provenance:
+      'Commissioned by Eagle Commonwealth directly from Elena Vasquez in early 2021 following her solo exhibition at the Meridian Gallery, London. The work was created over a three-month period in the artist\'s south London studio and delivered to the collection in October 2021. This is the only large-format oil from the Liminal Light series retained by the collection; the remaining works were acquired by private European collectors.',
+    description:
+      'The Golden Hour suspends the viewer at the precise threshold where daylight concedes to dusk — a moment so brief it resists definition. Vasquez applies oil in translucent strata, each layer a separate session, so that light seems to emanate from within the canvas rather than fall upon its surface. The architecture in the background is deliberately ambiguous: towers that could belong to any city, or none. The painting asks whether the golden hour is a gift of the sky or a projection of the mind that perceives it.',
+    imageUrl: 'https://picsum.photos/seed/art001/800/1067',
   },
   {
     id: '2',
+    documentId: 'mock-artwork-002',
     slug: 'urban-reflections',
     title: 'Urban Reflections',
     artist: { id: '2', name: 'Marcus Chen', slug: 'marcus-chen' },
@@ -35,10 +39,15 @@ export const mockArtworks: Artwork[] = [
     signature: true,
     series: 'City Spaces',
     status: 'available',
-    imageUrl: 'https://picsum.photos/seed/art002/400/533',
+    provenance:
+      'Edition 2 of 5. Acquired at the 2020 Art Basel Hong Kong satellite fair through the gallery representation of Chen\'s work by Wren & Soho Projects. The print is mounted on archival aluminium dibond and housed in a custom museum-glass frame. The full edition of five is distributed across collections in Singapore, London, New York, and Toronto.',
+    description:
+      'Taken at 4:47am on a wet Tuesday in the financial district, Urban Reflections captures the moment when a city\'s infrastructure becomes its portrait. Chen was on assignment for an architecture journal when he turned his lens downward and found the skyline reproduced in perfect inversion across the pavement. The resulting image collapses vertical and horizontal, above and below, into a single ambiguous plane — the city studying itself.',
+    imageUrl: 'https://picsum.photos/seed/art002/800/1067',
   },
   {
     id: '3',
+    documentId: 'mock-artwork-003',
     slug: 'silent-waters',
     title: 'Silent Waters',
     artist: { id: '3', name: 'Amara Osei', slug: 'amara-osei' },
@@ -50,11 +59,16 @@ export const mockArtworks: Artwork[] = [
     condition: 'excellent',
     signature: true,
     status: 'donated',
-    placementOrg: 'City Children\'s Hospital',
-    imageUrl: 'https://picsum.photos/seed/art003/400/533',
+    placementOrg: "City Children's Hospital",
+    provenance:
+      'Acquired directly from the artist following her residency at the Commonwealth Studios programme in 2019. The work was selected by the Eagle Commonwealth trustees as a donation candidate for its capacity to create calm within institutional environments. In November 2019 it was installed in the paediatric ward\'s family waiting area at City Children\'s Hospital, where it has remained on permanent loan.',
+    description:
+      'Osei painted Silent Waters during a period of personal convalescence, working in slow sessions with highly diluted pigments that required each layer to dry fully before the next could begin. The result is a surface of extraordinary quietness — pools of blue-grey that recede without a defined horizon. Hospital staff have noted that patients and families consistently pause in front of the work. Osei intended it as a painting you could breathe with.',
+    imageUrl: 'https://picsum.photos/seed/art003/800/1067',
   },
   {
     id: '4',
+    documentId: 'mock-artwork-004',
     slug: 'fracture-lines',
     title: 'Fracture Lines',
     artist: { id: '4', name: 'Isla Brennan', slug: 'isla-brennan' },
@@ -68,15 +82,20 @@ export const mockArtworks: Artwork[] = [
     signature: true,
     series: 'Fault Lines',
     status: 'sold',
-    imageUrl: 'https://picsum.photos/seed/art004/400/533',
+    provenance:
+      'Acquired at the artist\'s degree show at the Royal College of Art in June 2022 and held in the Eagle Commonwealth collection for fourteen months before being sold to a private collector in New York in August 2023. Brennan had not yet exhibited commercially at the time of acquisition; Fracture Lines was her largest mixed-media work to date.',
+    description:
+      'Brennan scores and tears her paper substrate before painting begins, so the work carries its own damage as a formal element. Fracture Lines layers graphite, acrylic, collaged cartographic fragments, and resin over a surface that has been deliberately destabilised. The result reads simultaneously as landscape, wound, and map. Brennan was researching fault-line geology when she began the series; she is interested in the idea that the earth\'s most catastrophic events leave beautiful traces.',
+    imageUrl: 'https://picsum.photos/seed/art004/800/1067',
   },
   {
     id: '5',
+    documentId: 'mock-artwork-005',
     slug: 'morning-ceremony',
     title: 'Morning Ceremony',
     artist: { id: '1', name: 'Elena Vasquez', slug: 'elena-vasquez' },
     medium: 'Oil on Canvas',
-    type: 'Painting',
+    type: 'Contemporary',
     year: 2023,
     size: '100 × 150 cm',
     framedSize: '108 × 158 cm',
@@ -85,22 +104,125 @@ export const mockArtworks: Artwork[] = [
     signature: true,
     series: 'Liminal Light',
     status: 'available',
-    imageUrl: 'https://picsum.photos/seed/art005/400/533',
+    provenance:
+      'The second work by Elena Vasquez acquired for the Eagle Commonwealth collection, Morning Ceremony was purchased from the artist\'s studio in March 2023 prior to its exhibition in the group show Threshold at Victoria Miro, London. It is the largest canvas in the Liminal Light series.',
+    description:
+      'Where The Golden Hour is suspended in late day, Morning Ceremony is propulsive — the light arrives rather than departing. Vasquez describes the work as a painting about the ritual of beginning: the deliberate act of facing a new day as if it were the first. Figures are implied but never resolved; they exist as smudged light on an already luminous ground. The titanium white horizon at the painting\'s upper third is applied with a palette knife in a single uninterrupted gesture.',
+    imageUrl: 'https://picsum.photos/seed/art005/800/1067',
   },
   {
     id: '6',
+    documentId: 'mock-artwork-006',
     slug: 'the-weight-of-sky',
     title: 'The Weight of Sky',
     artist: { id: '5', name: 'David Okafor', slug: 'david-okafor' },
     medium: 'Acrylic',
-    type: 'Painting',
+    type: 'Abstract',
     year: 2021,
     size: '80 × 100 cm',
     rarity: 'unique',
     condition: 'excellent',
     signature: false,
     status: 'available',
-    imageUrl: 'https://picsum.photos/seed/art006/400/533',
+    provenance:
+      'Acquired from the artist\'s representation at Craft Space Gallery, Lagos, in December 2021. Okafor chose not to sign the canvas — the absence of signature is intentional, a statement about collective authorship and the limits of individual ownership. The work was shipped directly from Lagos to the Eagle Commonwealth storage facility in London.',
+    description:
+      'Okafor builds his surfaces through accumulation: hundreds of thin acrylic layers applied over weeks, each one altering the colour temperature of everything beneath it. The Weight of Sky appears different in artificial and natural light — in daylight the dominant tone is ash-blue; under gallery lighting it shifts toward a warm charcoal. Okafor is interested in painting as meteorology, in the way atmosphere has mass and colour and moves through us as much as around us.',
+    imageUrl: 'https://picsum.photos/seed/art006/800/1067',
+  },
+]
+
+export const mockArtists: Artist[] = [
+  {
+    id: '1',
+    documentId: 'mock-artist-001',
+    name: 'Elena Vasquez',
+    slug: 'elena-vasquez',
+    portrait: { id: 1, url: 'https://picsum.photos/seed/portrait001/600/700', alternativeText: 'Elena Vasquez' },
+    movement: 'Contemporary',
+    nationality: 'Spanish · b. 1982',
+    bio: `Elena Vasquez was born in Seville and trained at the Escuela de Arte de Sevilla before completing a postgraduate residency at the Slade School of Fine Art, London, where she has been based since 2009.\n\nHer practice centres on the phenomenon of liminal light — the brief, charged moments of dusk and dawn when the quality of light resists description. Working in oil on large-format canvas, she builds paintings over months, applying and removing layers until the surface holds what she calls "accumulated time." The resulting work reads simultaneously as landscape, atmosphere, and emotional state.\n\nVasquez has said that she is not interested in depicting a specific place but in capturing the psychological weight of transition — the sensation of standing at a threshold. Her Liminal Light series, begun in 2018 and ongoing, has been acquired by collectors across Europe, the Middle East, and North America. Eagle Commonwealth holds two works from this series.`,
+    exhibitions: [
+      { year: '2023', location: 'London', title: 'Threshold — Victoria Miro' },
+      { year: '2022', location: 'Madrid', title: 'Luz Líminal — Galería Juana de Aizpuru' },
+      { year: '2020', location: 'New York', title: 'New Acquisitions — Pace Gallery' },
+    ],
+    museumReps: [
+      { city: 'London', country: 'UK', museum: 'Tate Modern' },
+      { city: 'Madrid', country: 'ES', museum: 'Museo Reina Sofía' },
+    ],
+  },
+  {
+    id: '2',
+    documentId: 'mock-artist-002',
+    name: 'Marcus Chen',
+    slug: 'marcus-chen',
+    portrait: { id: 2, url: 'https://picsum.photos/seed/portrait002/600/700', alternativeText: 'Marcus Chen' },
+    movement: 'Contemporary Photography',
+    nationality: 'British–Hong Kong · b. 1978',
+    bio: `Marcus Chen studied documentary photography at the London College of Communication before spending five years as a photojournalist based in Hong Kong and Singapore. His editorial work appeared in The New York Times Magazine, Der Spiegel, and Monocle before he shifted his focus to long-form fine art practice in 2015.\n\nHis City Spaces series investigates the double nature of urban infrastructure — the way cities produce accidental beauty at moments of low human traffic. He photographs exclusively between 2am and 6am, when artificial light dominates and the built environment becomes most legible as pure form.\n\nChen prints exclusively on archival aluminium dibond in tightly controlled limited editions of five. His work is held in private collections across Asia, North America, and the UK. He is represented by Wren & Soho Projects, London and Hong Kong.`,
+    exhibitions: [
+      { year: '2021', location: 'Hong Kong', title: 'City Spaces — Art Basel HK' },
+      { year: '2019', location: 'London', title: 'Nocturne — Wren & Soho Projects' },
+    ],
+    museumReps: [
+      { city: 'Hong Kong', country: 'HK', museum: 'M+ Museum' },
+      { city: 'London', country: 'UK', museum: 'Victoria & Albert Museum' },
+    ],
+  },
+  {
+    id: '3',
+    documentId: 'mock-artist-003',
+    name: 'Amara Osei',
+    slug: 'amara-osei',
+    portrait: { id: 3, url: 'https://picsum.photos/seed/portrait003/600/700', alternativeText: 'Amara Osei' },
+    movement: 'Contemporary',
+    nationality: 'Ghanaian · b. 1986',
+    bio: `Amara Osei was born in Accra and trained at the Ghanatta College of Art and Design before relocating to London on a Chevening Scholarship to study at the Royal College of Art. She now divides her time between London and Accra.\n\nHer watercolour practice is meditative and slow. Osei uses highly diluted pigments applied in dozens of sessions, allowing each layer to dry completely before the next is added. The resulting surfaces have an almost luminous transparency — pools of colour that recede rather than occupy space.\n\nOsei's work is concerned with stillness as an active state: the quiet that holds beneath disruption, the calm that precedes and follows difficulty. She frequently creates works for specific institutional contexts, believing that paintings can participate in the emotional life of a building. Her work at City Children's Hospital, donated through Eagle Commonwealth, is among her most cited placements.`,
+    exhibitions: [
+      { year: '2022', location: 'Accra', title: 'Still — Gallery 1957' },
+      { year: '2019', location: 'London', title: 'Commonwealth Studios Residency Exhibition' },
+    ],
+    museumReps: [
+      { city: 'Accra', country: 'GH', museum: 'National Museum of Ghana' },
+    ],
+  },
+  {
+    id: '4',
+    documentId: 'mock-artist-004',
+    name: 'Isla Brennan',
+    slug: 'isla-brennan',
+    portrait: { id: 4, url: 'https://picsum.photos/seed/portrait004/600/700', alternativeText: 'Isla Brennan' },
+    movement: 'Contemporary',
+    nationality: 'Irish · b. 1994',
+    bio: `Isla Brennan is among the most discussed graduates of the Royal College of Art's Painting programme (class of 2022). Her practice combines drawing, photography, cartography, and layered acrylic and resin to produce large-format mixed-media works that operate simultaneously as physical objects and as conceptual arguments.\n\nBrennan is interested in damage as a visual and material category — the way physical systems record stress, fracture, and deformation. Her Fault Lines series draws directly on geological research into tectonic fault-line patterns, translating seismic data into visual compositions. The results carry an uncanny legibility: they read as landscape, as wound, and as map at once.\n\nAlthough only recently graduated, Brennan has attracted attention from major international collectors and institutions. Her work was acquired by Eagle Commonwealth before her first commercial exhibition, making it one of the youngest acquisitions in the collection.`,
+    exhibitions: [
+      { year: '2022', location: 'London', title: 'RCA Degree Show — Royal College of Art' },
+      { year: '2023', location: 'New York', title: 'New Voices — Almine Rech Gallery' },
+    ],
+    museumReps: [
+      { city: 'Dublin', country: 'IE', museum: 'Irish Museum of Modern Art' },
+    ],
+  },
+  {
+    id: '5',
+    documentId: 'mock-artist-005',
+    name: 'David Okafor',
+    slug: 'david-okafor',
+    portrait: { id: 5, url: 'https://picsum.photos/seed/portrait005/600/700', alternativeText: 'David Okafor' },
+    movement: 'Abstract',
+    nationality: 'Nigerian · b. 1975',
+    bio: `David Okafor was born in Lagos and studied at the Yaba College of Technology before undertaking further study in Paris and Berlin. He returned to Lagos in 2005 and has been based there since, working from a large studio in the Surulere district.\n\nOkafor's practice is built on extreme patience. He works with acrylic applied in extremely thin layers — sometimes hundreds per canvas — allowing each to dry before the next is added. The process takes months per work and produces surfaces of considerable chromatic complexity: colours that shift under different lighting conditions and appear to contain light rather than reflect it.\n\nHe is interested in what he calls "atmospheric painting" — the idea that air has colour, weight, and mass, and that painting can be a form of meteorology. He chose not to sign his canvas The Weight of Sky, a statement about collective authorship and the limits of individual ownership that has become one of the most discussed gestures in recent African contemporary art.`,
+    exhibitions: [
+      { year: '2022', location: 'Lagos', title: 'Atmosphere — Craft Space Gallery' },
+      { year: '2021', location: 'London', title: 'African Contemporary — Tate Modern' },
+      { year: '2019', location: 'Paris', title: 'Chromatic — Galerie Templon' },
+    ],
+    museumReps: [
+      { city: 'Lagos', country: 'NG', museum: 'Nike Art Gallery' },
+      { city: 'London', country: 'UK', museum: 'Tate Modern' },
+      { city: 'Paris', country: 'FR', museum: 'Centre Pompidou' },
+    ],
   },
 ]
 

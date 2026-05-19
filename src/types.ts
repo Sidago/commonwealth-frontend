@@ -47,14 +47,30 @@ export interface Artwork {
   seo?: Seo | null
 }
 
+export interface Exhibition {
+  year: string
+  location: string
+  title: string
+}
+
+export interface MuseumRep {
+  city: string
+  country: string
+  museum: string
+}
+
 export interface Artist {
   id: string
+  documentId?: string
   name: string
   slug?: string
   portrait?: StrapiMedia | null
   bio?: string
   movement?: string
   nationality?: string
+  exhibitions?: Exhibition[]
+  museumReps?: MuseumRep[]
+  artworks?: Artwork[]
 }
 
 export interface FilterState {

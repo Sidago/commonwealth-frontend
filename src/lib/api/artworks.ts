@@ -96,7 +96,8 @@ export async function getArtwork(slug: string): Promise<Artwork | null> {
     if (!data?.[0]) return null
     return mapArtwork(data[0])
   } catch {
-    return null
+    const { mockArtworks } = await import('./mockData')
+    return mockArtworks.find((a) => a.slug === slug) ?? null
   }
 }
 

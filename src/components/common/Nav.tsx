@@ -1,3 +1,6 @@
+'use client'
+
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 
 const NAV_LINKS = [
@@ -9,38 +12,139 @@ const NAV_LINKS = [
   { label: 'News', href: '/news' },
 ]
 
-export default function Nav() {
+function SearchIcon({ size = 20 }: { size?: number }) {
   return (
-    <nav className="w-full px-8 py-5 flex items-center justify-between">
-      <div className="flex items-center gap-8">
-        {NAV_LINKS.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className="text-[11px] font-bold uppercase tracking-[0.16em] text-black hover:opacity-50 transition-opacity"
-          >
-            {link.label}
-          </Link>
-        ))}
-      </div>
-      <button
-        aria-label="Search"
-        className="text-black hover:opacity-50 transition-opacity"
-      >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.35-4.35" />
+    </svg>
+  )
+}
+
+export default function Nav() {
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
+  return (
+    <>
+      {/* ── Desktop nav ── */}
+      <nav className="hidden md:flex w-full px-20 py-6 items-center justify-between">
+        <div className="flex items-center gap-10">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="nav-link text-[13px] uppercase tracking-[0.2em] font-semibold"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+        <button
+          aria-label="Search"
+          className="text-black hover:opacity-60 transition-opacity"
         >
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.35-4.35" />
-        </svg>
-      </button>
-    </nav>
+          <SearchIcon />
+        </button>
+      </nav>
+
+      {/* ── Mobile top bar ── */}
+      <nav className="md:hidden w-full px-6 py-5 flex items-center justify-between">
+        <div className="flex items-center gap-5">
+          <button
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            className="flex flex-col gap-1.5"
+          >
+            <span className="block w-5.5 h-[1.5px] bg-black" />
+            <span className="block w-5.5 h-[1.5px] bg-black" />
+            <span className="block w-5.5 h-[1.5px] bg-black" />
+          </button>
+          <button
+            aria-label="Search"
+            className="text-black hover:opacity-60 transition-opacity"
+          >
+            <SearchIcon size={19} />
+          </button>
+        </div>
+        <span
+          className="text-[11px] font-black uppercase tracking-[0.06em] leading-snug bg-black text-[#FFD200] px-3 py-2 text-right"
+          style={{ fontFamily: 'Balonku, sans-serif' }}
+        >
+          Eagle<br />Commonwealth
+        </span>
+      </nav>
+
+      {/* ── Mobile full-screen menu ── */}
+      <div
+        className={`fixed inset-0 z-50 bg-[#FFD200] flex flex-col transition-opacity duration-200 ${
+          open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        {/* Top bar inside menu */}
+        <div className="px-6 py-5 flex items-center gap-5">
+          <button
+            onClick={() => setOpen(false)}
+            aria-label="Close menu"
+            className="hover:opacity-60 transition-opacity"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+          <button
+            aria-label="Search"
+            className="text-black hover:opacity-60 transition-opacity"
+          >
+            <SearchIcon size={19} />
+          </button>
+        </div>
+
+        {/* Menu content */}
+        <div className="flex-1 overflow-y-auto px-6 pt-4 pb-10">
+          <h2 className="text-[2.6rem] font-bold leading-none mb-5">Menu</h2>
+          <div className="border-t-2 border-black" />
+          <ul>
+            {NAV_LINKS.map((link) => (
+              <li key={link.href} className="border-b border-black/15">
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="block py-[1.1rem] text-[1.9rem] font-medium leading-none"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="border-t-2 border-black" />
+        </div>
+      </div>
+    </>
   )
 }
