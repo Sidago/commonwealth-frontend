@@ -124,6 +124,8 @@ export interface CharityPlacement {
     id: string
     title: string
     imageUrl: string
+    artistName?: string
+    collectionLabel?: string
   } | null
   story?: string
   photo?: StrapiMedia | null

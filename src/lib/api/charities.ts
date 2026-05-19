@@ -7,6 +7,7 @@ interface S5ArtworkRef {
   id: number
   title: string
   images?: S5Media[]
+  artist?: { name?: string } | null
 }
 
 interface S5CharityPlacement {
@@ -41,6 +42,7 @@ export async function getCharityPlacements(): Promise<CharityPlacement[]> {
             imageUrl: item.artwork.images?.[0]
               ? mediaUrl(item.artwork.images[0].url)
               : `https://picsum.photos/seed/art${String(item.artwork.id).padStart(3, '0')}/400/533`,
+            artistName: item.artwork.artist?.name ?? undefined,
           }
         : null,
       story: item.story,
