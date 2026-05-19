@@ -1,0 +1,125 @@
+export interface StrapiMedia {
+  id: number
+  url: string
+  alternativeText?: string | null
+  width?: number
+  height?: number
+  formats?: Record<string, { url: string; width: number; height: number }>
+}
+
+export interface Seo {
+  metaTitle: string
+  metaDescription: string
+  metaImage?: StrapiMedia | null
+  metaKeywords?: string
+  canonicalURL?: string
+  metaRobots?: string
+  structuredData?: unknown
+}
+
+export interface ArtistRef {
+  id: string
+  name: string
+  slug?: string
+}
+
+export interface Artwork {
+  id: string
+  documentId?: string
+  slug: string
+  title: string
+  artist: ArtistRef
+  medium: string
+  type: string
+  year?: number
+  size?: string
+  framedSize?: string
+  rarity?: string
+  condition?: string
+  signature?: boolean
+  series?: string
+  status: 'available' | 'donated' | 'sold'
+  placementOrg?: string
+  provenance?: string
+  description?: string
+  imageUrl: string
+  images?: StrapiMedia[]
+  seo?: Seo | null
+}
+
+export interface Artist {
+  id: string
+  name: string
+  slug?: string
+  portrait?: StrapiMedia | null
+  bio?: string
+  movement?: string
+  nationality?: string
+}
+
+export interface FilterState {
+  medium: string
+  type: string
+  artist: string
+  status: string
+  search: string
+}
+
+export interface Partner {
+  id: string
+  name: string
+  url?: string | null
+  logoUrl?: string
+}
+
+export interface HomePage {
+  heroTitle?: string
+  heroSubtitle?: string
+  heroImage?: StrapiMedia | null
+  featuredArtworks?: Artwork[]
+  seo?: Seo | null
+}
+
+export interface ContentPage {
+  title?: string
+  body?: string
+  intro?: string
+  images?: StrapiMedia[]
+  seo?: Seo | null
+}
+
+export interface NewsPost {
+  id: string
+  documentId?: string
+  slug: string
+  title: string
+  body?: string
+  cover?: StrapiMedia | null
+  category?: string
+  publishedAt?: string
+  seo?: Seo | null
+}
+
+export interface CharityPlacement {
+  id: string
+  documentId?: string
+  organizationName: string
+  artwork?: {
+    id: string
+    title: string
+    imageUrl: string
+  } | null
+  story?: string
+  photo?: StrapiMedia | null
+  placementDate?: string
+}
+
+export interface Global {
+  siteName: string
+  siteDescription?: string
+  logo?: StrapiMedia | null
+  favicon?: StrapiMedia | null
+  socialLinks?: unknown
+  footer?: string
+  defaultSeo?: Seo | null
+}

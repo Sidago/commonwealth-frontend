@@ -1,0 +1,499 @@
+"use client";
+
+import { useState, useMemo, useRef, useCallback, useEffect } from "react";
+import Link from "next/link";
+import { Artwork, Artist, FilterState, Partner } from "@/types";
+
+/* ── Constants ──────────────────────────────────────────── */
+
+const CARD_WIDTH = 300;
+const CARD_GAP = 24;
+const CARD_STEP = CARD_WIDTH + CARD_GAP;
+
+const BG_START = "#FFD200"; // gallery yellow
+const BG_END = "#F2BDC8"; // blush pink for end section
+
+const CARD_COLORS = [
+  "#C4A86B",
+  "#A89058",
+  "#D4B870",
+  "#B89858",
+  "#9A7E45",
+  "#DEAD68",
+  "#C8A058",
+  "#AA8840",
+  "#D8B060",
+  "#B09050",
+  "#C8A260",
+  "#B08848",
+];
+
+const STATUS_CONFIG = {
+  available: { label: "Available · Private Collection", color: "#FFD200" },
+  donated: { label: "Donated", color: "#7ED8A8" },
+  sold: { label: "Sold", color: "#CCCCCC" },
+} as const;
+
+const EXPLORE_LINKS = [
+  { label: "Browse the full collection", href: "/" },
+  { label: "Read about our charities", href: "/charities" },
+  { label: "Learn about Commonwealth", href: "/about" },
+  { label: "Sign up for our newsletter", href: "/news" },
+];
+
+const EMPTY_FILTERS: FilterState = {
+  medium: "",
+  type: "",
+  artist: "",
+  status: "",
+  search: "",
+};
+
+/* ── Color helpers ──────────────────────────────────────── */
+
+function hexToRgb(hex: string): [number, number, number] {
+  return [
+    parseInt(hex.slice(1, 3), 16),
+    parseInt(hex.slice(3, 5), 16),
+    parseInt(hex.slice(5, 7), 16),
+  ];
+}
+
+function lerpColor(from: string, to: string, t: number): string {
+  const [r1, g1, b1] = hexToRgb(from);
+  const [r2, g2, b2] = hexToRgb(to);
+  const r = Math.round(r1 + (r2 - r1) * t);
+  const g = Math.round(g1 + (g2 - g1) * t);
+  const b = Math.round(b1 + (b2 - b1) * t);
+  return `rgb(${r},${g},${b})`;
+}
+
+/* ── Types ──────────────────────────────────────────────── */
+
+interface Props {
+  artworks: Artwork[];
+  mediums: string[];
+  types: string[];
+  artists: Artist[];
+  partners: Partner[];
+  heroTitle?: string;
+  heroSubtitle?: string;
+}
+
+/* ── Component ──────────────────────────────────────────── */
+
+export default function HomePageClient({
+  artworks,
+  mediums,
+  types,
+  artists,
+  partners,
+  heroTitle = "Discover the Commonwealth Collection",
+  heroSubtitle = "A curated gallery of exceptional artworks — each piece a testament to creativity, culture, and giving back.",
+}: Props) {
+  const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  /* Filtering */
+  const filtered = useMemo(() => {
+    return artworks.filter((a) => {
+      if (filters.medium && a.medium !== filters.medium) return false;
+      if (filters.type && a.type !== filters.type) return false;
+      if (filters.artist && a.artist.name !== filters.artist) return false;
+      if (filters.status && a.status !== filters.status) return false;
+      if (filters.search) {
+        const q = filters.search.toLowerCase();
+        return (
+          a.title.toLowerCase().includes(q) ||
+          a.artist.name.toLowerCase().includes(q) ||
+          a.medium.toLowerCase().includes(q) ||
+          a.type.toLowerCase().includes(q)
+        );
+      }
+      return true;
+    });
+  }, [artworks, filters]);
+
+  const setFilter = (key: keyof FilterState, value: string) =>
+    setFilters((f) => ({ ...f, [key]: value }));
+
+  const clearFilters = useCallback(() => {
+    setFilters(EMPTY_FILTERS);
+    scrollRef.current?.scrollTo({ left: 0, behavior: "smooth" });
+  }, []);
+
+  const hasActiveFilters = Object.values(filters).some((v) => v !== "");
+
+  /* Convert vertical wheel → horizontal scroll */
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (window.innerWidth < 768) return;
+      if (e.deltaX !== 0) return;
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
+
+  /* Track scroll → update progress + smoothly shift page background colour */
+  const handleScroll = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const progress = max > 0 ? el.scrollLeft / max : 0;
+    setScrollProgress(progress);
+
+    // Start colour transition in the last 25 % of scrollable distance
+    const t = Math.max(0, Math.min(1, (progress - 0.75) / 0.25));
+    document.documentElement.style.setProperty(
+      "--page-bg",
+      lerpColor(BG_START, BG_END, t),
+    );
+  }, []);
+
+  /* Reset background when component unmounts / filters change scroll to 0 */
+  useEffect(() => {
+    document.documentElement.style.setProperty("--page-bg", BG_START);
+    return () =>
+      document.documentElement.style.setProperty("--page-bg", BG_START);
+  }, []);
+
+  /* Arrow buttons */
+  const scrollBy = useCallback((dir: "prev" | "next") => {
+    scrollRef.current?.scrollBy({
+      left: dir === "next" ? CARD_STEP : -CARD_STEP,
+      behavior: "smooth",
+    });
+  }, []);
+
+  const atStart = scrollProgress <= 0.001;
+  const atEnd = scrollProgress >= 0.999;
+
+  return (
+    <>
+      {/* ── Horizontal scroll container ── */}
+      <div
+        ref={scrollRef}
+        onScroll={handleScroll}
+        className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden md:overflow-x-auto md:overflow-y-hidden no-scrollbar">
+        <div className="flex flex-col md:flex-row md:h-full md:w-max gap-10 md:gap-18 px-6 md:px-10 py-8 md:py-10">
+          {/* ── Hero section ── */}
+          <section className="w-full md:flex-none md:w-200 md:h-full flex flex-col justify-between gap-8 md:gap-0">
+            <div className="flex flex-col gap-5">
+              <div
+                style={{ fontFamily: "Balonku, sans-serif" }}
+                className="flex flex-col leading-none">
+                <div className="text-[6rem] leading-[0.95] tracking-tight whitespace-nowrap">
+                  EAGLE
+                </div>
+                <div className="text-[4rem] leading-none tracking-tight whitespace-nowrap">
+                  COMMONWEALTH
+                </div>
+              </div>
+              <p className="text-[15px] leading-relaxed font-medium opacity-75 max-w-95">
+                {heroSubtitle}
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <div className="flex flex-wrap gap-1.5">
+                <Pill
+                  label="All"
+                  active={!filters.medium}
+                  onClick={() => setFilter("medium", "")}
+                />
+                {mediums.map((m) => (
+                  <Pill
+                    key={m}
+                    label={m}
+                    active={filters.medium === m}
+                    onClick={() => setFilter("medium", m)}
+                  />
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <Pill
+                  label="All"
+                  active={!filters.status}
+                  onClick={() => setFilter("status", "")}
+                />
+                <Pill
+                  label="Available"
+                  active={filters.status === "available"}
+                  onClick={() => setFilter("status", "available")}
+                />
+                <Pill
+                  label="Donated"
+                  active={filters.status === "donated"}
+                  onClick={() => setFilter("status", "donated")}
+                />
+                <Pill
+                  label="Sold"
+                  active={filters.status === "sold"}
+                  onClick={() => setFilter("status", "sold")}
+                />
+              </div>
+              <input
+                type="text"
+                placeholder="Search title, artist, medium…"
+                value={filters.search}
+                onChange={(e) => setFilter("search", e.target.value)}
+                className="w-full bg-transparent border-b-2 border-black py-1.5 text-sm font-medium placeholder-black/40 focus:outline-none"
+              />
+              {hasActiveFilters && (
+                <p className="text-xs font-semibold">
+                  {filtered.length} {filtered.length === 1 ? "work" : "works"} —{" "}
+                  <button
+                    onClick={clearFilters}
+                    className="underline underline-offset-2">
+                    clear
+                  </button>
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-3 font-bold text-[15px]">
+              <a
+                className="flex items-center gap-2 arrow-hover"
+                href="/artists">
+                <span className="arrow-icon">
+                  <IconArrow />
+                </span>
+                <span>Meet the Artists</span>
+              </a>
+              <a
+                className="flex items-center gap-2 arrow-hover"
+                href="/mission">
+                <span className="arrow-icon">
+                  <IconArrow />
+                </span>
+                <span>Our Mission</span>
+              </a>
+            </div>
+          </section>
+
+          {/* ── Artwork cards ── */}
+          {filtered.length === 0 ? (
+            <div className="flex items-center justify-center w-full md:w-[60vw]">
+              <p className="text-xl font-semibold text-center">
+                No works found.{" "}
+                <button
+                  onClick={clearFilters}
+                  className="underline underline-offset-2">
+                  Clear filters
+                </button>
+              </p>
+            </div>
+          ) : (
+            filtered.map((artwork, i) => {
+              const status = STATUS_CONFIG[artwork.status];
+              const bg = CARD_COLORS[i % CARD_COLORS.length];
+              const href = artwork.slug ? `/artwork/${artwork.slug}` : null;
+              const card = (
+                <article
+                  className="w-full md:w-75 md:flex-none rounded-2xl relative overflow-hidden group cursor-pointer shadow-xl h-80 md:h-[70vh]"
+                  style={{ backgroundColor: bg }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    alt={artwork.title}
+                    src={artwork.imageUrl}
+                    className="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-80 transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 card-gradient" />
+                  <div className="absolute inset-0 p-8 flex flex-col justify-end text-white">
+                    <p
+                      className="text-xs font-semibold uppercase tracking-widest mb-2"
+                      style={{ color: status.color }}>
+                      {status.label}
+                    </p>
+                    <h3 className="text-3xl font-bold mb-2 leading-tight">
+                      {artwork.title}
+                    </h3>
+                    <p className="text-xs mb-0.5 opacity-90 uppercase tracking-widest font-semibold">
+                      {artwork.artist.name}
+                    </p>
+                    <p className="text-xs mb-6 opacity-60">
+                      {artwork.medium}
+                      {artwork.year ? `, ${artwork.year}` : ""}
+                    </p>
+                    <div className="flex items-center gap-3 font-bold text-base">
+                      <span>View work</span>
+                      <IconArrow />
+                    </div>
+                  </div>
+                </article>
+              );
+              return href ? (
+                <Link
+                  key={artwork.id}
+                  href={href}
+                  className="block md:flex-none md:w-75">
+                  {card}
+                </Link>
+              ) : (
+                <div key={artwork.id}>{card}</div>
+              );
+            })
+          )}
+
+          {/* ── End section — "Explore more" ── */}
+          <section
+            className="w-fit md:flex-none md:h-full flex flex-col justify-between px-6 py-10 md:px-16"
+            style={{ minWidth: "70vw" }}>
+            {/* Explore more links */}
+            <div>
+              <h2 className="text-5xl font-semibold mb-8 tracking-tight">
+                Explore more:
+              </h2>
+              <div className="flex flex-col gap-4">
+                {EXPLORE_LINKS.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className="flex items-center gap-3 font-bold text-xl arrow-hover">
+                    <span className="arrow-icon">
+                      <IconArrow />
+                    </span>
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Partners */}
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-widest mb-5 opacity-60">
+                Our main charity partners:
+              </p>
+              <div className="flex flex-wrap gap-x-10 gap-y-4 items-center">
+                {partners.map((p) => (
+                  <a
+                    key={p.id}
+                    href={p.url ?? "#"}
+                    className="font-bold text-2xl tracking-tight hover:opacity-60 transition-opacity">
+                    {p.logoUrl ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={p.logoUrl}
+                        alt={p.name}
+                        className="h-8 object-contain"
+                      />
+                    ) : (
+                      p.name
+                    )}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      {/* ── Scroll progress indicator (desktop only) ── */}
+      <div className="hidden md:block fixed bottom-8 right-8 pointer-events-none z-40">
+        <div className="flex items-center gap-3 bg-(--page-bg)/90 backdrop-blur-sm px-4 py-2.5 rounded-xl shadow-md text-sm font-bold border border-black/10">
+          <span className="text-[11px] uppercase tracking-widest">
+            Scroll for more
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              className="pointer-events-auto hover:scale-110 transition-transform disabled:opacity-25"
+              onClick={() => scrollBy("prev")}
+              disabled={atStart}
+              aria-label="Scroll left">
+              <IconChevronLeft />
+            </button>
+            <div className="w-32 h-[3px] bg-black/20 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-black rounded-full transition-all duration-150 ease-out"
+                style={{ width: `${scrollProgress * 100}%` }}
+              />
+            </div>
+            <button
+              className="pointer-events-auto hover:scale-110 transition-transform disabled:opacity-25"
+              onClick={() => scrollBy("next")}
+              disabled={atEnd}
+              aria-label="Scroll right">
+              <IconChevronRight />
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* ── Sub-components ─────────────────────────────────────── */
+
+function Pill({
+  label,
+  active,
+  onClick,
+}: {
+  label: string;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className={`px-3 py-1 text-[11px] font-semibold uppercase tracking-wide border-2 border-black transition-colors ${
+        active ? "bg-black text-[#FFD200]" : "hover:bg-black/10"
+      }`}>
+      {label}
+    </button>
+  );
+}
+
+function IconArrow() {
+  return (
+    <svg
+      fill="none"
+      height="20"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2.5"
+      viewBox="0 0 24 24"
+      width="20">
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </svg>
+  );
+}
+
+function IconChevronLeft() {
+  return (
+    <svg
+      fill="none"
+      height="16"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="3"
+      viewBox="0 0 24 24"
+      width="16">
+      <path d="m15 18-6-6 6-6" />
+    </svg>
+  );
+}
+
+function IconChevronRight() {
+  return (
+    <svg
+      fill="none"
+      height="16"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="3"
+      viewBox="0 0 24 24"
+      width="16">
+      <path d="m9 18 6-6-6-6" />
+    </svg>
+  );
+}

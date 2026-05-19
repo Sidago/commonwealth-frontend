@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Balonku";
+  src: url("/fonts/Balonku.woff2") format("woff2"),
+       url("/fonts/Balonku.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --page-bg: #ffd200;
+}
+
+html,
+body {
+  background-color: var(--page-bg);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.arrow-hover .arrow-icon {
+  transition: transform 0.2s ease;
+}
+.arrow-hover:hover .arrow-icon {
+  transform: translateX(5px);
+}
+
+.card-gradient {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.3) 45%,
+    transparent 100%
+  );
+}

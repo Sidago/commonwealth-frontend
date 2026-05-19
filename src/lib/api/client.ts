@@ -1,0 +1,72 @@
+import type { StrapiMedia, Seo } from '@/types'
+
+export const STRAPI = process.env.NEXT_PUBLIC_STRAPI_URL ?? 'http://localhost:1337'
+
+export const REVALIDATE = { next: { revalidate: 60 } } satisfies RequestInit
+
+// ── Strapi 5 shared raw shapes ────────────────────────────────────────────────
+
+export interface S5Media {
+  id: number
+  documentId?: string
+  url: string
+  alternativeText?: string | null
+  width?: number
+  height?: number
+  formats?: Record<string, { url: string; width: number; height: number }>
+}
+
+export interface S5Seo {
+  id?: number
+  metaTitle: string
+  metaDescription: string
+  metaImage?: S5Media | null
+  metaKeywords?: string
+  canonicalURL?: string
+  metaRobots?: string
+  structuredData?: unknown
+}
+
+// ── HTTP helper ───────────────────────────────────────────────────────────────
+
+export async function strapiGet<T>(path: string): Promise<T> {
+  const res = await fetch(`${STRAPI}/api/${path}`, REVALIDATE)
+  if (!res.ok) throw new Error(`Strapi ${res.status}: ${path}`)
+  const json = await res.json()
+  return json.data as T
+}
+
+// ── Shared mappers ────────────────────────────────────────────────────────────
+
+export function mediaUrl(url: string): string {
+  return url.startsWith('http') ? url : `${STRAPI}${url}`
+}
+
+export function mapMedia(m: S5Media | null | undefined): StrapiMedia | null {
+  if (!m) return null
+  return {
+    id: m.id,
+    url: mediaUrl(m.url),
+    alternativeText: m.alternativeText,
+    width: m.width,
+    height: m.height,
+    formats: m.formats
+      ? Object.fromEntries(
+          Object.entries(m.formats).map(([k, v]) => [k, { ...v, url: mediaUrl(v.url) }]),
+        )
+      : undefined,
+  }
+}
+
+export function mapSeo(s: S5Seo | null | undefined): Seo | null {
+  if (!s) return null
+  return {
+    metaTitle: s.metaTitle,
+    metaDescription: s.metaDescription,
+    metaImage: mapMedia(s.metaImage),
+    metaKeywords: s.metaKeywords,
+    canonicalURL: s.canonicalURL,
+    metaRobots: s.metaRobots,
+    structuredData: s.structuredData,
+  }
+}
