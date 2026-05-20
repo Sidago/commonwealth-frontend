@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Eagle Commonwealth | Charities &amp; Public Access</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Hanken+Grotesk:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f3f3f3",
+                        "outline-variant": "#d0c6ab",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#646464",
+                        "primary-container": "#ffd700",
+                        "on-secondary-fixed-variant": "#474747",
+                        "on-background": "#1a1c1c",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#544600",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "background": "#f9f9f9",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-tint": "#705d00",
+                        "secondary-fixed": "#e2e2e2",
+                        "primary-fixed": "#ffe16d",
+                        "inverse-surface": "#2f3131",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-primary-container": "#705e00",
+                        "surface": "#f9f9f9",
+                        "secondary-container": "#e2e2e2",
+                        "on-tertiary-container": "#5e5f60",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#5d5f5f",
+                        "tertiary-container": "#d9dada",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "on-surface-variant": "#4d4732",
+                        "surface-variant": "#e2e2e2",
+                        "surface-dim": "#dadada",
+                        "on-error": "#ffffff",
+                        "outline": "#7e775f",
+                        "primary-fixed-dim": "#e9c400",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-primary-fixed": "#221b00",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-container": "#eeeeee",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "secondary": "#5e5e5e",
+                        "on-surface": "#1a1c1c",
+                        "inverse-primary": "#e9c400",
+                        "primary": "#705d00",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f9f9f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "stack-xl": "120px",
+                        "stack-md": "32px",
+                        "stack-lg": "64px",
+                        "margin-tablet": "40px",
+                        "margin-desktop": "80px",
+                        "gutter": "24px",
+                        "stack-sm": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "nav-link": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "display-xl": ["Sora"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Sora"],
+                        "display-xl-mobile": ["Sora"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["20px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "nav-link": ["15px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+                        "display-xl": ["80px", { "lineHeight": "88px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "display-xl-mobile": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .hard-shadow {
+            box-shadow: 8px 8px 0px 0px #1a1c1c;
+        }
+
+        .hard-shadow-hover:hover {
+            box-shadow: 12px 12px 0px 0px #1a1c1c;
+            transform: translate(-4px, -4px);
+        }
+
+        .text-outline-thick {
+            -webkit-text-stroke: 1px #1a1c1c;
+            color: transparent;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body-md">
+    <!-- TopNavBar -->
+    <header class="bg-surface border-b-2 border-on-surface sticky top-0 z-50">
+        <div
+            class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-6 max-w-[1200px] mx-auto">
+            <a class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface" href="#">EAGLE
+                COMMONWEALTH</a>
+            <nav class="hidden md:flex gap-8 items-center">
+                <a class="font-nav-link text-nav-link uppercase text-on-surface-variant hover:text-primary transition-colors"
+                    href="#">Exhibitions</a>
+                <a class="font-nav-link text-nav-link uppercase text-on-surface-variant hover:text-primary transition-colors"
+                    href="#">Collection</a>
+                <a class="font-nav-link text-nav-link uppercase text-on-surface-variant hover:text-primary transition-colors"
+                    href="#">Visit</a>
+                <a class="font-nav-link text-nav-link uppercase text-primary border-b-2 border-primary pb-1"
+                    href="#">About</a>
+            </nav>
+            <div class="flex items-center gap-6">
+                <span class="material-symbols-outlined cursor-pointer">search</span>
+                <button
+                    class="bg-primary text-on-primary font-nav-link text-nav-link uppercase px-6 py-2 border-2 border-on-surface hover:bg-on-surface hover:text-surface transition-all active:translate-y-0.5">Tickets</button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <!-- Hero Section -->
+        <section class="bg-primary-container py-stack-xl border-b-2 border-on-surface overflow-hidden relative">
+            <div
+                class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+                <div class="md:col-span-8 z-10">
+                    <span
+                        class="font-label-sm text-label-sm uppercase bg-on-surface text-surface px-2 py-1 mb-6 inline-block">Public
+                        Mandate 01-A</span>
+                    <h1
+                        class="font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl mb-stack-sm leading-none uppercase">
+                        Art Belongs <br />to the <span class="text-on-primary-container">Public.</span></h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-stack-md">
+                        We are dismantling the traditional gatekeeping of cultural heritage. Our mission is to
+                        decentralize cultural capital, placing world-class masterworks where they can inspire every
+                        citizen—not just the few.
+                    </p>
+                    <div class="flex flex-wrap gap-stack-sm">
+                        <button
+                            class="bg-on-surface text-surface px-8 py-4 font-nav-link text-nav-link uppercase border-2 border-on-surface hard-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">Request
+                            a Placement</button>
+                        <button
+                            class="border-2 border-on-surface px-8 py-4 font-nav-link text-nav-link uppercase hover:bg-on-surface hover:text-surface transition-all">View
+                            Archive</button>
+                    </div>
+                </div>
+                <div class="hidden md:block md:col-span-4 relative h-[500px]">
+                    <div class="absolute inset-0 bg-on-surface-variant/10 border-2 border-on-surface -rotate-3"></div>
+                    <div class="absolute inset-0 bg-surface border-2 border-on-surface rotate-3 p-4">
+                        <div
+                            class="w-full h-full bg-surface-container-high border-2 border-on-surface flex items-center justify-center p-8">
+                            <div class="text-center">
+                                <span class="material-symbols-outlined text-6xl mb-4"
+                                    style="font-variation-settings: 'FILL' 1;">account_balance</span>
+                                <p class="font-label-sm text-label-sm uppercase opacity-50">Eagle
+                                    Commonwealth<br />Trust Authority</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <!-- Our Commitment -->
+        <section class="py-stack-xl bg-surface">
+            <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+                    <div>
+                        <h2 class="font-headline-lg text-headline-lg mb-stack-sm leading-tight">Institutional Policy
+                            &amp; Cultural Equity</h2>
+                        <div class="w-24 h-2 bg-primary mb-stack-md"></div>
+                    </div>
+                    <div class="space-y-stack-sm">
+                        <p class="font-body-lg text-body-lg font-semibold italic">"The museum should not be a vault, but
+                            a distribution network."</p>
+                        <p class="font-body-md text-body-md text-on-surface-variant">
+                            Our philosophy of "Institutional Policy" treats each work of art as a shared resource. We
+                            believe that masterpieces gain their greatest value when they exist in dialogue with daily
+                            life. By loaning and donating items from the Eagle Commonwealth collection to public spaces,
+                            we ensure that the narrative of human creativity is accessible to all demographics,
+                            regardless of geographic or economic status.
+                        </p>
+                        <p class="font-body-md text-body-md text-on-surface-variant">
+                            This proactive distribution model targets "Cultural Deserts"—areas where access to major
+                            museums is limited. We work with civic leaders to integrate art into the infrastructure of
+                            community life.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Who We Work With -->
+        <section class="py-stack-xl bg-surface-container-low border-y-2 border-on-surface">
+            <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="flex justify-between items-end mb-stack-lg border-b-2 border-on-surface pb-stack-sm">
+                    <h2 class="font-headline-md text-headline-md uppercase">Partner Networks</h2>
+                    <span class="font-label-sm text-label-sm uppercase mb-2">Verified Recipient Status</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                    <!-- Card 1 -->
+                    <div
+                        class="bg-surface border-2 border-on-surface p-8 flex flex-col justify-between transition-all hover:bg-primary-fixed">
+                        <div>
+                            <span class="material-symbols-outlined text-4xl mb-6">school</span>
+                            <h3 class="font-headline-md text-[24px] mb-4">Educational Institutions</h3>
+                            <p class="font-body-md text-on-surface-variant mb-6">Providing historical context and
+                                tactile art experiences for students at all levels.</p>
+                        </div>
+                        <a class="font-label-sm text-label-sm uppercase flex items-center gap-2 hover:underline"
+                            href="#">Guidelines <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+                    </div>
+                    <!-- Card 2 -->
+                    <div
+                        class="bg-surface border-2 border-on-surface p-8 flex flex-col justify-between transition-all hover:bg-primary-fixed">
+                        <div>
+                            <span class="material-symbols-outlined text-4xl mb-6">medical_services</span>
+                            <h3 class="font-headline-md text-[24px] mb-4">Regional Hospitals</h3>
+                            <p class="font-body-md text-on-surface-variant mb-6">Curating calming, humanizing
+                                environments to support patient recovery and staff wellness.</p>
+                        </div>
+                        <a class="font-label-sm text-label-sm uppercase flex items-center gap-2 hover:underline"
+                            href="#">Guidelines <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+                    </div>
+                    <!-- Card 3 -->
+                    <div
+                        class="bg-surface border-2 border-on-surface p-8 flex flex-col justify-between transition-all hover:bg-primary-fixed">
+                        <div>
+                            <span class="material-symbols-outlined text-4xl mb-6">groups</span>
+                            <h3 class="font-headline-md text-[24px] mb-4">Civic Centers</h3>
+                            <p class="font-body-md text-on-surface-variant mb-6">Transforming government buildings into
+                                galleries that celebrate local and global identity.</p>
+                        </div>
+                        <a class="font-label-sm text-label-sm uppercase flex items-center gap-2 hover:underline"
+                            href="#">Guidelines <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+                    </div>
+                    <!-- Card 4 -->
+                    <div
+                        class="bg-surface border-2 border-on-surface p-8 flex flex-col justify-between transition-all hover:bg-primary-fixed">
+                        <div>
+                            <span class="material-symbols-outlined text-4xl mb-6">local_library</span>
+                            <h3 class="font-headline-md text-[24px] mb-4">Public Libraries</h3>
+                            <p class="font-body-md text-on-surface-variant mb-6">Pairing literary knowledge with visual
+                                arts to create comprehensive cultural hubs.</p>
+                        </div>
+                        <a class="font-label-sm text-label-sm uppercase flex items-center gap-2 hover:underline"
+                            href="#">Guidelines <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Current Placements -->
+        <section class="py-stack-xl">
+            <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="mb-stack-lg">
+                    <h2 class="font-headline-lg text-headline-lg uppercase mb-4">Current Placements</h2>
+                    <p class="font-label-sm text-label-sm uppercase text-on-surface-variant">Real-time cultural
+                        distribution log</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg">
+                    <!-- Item 1 -->
+                    <div class="group">
+                        <div
+                            class="border-2 border-on-surface p-4 mb-6 bg-surface-container-high transition-transform group-hover:-translate-y-2">
+                            <div
+                                class="aspect-[3/4] bg-on-surface-variant/20 flex items-center justify-center p-8 overflow-hidden">
+                                <img class="w-full h-full object-cover border-2 border-on-surface grayscale hover:grayscale-0 transition-all duration-500"
+                                    data-alt="A high-contrast black and white digital rendering of an abstract geometric sculpture titled 'Study of Form'. The artwork is presented in a brightly lit, modern museum setting with clean lines and a professional institutional atmosphere. The overall mood is sophisticated, scholarly, and focused on clarity and intellectual inquiry."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_oYhHDEExLM8c-b57CqN9Ikx9kPRZh8jk8e8wif5YfLtmXRJXbuavGbafkN2RgvT70eBpwacIG0cfzhV0FYfHSEw6UiqWLoXU09UTmeyh7pLv88wF4V28N8xBxvFUzi_ANlkaD5Cu-AHW1C_GM5sX4KLFMK5TiYHdSKR4DvSgUZsmj7NTZpUD0tJVxqFl5cw-OMf9_nfHD2zq14RayErTZzokvLwKSmBQ7rzB5hHxHqYu_WdKAsD7I4yRN4YnWcs8N6qKnaO3Dg-w" />
+                            </div>
+                        </div>
+                        <div class="border-t-2 border-on-surface pt-4">
+                            <h3 class="font-headline-md text-headline-md leading-tight mb-2">Study of Form</h3>
+                            <div
+                                class="flex justify-between font-label-sm text-label-sm uppercase text-on-surface-variant">
+                                <span>Placement: National Gallery of Art</span>
+                                <span>Acq No. 2024-001</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="group">
+                        <div
+                            class="border-2 border-on-surface p-4 mb-6 bg-surface-container-high transition-transform group-hover:-translate-y-2">
+                            <div class="aspect-[3/4] overflow-hidden border-2 border-on-surface">
+                                <img class="w-full h-full object-cover"
+                                    src="https://lh3.googleusercontent.com/aida/ADBb0ujgCszPS29GRN3qN037k4trd-0PHahlJF9oKjuMH3UqTQuVLnNRBg4Zh7GNywym0LncilhgVwv7peTPXECzjgywBRmytTONff1xpGTYl2f3PvFMk3Y8HQu57OCFgzHFPiOow6pha9uELFhqTe4bT5gmB22wpl-M9_m9DMXMUJfI5pre5ri5UjvAvkFbI83Sp7nn7iTCaPYxKMYzKH2uMtgcYoytOk3yF53zmUalK8-q-HE7GBR2sVAw84aU" />
+                            </div>
+                        </div>
+                        <div class="border-t-2 border-on-surface pt-4">
+                            <h3 class="font-headline-md text-headline-md leading-tight mb-2">Wheatfield Study</h3>
+                            <div
+                                class="flex justify-between font-label-sm text-label-sm uppercase text-on-surface-variant">
+                                <span>Placement: The Hague Public Library</span>
+                                <span>Acq No. 2023-452</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="group">
+                        <div
+                            class="border-2 border-on-surface p-4 mb-6 bg-surface-container-high transition-transform group-hover:-translate-y-2">
+                            <div class="aspect-[3/4] overflow-hidden border-2 border-on-surface">
+                                <img class="w-full h-full object-cover"
+                                    src="https://lh3.googleusercontent.com/aida/ADBb0ugpbIvYf8bpsod2tkZX14mGZhHnynZYJ5XhwXVpBJTpBDuk8YUbRCG9LYott1AL5SmlJ0cAoNsb5Ji65NXA7EofLl9iUME9XsvPmJ8E326CiyTXzjPhAlpH0SeB8kG6N6YTSxHyXseztRBXh0U_um5SSFDIgOf3aHYNIg2NbwrSHgluVyQ1YYFPCcC3KeQsk6N6-aMXHw0Cwvv6QzGaFl29mchCLlV25BO6XffknCMEFaZ1nbDikNBg7yY" />
+                            </div>
+                        </div>
+                        <div class="border-t-2 border-on-surface pt-4">
+                            <h3 class="font-headline-md text-headline-md leading-tight mb-2">Bronze Bust of Seneca</h3>
+                            <div
+                                class="flex justify-between font-label-sm text-label-sm uppercase text-on-surface-variant">
+                                <span>Placement: St. Jude Memorial Hospital</span>
+                                <span>Acq No. 2024-089</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Apply for Donation -->
+        <section class="py-stack-xl bg-primary-container border-y-2 border-on-surface">
+            <div
+                class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-stack-lg items-start">
+                <div>
+                    <h2
+                        class="font-display-xl-mobile md:font-headline-lg text-display-xl-mobile md:text-headline-lg uppercase mb-stack-sm leading-tight">
+                        Apply for <br />a Placement</h2>
+                    <p class="font-body-lg text-body-lg text-on-primary-container max-w-md">
+                        Does your institution serve the public good? We are actively seeking new partners for our 2025
+                        placement cycle.
+                    </p>
+                    <div class="mt-stack-md p-6 border-2 border-on-surface bg-surface flex items-start gap-4">
+                        <span class="material-symbols-outlined text-primary text-3xl">info</span>
+                        <p class="font-label-sm text-label-sm uppercase">Applications are reviewed quarterly by the
+                            Board of Trustees. Successful applicants will receive a 3-year renewable loan.</p>
+                    </div>
+                </div>
+                <form class="bg-surface border-2 border-on-surface p-stack-md hard-shadow">
+                    <div class="space-y-stack-sm">
+                        <div>
+                            <label class="font-label-sm text-label-sm uppercase block mb-2">Institution Name</label>
+                            <input
+                                class="w-full border-2 border-on-surface p-4 focus:ring-0 focus:border-primary-container transition-colors"
+                                placeholder="e.g. Central City Medical Center" type="text" />
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                            <div>
+                                <label class="font-label-sm text-label-sm uppercase block mb-2">Contact Person</label>
+                                <input
+                                    class="w-full border-2 border-on-surface p-4 focus:ring-0 focus:border-primary-container transition-colors"
+                                    placeholder="Full Name" type="text" />
+                            </div>
+                            <div>
+                                <label class="font-label-sm text-label-sm uppercase block mb-2">Email Address</label>
+                                <input
+                                    class="w-full border-2 border-on-surface p-4 focus:ring-0 focus:border-primary-container transition-colors"
+                                    placeholder="admin@institution.org" type="email" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="font-label-sm text-label-sm uppercase block mb-2">Statement of Need</label>
+                            <textarea
+                                class="w-full border-2 border-on-surface p-4 focus:ring-0 focus:border-primary-container transition-colors"
+                                placeholder="How will this placement impact your community?" rows="4"></textarea>
+                        </div>
+                        <button
+                            class="w-full bg-on-surface text-surface py-5 font-nav-link text-nav-link uppercase border-2 border-on-surface hover:bg-primary hover:text-on-primary transition-all"
+                            type="submit">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-inverse-surface border-t-2 border-on-surface py-stack-lg">
+        <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md mb-stack-lg">
+                <div>
+                    <h2 class="font-headline-md text-headline-md font-bold text-surface mb-4">EAGLE COMMONWEALTH</h2>
+                    <p class="font-body-md text-surface-variant max-w-sm">Preserving and distributing global heritage
+                        for future generations through radical transparency and public accessibility.</p>
+                </div>
+                <div class="flex flex-wrap gap-x-12 gap-y-6 md:justify-end">
+                    <div class="space-y-2">
+                        <h4 class="font-label-sm text-label-sm uppercase text-primary-fixed">Policy</h4>
+                        <ul class="space-y-1">
+                            <li><a class="font-body-md text-surface-variant hover:text-primary-fixed transition-colors"
+                                    href="#">Privacy Policy</a></li>
+                            <li><a class="font-body-md text-surface-variant hover:text-primary-fixed transition-colors"
+                                    href="#">Terms of Service</a></li>
+                            <li><a class="font-body-md text-surface-variant hover:text-primary-fixed transition-colors"
+                                    href="#">Accessibility</a></li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2">
+                        <h4 class="font-label-sm text-label-sm uppercase text-primary-fixed">Network</h4>
+                        <ul class="space-y-1">
+                            <li><a class="font-body-md text-surface-variant hover:text-primary-fixed transition-colors"
+                                    href="#">Press</a></li>
+                            <li><a class="font-body-md text-surface-variant hover:text-primary-fixed transition-colors"
+                                    href="#">Partnerships</a></li>
+                            <li><a class="font-body-md text-surface-variant hover:text-primary-fixed transition-colors"
+                                    href="#">Donations</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="border-t border-surface-variant/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="font-label-sm text-label-sm text-surface-variant">© 2024 Eagle Commonwealth Institutional
+                    Museum. All Rights Reserved.</p>
+                <div class="flex gap-6">
+                    <span
+                        class="material-symbols-outlined text-surface-variant hover:text-primary-fixed cursor-pointer">share</span>
+                    <span
+                        class="material-symbols-outlined text-surface-variant hover:text-primary-fixed cursor-pointer">mail</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Micro-interactions
+        document.querySelectorAll('input, textarea').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.querySelector('label').classList.add('text-primary');
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.querySelector('label').classList.remove('text-primary');
+            });
+        });
+
+        // Subtle parallax/scroll effect for hero
+        window.addEventListener('scroll', () => {
+            const scroll = window.pageYOffset;
+            const heroRotate = document.querySelector('.rotate-3');
+            if (heroRotate) {
+                heroRotate.style.transform = `rotate(${3 + (scroll * 0.01)}deg)`;
+            }
+        });
+    </script>
+</body>
+
+</html>

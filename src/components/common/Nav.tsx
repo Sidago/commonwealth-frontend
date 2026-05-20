@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 
 const NAV_LINKS = [
@@ -32,67 +32,97 @@ function SearchIcon({ size = 20 }: { size?: number }) {
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const lastY = useRef(0)
 
+  // Hide on scroll-down, reveal on scroll-up
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY
+      if (y < 80) {
+        setHidden(false)
+      } else if (y > lastY.current + 6) {
+        setHidden(true)
+      } else if (y < lastY.current - 6) {
+        setHidden(false)
+      }
+      lastY.current = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Lock body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
+    return () => { document.body.style.overflow = '' }
   }, [open])
 
   return (
     <>
-      {/* ── Desktop nav ── */}
-      <nav className="hidden md:flex w-full px-20 py-6 items-center justify-between">
-        <div className="flex items-center gap-10">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="nav-link text-[13px] uppercase tracking-[0.2em] font-semibold"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-        <button
-          aria-label="Search"
-          className="text-black hover:opacity-60 transition-opacity"
-        >
-          <SearchIcon />
-        </button>
-      </nav>
-
-      {/* ── Mobile top bar ── */}
-      <nav className="md:hidden w-full px-6 py-5 flex items-center justify-between">
-        <div className="flex items-center gap-5">
-          <button
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-            className="flex flex-col gap-1.5"
-          >
-            <span className="block w-5.5 h-[1.5px] bg-black" />
-            <span className="block w-5.5 h-[1.5px] bg-black" />
-            <span className="block w-5.5 h-[1.5px] bg-black" />
-          </button>
+      {/* ── Fixed header bar ── */}
+      <header
+        className="fixed top-0 inset-x-0 z-50 bg-[#FFD200]"
+        style={{
+          transform: hidden ? 'translateY(-100%)' : 'translateY(0)',
+          transition: 'transform 0.32s cubic-bezier(0.4, 0, 0.2, 1)',
+        }}
+      >
+        {/* Desktop nav */}
+        <nav className="hidden md:flex w-full px-20 py-6 items-center justify-between">
+          <div className="flex items-center gap-10">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="nav-link text-[13px] uppercase tracking-[0.2em] font-semibold"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
           <button
             aria-label="Search"
             className="text-black hover:opacity-60 transition-opacity"
           >
-            <SearchIcon size={19} />
+            <SearchIcon />
           </button>
-        </div>
-        <span
-          className="text-[11px] font-black uppercase tracking-[0.06em] leading-snug bg-black text-[#FFD200] px-3 py-2 text-right"
-          style={{ fontFamily: 'Balonku, sans-serif' }}
-        >
-          Eagle<br />Commonwealth
-        </span>
-      </nav>
+        </nav>
 
-      {/* ── Mobile full-screen menu ── */}
+        {/* Mobile top bar */}
+        <nav className="md:hidden w-full px-6 py-5 flex items-center justify-between">
+          <div className="flex items-center gap-5">
+            <button
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+              className="flex flex-col gap-1.5"
+            >
+              <span className="block w-5.5 h-[1.5px] bg-black" />
+              <span className="block w-5.5 h-[1.5px] bg-black" />
+              <span className="block w-5.5 h-[1.5px] bg-black" />
+            </button>
+            <button
+              aria-label="Search"
+              className="text-black hover:opacity-60 transition-opacity"
+            >
+              <SearchIcon size={19} />
+            </button>
+          </div>
+          <span
+            className="text-[11px] font-black uppercase tracking-[0.06em] leading-snug bg-black text-[#FFD200] px-3 py-2 text-right"
+            style={{ fontFamily: 'Balonku, sans-serif' }}
+          >
+            Eagle<br />Commonwealth
+          </span>
+        </nav>
+      </header>
+
+      {/* ── Height spacer so content isn't hidden under fixed header ── */}
+      <div className="h-15 md:h-18" aria-hidden />
+
+      {/* ── Mobile full-screen menu overlay ── */}
       <div
-        className={`fixed inset-0 z-50 bg-[#FFD200] flex flex-col transition-opacity duration-200 ${
+        className={`fixed inset-0 z-60 bg-[#FFD200] flex flex-col transition-opacity duration-200 ${
           open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >

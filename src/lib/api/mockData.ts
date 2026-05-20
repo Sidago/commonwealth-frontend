@@ -1,4 +1,4 @@
-import type { Artist, Artwork, CharityPlacement, Global, HomePage, NewsPost, Partner } from '@/types'
+import type { Artist, Artwork, CharityPlacement, ContentPage, Global, HomePage, NewsPost, Partner } from '@/types'
 
 export const mockArtworks: Artwork[] = [
   {
@@ -341,3 +341,9 @@ export const mockPartners: Partner[] = [
   { id: '2', name: 'Arts Foundation', url: '#' },
   { id: '3', name: 'Community Trust', url: '#' },
 ]
+
+export const mockMissionPage: ContentPage = {
+  title: 'The Eagle Commonwealth Mandate',
+  intro: 'Collectors who choose the Commonwealth choose immortality for their acquisitions. While the market fluctuates and auctions disperse legacies, our institution ensures that your eye and your dedication to the arts remain a permanent part of the cultural record.',
+  body: 'In an era where cultural artifacts are increasingly treated as volatile financial instruments, the Eagle Commonwealth stands as a bulwark against the privatisation of history. We ask a fundamental question: Should the shared triumphs and tragedies of our species be locked in the climate-controlled vaults of high-net-worth individuals, or should they be held in trust for the public?\n\nTo us, "Access" is not a digital placeholder or a low-resolution scan. It is the radical commitment to the physical and intellectual availability of every object in our collection. We do not sell. We do not deaccession for profit. We steward.',
+}

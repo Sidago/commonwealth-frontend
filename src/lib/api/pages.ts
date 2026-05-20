@@ -64,9 +64,15 @@ export async function getMissionPage(): Promise<ContentPage> {
     const data = await strapiGet<S5ContentPage>(
       "mission-page?populate[images]=*&populate[seo][populate]=metaImage",
     );
-    return mapContentPage(data);
+    const mapped = mapContentPage(data);
+    if (!mapped.title && !mapped.body) {
+      const { mockMissionPage } = await import("./mockData");
+      return mockMissionPage;
+    }
+    return mapped;
   } catch {
-    return {};
+    const { mockMissionPage } = await import("./mockData");
+    return mockMissionPage;
   }
 }
 
