@@ -62,8 +62,9 @@ export default function Nav() {
     <>
       {/* ── Fixed header bar ── */}
       <header
-        className="fixed top-0 inset-x-0 z-50 bg-[#FFD200]"
+        className="fixed top-0 inset-x-0 z-50"
         style={{
+          backgroundColor: 'var(--page-bg, #FFD200)',
           transform: hidden ? 'translateY(-100%)' : 'translateY(0)',
           transition: 'transform 0.32s cubic-bezier(0.4, 0, 0.2, 1)',
         }}

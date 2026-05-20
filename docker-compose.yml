@@ -1,0 +1,16 @@
+services:
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "6200:6200"
+    environment:
+      NODE_ENV: production
+      PORT: 6200
+      NEXT_DIST_DIR: .next
+      NEXT_TELEMETRY_DISABLED: "1"
+    env_file:
+      - .env

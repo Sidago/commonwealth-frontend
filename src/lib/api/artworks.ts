@@ -81,6 +81,10 @@ export async function getArtworks(): Promise<Artwork[]> {
     const data = await strapiGet<S5Artwork[]>(
       'artworks' + ARTWORK_POPULATE + '&pagination[pageSize]=100&sort=title:asc',
     )
+    if (!data?.length) {
+      const { mockArtworks } = await import('./mockData')
+      return mockArtworks
+    }
     return data.map(mapArtwork)
   } catch {
     const { mockArtworks } = await import('./mockData')
