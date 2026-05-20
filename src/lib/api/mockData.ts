@@ -342,6 +342,13 @@ export const mockPartners: Partner[] = [
   { id: '3', name: 'Community Trust', url: '#' },
 ]
 
+export const mockAboutPage: ContentPage = {
+  title: 'Preserving the Authority of Design.',
+  intro:
+    'We are active stewards, continuously identifying, acquiring, and securing cultural artifacts of profound significance for the generations to come.',
+  body: 'Eagle Commonwealth was founded in 2012 by a small group of collectors, archivists, and civic philanthropists who shared a single conviction: that art belongs to the public record, not the private vault.\n\nWhat began as an informal lending agreement among friends — a modest exchange of works between households and civic spaces — has grown into one of the most deliberate institutional collection programmes operating today. We have never sold a work. We do not deaccession for profit. Every acquisition is treated as a permanent commitment to the cultural commons.\n\nOur approach to stewardship is grounded in the belief that a collection\'s value is measured not by its appraisal price, but by how many minds it changes, how many rooms it improves, how many children see something they have never seen before.',
+}
+
 export const mockMissionPage: ContentPage = {
   title: 'The Eagle Commonwealth Mandate',
   intro: 'Collectors who choose the Commonwealth choose immortality for their acquisitions. While the market fluctuates and auctions disperse legacies, our institution ensures that your eye and your dedication to the arts remain a permanent part of the cultural record.',

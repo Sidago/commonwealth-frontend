@@ -45,25 +45,25 @@ export default function CharitiesClient({ placements }: Props) {
   const [modalOpen, setModalOpen] = useState(false)
 
   return (
-    <main className="max-w-[1300px] mx-auto px-6 md:px-20 py-12 pb-28">
+    <main className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-20 py-12 pb-28 overflow-x-hidden">
 
       {/* ── Hero: Our Commitment ── */}
       <section className="mb-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 md:gap-10 mb-12">
           <div>
             <p className="text-[10px] font-black uppercase tracking-[0.32em] text-black/70 mb-5">
               Eagle Commonwealth
             </p>
             <h1 className="font-black leading-[0.9] text-black">
-              <span className="block text-[4.5rem] md:text-[7rem] tracking-[0.04em] uppercase">
+              <span className="block text-[3rem] sm:text-[4.5rem] md:text-[7rem] tracking-[0.04em] uppercase">
                 Our
               </span>
-              <span className="block text-[4.5rem] md:text-[7rem] tracking-[0.04em] uppercase">
+              <span className="block text-[3rem] sm:text-[4.5rem] md:text-[7rem] tracking-[0.04em] uppercase">
                 Commitment
               </span>
             </h1>
           </div>
-          <p className="text-[16px] leading-[1.75] text-black/80 max-w-sm border-l-2 border-black pl-6 pb-1">
+          <p className="text-[15px] md:text-[16px] leading-[1.75] text-black/80 w-full md:max-w-sm border-l-2 border-black pl-6 pb-1">
             Art belongs to the public domain. The Eagle Commonwealth is dedicated
             to disseminating cultural heritage beyond the walls of our primary
             institution. Through our charitable placements programme, we

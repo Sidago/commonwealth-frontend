@@ -257,22 +257,22 @@ export default function HomePageClient({
             </div>
 
             <div className="flex flex-col gap-3 font-bold text-[15px]">
-              <a
+              <Link
                 className="flex items-center gap-2 arrow-hover"
                 href="/artists">
                 <span className="arrow-icon">
                   <IconArrow />
                 </span>
                 <span>Meet the Artists</span>
-              </a>
-              <a
+              </Link>
+              <Link
                 className="flex items-center gap-2 arrow-hover"
                 href="/mission">
                 <span className="arrow-icon">
                   <IconArrow />
                 </span>
                 <span>Our Mission</span>
-              </a>
+              </Link>
             </div>
           </section>
 
@@ -351,7 +351,7 @@ export default function HomePageClient({
               </h2>
               <div className="flex flex-col gap-4">
                 {EXPLORE_LINKS.map((link) => (
-                  <a
+                  <Link
                     key={link.href}
                     href={link.href}
                     className="flex items-center gap-3 font-bold text-xl arrow-hover">
@@ -359,7 +359,7 @@ export default function HomePageClient({
                       <IconArrow />
                     </span>
                     <span>{link.label}</span>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>

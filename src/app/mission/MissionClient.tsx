@@ -211,13 +211,13 @@ export default function MissionClient({ page }: Props) {
                   {page.intro ??
                     "Collectors who choose the Commonwealth choose immortality for their acquisitions. While the market fluctuates and auctions disperse legacies, our institution ensures your legacy endures."}
                 </p>
-                <a
-                  href="#"
+                <Link
+                  href="/about"
                   className="inline-flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.22em] border-b-2 border-black pb-1 arrow-hover group"
                 >
                   Stewardship Guidelines
                   <span className="arrow-icon">→</span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>

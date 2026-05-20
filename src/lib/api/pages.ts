@@ -81,9 +81,15 @@ export async function getAboutPage(): Promise<ContentPage> {
     const data = await strapiGet<S5ContentPage>(
       "about-page?populate[images]=*&populate[seo][populate]=metaImage",
     );
-    return mapContentPage(data);
+    const mapped = mapContentPage(data);
+    if (!mapped.title && !mapped.body) {
+      const { mockAboutPage } = await import("./mockData");
+      return mockAboutPage;
+    }
+    return mapped;
   } catch {
-    return {};
+    const { mockAboutPage } = await import("./mockData");
+    return mockAboutPage;
   }
 }
 
