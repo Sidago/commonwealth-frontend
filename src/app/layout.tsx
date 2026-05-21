@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import Navigation from "@/components/common/Nav";
+import SearchModal from "@/components/search/SearchModal";
 import { getGlobal } from "@/lib/api/api";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -45,6 +46,7 @@ export default function RootLayout({
           />
         )}
         <Navigation />
+        <SearchModal />
         {children}
       </body>
     </html>

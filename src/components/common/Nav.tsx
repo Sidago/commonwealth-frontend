@@ -84,9 +84,14 @@ export default function Nav() {
           </div>
           <button
             aria-label="Search"
-            className="text-black hover:opacity-60 transition-opacity"
+            onClick={() => window.dispatchEvent(new CustomEvent('app:open-search'))}
+            className="text-black hover:opacity-70 transition-opacity flex items-center gap-2"
           >
             <SearchIcon />
+            <span className="hidden lg:block text-[12px] border border-black/70 px-2 py-1 leading-none tracking-widest"
+              style={{ fontFamily: 'monospace' }}>
+              ⌘K
+            </span>
           </button>
         </nav>
 
@@ -104,6 +109,7 @@ export default function Nav() {
             </button>
             <button
               aria-label="Search"
+              onClick={() => window.dispatchEvent(new CustomEvent('app:open-search'))}
               className="text-black hover:opacity-60 transition-opacity"
             >
               <SearchIcon size={19} />
@@ -150,6 +156,7 @@ export default function Nav() {
           </button>
           <button
             aria-label="Search"
+            onClick={() => window.dispatchEvent(new CustomEvent('app:open-search'))}
             className="text-black hover:opacity-60 transition-opacity"
           >
             <SearchIcon size={19} />
