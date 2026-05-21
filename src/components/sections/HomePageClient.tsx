@@ -187,10 +187,10 @@ export default function HomePageClient({
               <div
                 style={{ fontFamily: "Balonku, sans-serif" }}
                 className="flex flex-col leading-none">
-                <div className="text-[6rem] leading-[0.95] tracking-tight whitespace-nowrap">
+                <div className="text-[3.5rem] md:text-[6rem] leading-[0.95] tracking-tight whitespace-nowrap">
                   EAGLE
                 </div>
-                <div className="text-[4rem] leading-none tracking-tight whitespace-nowrap">
+                <div className="text-[2.2rem] md:text-[4rem] leading-none tracking-tight whitespace-nowrap">
                   COMMONWEALTH
                 </div>
               </div>
