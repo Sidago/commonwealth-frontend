@@ -97,12 +97,12 @@ export async function getArtwork(slug: string): Promise<Artwork | null> {
     const data = await strapiGet<S5Artwork[]>(
       'artworks' + ARTWORK_POPULATE + `&filters[slug][$eq]=${encodeURIComponent(slug)}`,
     )
-    if (!data?.[0]) return null
-    return mapArtwork(data[0])
+    if (data?.[0]) return mapArtwork(data[0])
   } catch {
-    const { mockArtworks } = await import('./mockData')
-    return mockArtworks.find((a) => a.slug === slug) ?? null
+    // fall through to mock
   }
+  const { mockArtworks } = await import('./mockData')
+  return mockArtworks.find((a) => a.slug === slug) ?? null
 }
 
 export function deriveFilterOptions(artworks: Artwork[]): {

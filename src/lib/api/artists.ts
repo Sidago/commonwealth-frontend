@@ -62,11 +62,12 @@ const DETAIL_POPULATE =
 export async function getArtists(): Promise<Artist[]> {
   try {
     const data = await strapiGet<S5Artist[]>('artists' + LIST_POPULATE)
-    return data.map((a) => mapArtist(a))
+    if (data?.length) return data.map((a) => mapArtist(a))
   } catch {
-    const { mockArtists } = await import('./mockData')
-    return mockArtists
+    // fall through to mock
   }
+  const { mockArtists } = await import('./mockData')
+  return mockArtists
 }
 
 export async function getArtist(slug: string): Promise<Artist | null> {
@@ -74,15 +75,15 @@ export async function getArtist(slug: string): Promise<Artist | null> {
     const data = await strapiGet<S5Artist[]>(
       'artists' + DETAIL_POPULATE + `&filters[slug][$eq]=${encodeURIComponent(slug)}`,
     )
-    if (!data?.[0]) return null
-    return mapArtist(data[0], true)
+    if (data?.[0]) return mapArtist(data[0], true)
   } catch {
-    const { mockArtists, mockArtworks } = await import('./mockData')
-    const artist = mockArtists.find((a) => a.slug === slug)
-    if (!artist) return null
-    return {
-      ...artist,
-      artworks: mockArtworks.filter((w) => w.artist.id === artist.id),
-    }
+    // fall through to mock
+  }
+  const { mockArtists, mockArtworks } = await import('./mockData')
+  const artist = mockArtists.find((a) => a.slug === slug)
+  if (!artist) return null
+  return {
+    ...artist,
+    artworks: mockArtworks.filter((w) => w.artist.id === artist.id),
   }
 }

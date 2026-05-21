@@ -102,3 +102,13 @@ body {
     transparent 100%
   );
 }
+
+/* News section card hover */
+.news-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.news-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0px 0px #ffd700;
+}
+

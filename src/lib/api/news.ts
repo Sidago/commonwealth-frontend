@@ -42,11 +42,12 @@ export async function getNewsPosts(): Promise<NewsPost[]> {
       '&sort=publishedAt:desc' +
       '&filters[publishedAt][$notNull]=true',
     )
-    return data.map(mapNewsPost)
+    if (data?.length) return data.map(mapNewsPost)
   } catch {
-    const { mockNewsPosts } = await import('./mockData')
-    return mockNewsPosts
+    // fall through to mock
   }
+  const { mockNewsPosts } = await import('./mockData')
+  return mockNewsPosts
 }
 
 export async function getNewsPost(slug: string): Promise<NewsPost | null> {
@@ -55,8 +56,10 @@ export async function getNewsPost(slug: string): Promise<NewsPost | null> {
       `news-posts?filters[slug][$eq]=${encodeURIComponent(slug)}` +
       '&populate[cover]=*&populate[seo][populate]=metaImage',
     )
-    return data[0] ? mapNewsPost(data[0]) : null
+    if (data?.[0]) return mapNewsPost(data[0])
   } catch {
-    return null
+    // fall through to mock
   }
+  const { mockNewsPosts } = await import('./mockData')
+  return mockNewsPosts.find((p) => p.slug === slug) ?? null
 }
