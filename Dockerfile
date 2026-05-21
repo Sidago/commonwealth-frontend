@@ -14,7 +14,7 @@ FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-ENV NEXT_DIST_DIR=/app/.next
+ENV NEXT_DIST_DIR=.next
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm build
 
@@ -24,7 +24,7 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV NEXT_DIST_DIR=/app/.next
+ENV NEXT_DIST_DIR=.next
 ENV PORT=6200
 
 RUN addgroup --system --gid 1001 nodejs \
