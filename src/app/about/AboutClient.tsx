@@ -47,7 +47,7 @@ export default function AboutClient({ page }: Props) {
     : ['Eagle Commonwealth was founded to serve art, not own it.']
 
   return (
-    <main className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-20">
+    <main className="max-w-[1300px] mx-auto px-6 md:px-20">
 
       {/* ── Hero ── */}
       <section className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-end py-14 md:py-28 border-b-2 border-black">

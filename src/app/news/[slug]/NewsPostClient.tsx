@@ -27,7 +27,7 @@ export default function NewsPostClient({ post }: { post: NewsPost }) {
   }, [])
 
   return (
-    <main className="max-w-300 mx-auto px-5 md:px-20 py-16">
+    <main className="max-w-300 mx-auto px-6 md:px-20 py-16">
 
       <Link
         href="/news"

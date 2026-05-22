@@ -64,8 +64,6 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
   const ghostRef = useRef<HTMLDivElement>(null)
   const isHoveringRef = useRef(false)
 
-  useEffect(() => { setPage(1) }, [activeCat, search])
-
   useEffect(() => {
     document.documentElement.style.setProperty('--page-bg', '#f9f9f9')
     return () => document.documentElement.style.setProperty('--page-bg', '#FFD200')
@@ -221,7 +219,7 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
         )}
       </div>
 
-      <main className="max-w-[1200px] mx-auto px-5 md:px-20">
+      <main className="max-w-[1200px] mx-auto px-6 md:px-20">
 
         {/* ── Featured ── */}
         {featured && (
@@ -281,7 +279,7 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
             {CATEGORIES.map(cat => (
               <button
                 key={cat}
-                onClick={() => setActiveCat(cat)}
+                onClick={() => { setActiveCat(cat); setPage(1) }}
                 className="px-6 py-1 border-2 border-[#1a1c1c] transition-colors whitespace-nowrap"
                 style={{
                   fontFamily: 'var(--font-jetbrains)',
@@ -303,7 +301,7 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
               type="text"
               placeholder="SEARCH ARCHIVE"
               value={search}
-              onChange={e => setSearch(e.target.value)}
+              onChange={e => { setSearch(e.target.value); setPage(1) }}
               className="bg-transparent border-none focus:ring-0 focus:outline-none placeholder:opacity-40 w-32 md:w-48 uppercase"
               style={{ fontFamily: 'var(--font-jetbrains)', fontSize: '11px' }}
             />
@@ -476,8 +474,8 @@ function NewsletterCard() {
               placeholder="EMAIL ADDRESS"
               value={email}
               onChange={e => setEmail(e.target.value)}
-              className="w-full bg-transparent border-b-2 border-[#1a1c1c] py-2 focus:outline-none mb-4 placeholder:opacity-50 uppercase"
-              style={{ fontFamily: 'var(--font-jetbrains)', fontSize: '11px' }}
+              className="w-full bg-transparent border-b-2 border-[#1a1c1c] py-2 focus:outline-none mb-4 placeholder:opacity-50 lowercase"
+              style={{ fontFamily: 'var(--font-jetbrains)', fontSize: '12px' }}
             />
             <button
               onClick={() => email && setSubmitted(true)}

@@ -45,7 +45,7 @@ export default function CharitiesClient({ placements }: Props) {
   const [modalOpen, setModalOpen] = useState(false)
 
   return (
-    <main className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-20 py-12 pb-28 overflow-x-hidden">
+    <main className="max-w-[1300px] mx-auto px-6 md:px-20 py-12 pb-28 overflow-x-hidden">
 
       {/* ── Hero: Our Commitment ── */}
       <section className="mb-20">

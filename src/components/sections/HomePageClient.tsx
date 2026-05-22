@@ -180,9 +180,9 @@ export default function HomePageClient({
         ref={scrollRef}
         onScroll={handleScroll}
         className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden md:overflow-x-auto md:overflow-y-hidden no-scrollbar">
-        <div className="flex flex-col md:flex-row md:h-full md:w-max gap-10 md:gap-18 px-6 md:px-10 py-8 md:py-10">
+        <div className="flex flex-col md:flex-row md:h-full md:w-max gap-10 md:gap-18 px-6 md:px-20 py-8 md:py-10">
           {/* ── Hero section ── */}
-          <section className="w-full md:flex-none md:w-200 md:h-full flex flex-col justify-between gap-8 md:gap-0">
+          <section className="w-full md:flex-none md:w-200 flex flex-col justify-between gap-8 md:gap-0" style={{ minHeight: "calc(100dvh - 152px)" }}>
             <div className="flex flex-col gap-5">
               <div
                 style={{ fontFamily: "Balonku, sans-serif" }}
@@ -199,63 +199,76 @@ export default function HomePageClient({
               </p>
             </div>
 
-            <div className="flex flex-col gap-2">
-              <div className="flex flex-wrap gap-1.5">
-                <Pill
-                  label="All"
-                  active={!filters.medium}
-                  onClick={() => setFilter("medium", "")}
+            <div className="flex flex-col gap-3">
+              {/* Search */}
+              <div className="flex items-center max-w-md mt-2 gap-2.5 border-2 border-black px-3 py-2 focus-within:bg-black/[0.05] transition-colors">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-40 shrink-0">
+                  <circle cx="11" cy="11" r="8"/>
+                  <path d="m21 21-4.35-4.35"/>
+                </svg>
+                <input
+                  type="text"
+                  placeholder="Search title, artist, medium…"
+                  value={filters.search}
+                  onChange={(e) => setFilter("search", e.target.value)}
+                  className="flex-1 bg-transparent text-[12px] font-medium placeholder-black/40 focus:outline-none"
                 />
-                {mediums.map((m) => (
-                  <Pill
-                    key={m}
-                    label={m}
-                    active={filters.medium === m}
-                    onClick={() => setFilter("medium", m)}
-                  />
-                ))}
+                {filters.search && (
+                  <button
+                    onClick={() => setFilter("search", "")}
+                    className="opacity-40 hover:opacity-100 transition-opacity shrink-0">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                  </button>
+                )}
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                <Pill
-                  label="All"
-                  active={!filters.status}
-                  onClick={() => setFilter("status", "")}
-                />
-                <Pill
-                  label="Available"
-                  active={filters.status === "available"}
-                  onClick={() => setFilter("status", "available")}
-                />
-                <Pill
-                  label="Donated"
-                  active={filters.status === "donated"}
-                  onClick={() => setFilter("status", "donated")}
-                />
-                <Pill
-                  label="Sold"
-                  active={filters.status === "sold"}
-                  onClick={() => setFilter("status", "sold")}
-                />
+
+              {/* Medium filter */}
+              <div className="flex flex-col gap-1">
+                <span className="text-[9px] font-black uppercase tracking-[0.32em] text-black/40">
+                  Medium
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  <Pill label="All" active={!filters.medium} onClick={() => setFilter("medium", "")} />
+                  {mediums.map((m) => (
+                    <Pill key={m} label={m} active={filters.medium === m} onClick={() => setFilter("medium", m)} />
+                  ))}
+                </div>
               </div>
-              <input
-                type="text"
-                placeholder="Search title, artist, medium…"
-                value={filters.search}
-                onChange={(e) => setFilter("search", e.target.value)}
-                className="w-full bg-transparent border-b-2 border-black py-1.5 text-sm font-medium placeholder-black/40 focus:outline-none"
-              />
+
+              {/* Status filter */}
+              <div className="flex flex-col gap-1">
+                <span className="text-[9px] font-black uppercase tracking-[0.32em] text-black/40">
+                  Status
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  <Pill label="All" active={!filters.status} onClick={() => setFilter("status", "")} />
+                  <StatusPill label="Available" dot="#FFD200" active={filters.status === "available"} onClick={() => setFilter("status", "available")} />
+                  <StatusPill label="Donated" dot="#7ED8A8" active={filters.status === "donated"} onClick={() => setFilter("status", "donated")} />
+                  <StatusPill label="Sold" dot="#BDBDBD" active={filters.status === "sold"} onClick={() => setFilter("status", "sold")} />
+                </div>
+              </div>
+
+              {/* Results */}
               {hasActiveFilters && (
-                <p className="text-xs font-semibold">
-                  {filtered.length} {filtered.length === 1 ? "work" : "works"} —{" "}
+                <div className="flex items-center justify-between pt-2 border-t border-black/15">
+                  <p className="text-[11px] font-bold">
+                    <span className="inline-block bg-black text-[#FFD200] text-[10px] font-black px-2 py-0.5 mr-2 leading-snug">
+                      {filtered.length}
+                    </span>
+                    {filtered.length === 1 ? "work" : "works"} found
+                  </p>
                   <button
                     onClick={clearFilters}
-                    className="underline underline-offset-2">
-                    clear
+                    className="text-[10px] font-black uppercase tracking-[0.18em] opacity-50 hover:opacity-100 transition-opacity">
+                    Clear all
                   </button>
-                </p>
+                </div>
               )}
             </div>
 
+            {/* Explore more links */}
             <div className="flex flex-col gap-3 font-bold text-[15px]">
               <Link
                 className="flex items-center gap-2 arrow-hover"
@@ -444,6 +457,29 @@ function Pill({
       className={`px-3 py-1 text-[11px] font-semibold uppercase tracking-wide border-2 border-black transition-colors ${
         active ? "bg-black text-[#FFD200]" : "hover:bg-black/10"
       }`}>
+      {label}
+    </button>
+  );
+}
+
+function StatusPill({
+  label,
+  dot,
+  active,
+  onClick,
+}: {
+  label: string;
+  dot: string;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className={`flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide border-2 border-black transition-colors ${
+        active ? "bg-black text-[#FFD200]" : "hover:bg-black/10"
+      }`}>
+      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: dot }} />
       {label}
     </button>
   );

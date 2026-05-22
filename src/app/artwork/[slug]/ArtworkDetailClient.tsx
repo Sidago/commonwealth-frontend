@@ -76,12 +76,12 @@ export default function ArtworkDetailClient({ artwork }: Props) {
   return (
     <>
       <main className="flex-1">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-14 py-8 pb-24">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-20 py-8 pb-24">
 
           {/* Breadcrumb */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.22em] text-black/70 hover:text-black transition-colors mb-10"
+            className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.22em] text-black/70 hover:text-black transition-colors mb-10"
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="m19 12H5" /><path d="m12 5-7 7 7 7" />

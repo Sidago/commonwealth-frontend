@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -34,6 +35,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
   const lastY = useRef(0)
+  const pathname = usePathname()
 
   // Hide on scroll-down, reveal on scroll-up
   useEffect(() => {
@@ -70,17 +72,20 @@ export default function Nav() {
         }}
       >
         {/* Desktop nav */}
-        <nav className="hidden md:flex w-full px-20 py-6 items-center justify-between">
+        <nav className="hidden md:flex w-full px-20 py-7 items-center justify-between">
           <div className="flex items-center gap-10">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="nav-link text-[13px] uppercase tracking-[0.2em] font-semibold"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = link.href !== '/' && pathname.startsWith(link.href)
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`nav-link text-[14px] uppercase tracking-[0.2em] font-semibold${isActive ? ' nav-link-active' : ''}`}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
           </div>
           <button
             aria-label="Search"
