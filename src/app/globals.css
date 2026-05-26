@@ -24,6 +24,7 @@
 html,
 body {
   background-color: var(--page-bg);
+  overflow-x: hidden;
   scrollbar-width: thin;
   scrollbar-color: #111111 #FFD200;
 }

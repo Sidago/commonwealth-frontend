@@ -219,7 +219,7 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
         )}
       </div>
 
-      <main className="max-w-[1200px] mx-auto px-6 md:px-20">
+      <main className="max-w-[1200px] mx-auto px-6 md:px-20 overflow-x-hidden">
 
         {/* ── Featured ── */}
         {featured && (
@@ -231,7 +231,7 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
                   FEATURED EDITORIAL
                 </span>
                 <h1 className="leading-none uppercase mb-8"
-                  style={{ fontFamily: 'var(--font-sora)', fontSize: 'clamp(2.5rem, 6vw, 5rem)', fontWeight: 800 }}>
+                  style={{ fontFamily: 'var(--font-sora)', fontSize: 'clamp(2.2rem, 6vw, 5rem)', fontWeight: 800 }}>
                   {featured.title}
                 </h1>
               </div>
@@ -274,13 +274,13 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
         )}
 
         {/* ── Category filter ── */}
-        <section className="py-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#1a1c1c]">
-          <div className="flex gap-2 md:gap-4 overflow-x-auto pb-2 md:pb-0">
+        <section className="py-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-4 border-b border-[#1a1c1c]">
+          <div className="flex gap-2 md:gap-4 overflow-x-auto pb-2 sm:pb-0 min-w-0 w-full sm:w-auto no-scrollbar">
             {CATEGORIES.map(cat => (
               <button
                 key={cat}
                 onClick={() => { setActiveCat(cat); setPage(1) }}
-                className="px-6 py-1 border-2 border-[#1a1c1c] transition-colors whitespace-nowrap"
+                className="px-6 py-1 border-2 border-[#1a1c1c] transition-colors whitespace-nowrap shrink-0"
                 style={{
                   fontFamily: 'var(--font-jetbrains)',
                   fontSize: '11px',
@@ -293,7 +293,7 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-2 border-2 border-[#1a1c1c] px-4 py-1 bg-[#f9f9f9]">
+          <div className="flex items-center gap-2 border-2 border-[#1a1c1c] px-4 py-1 bg-[#f9f9f9] w-full sm:w-auto">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
             </svg>
@@ -302,7 +302,7 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
               placeholder="SEARCH ARCHIVE"
               value={search}
               onChange={e => { setSearch(e.target.value); setPage(1) }}
-              className="bg-transparent border-none focus:ring-0 focus:outline-none placeholder:opacity-40 w-32 md:w-48 uppercase"
+              className="bg-transparent border-none focus:ring-0 focus:outline-none placeholder:opacity-40 flex-1 min-w-0 sm:w-32 md:w-48 uppercase"
               style={{ fontFamily: 'var(--font-jetbrains)', fontSize: '11px' }}
             />
           </div>
