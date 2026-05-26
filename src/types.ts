@@ -88,6 +88,26 @@ export interface Partner {
   logoUrl?: string
 }
 
+export interface NavigationLink {
+  label: string
+  href: string
+}
+
+export interface TeamMember {
+  name: string
+  role: string
+  bio?: string
+  portrait?: StrapiMedia | null
+}
+
+export interface ProcessStep {
+  stepNumber: string
+  title: string
+  description?: string
+  image?: StrapiMedia | null
+  dark?: boolean
+}
+
 export interface HomePage {
   heroTitle?: string
   heroSubtitle?: string
@@ -101,6 +121,9 @@ export interface ContentPage {
   body?: string
   intro?: string
   images?: StrapiMedia[]
+  teamMembers?: TeamMember[]
+  processSteps?: ProcessStep[]
+  tickerItems?: string[]
   seo?: Seo | null
 }
 
@@ -138,6 +161,7 @@ export interface Global {
   logo?: StrapiMedia | null
   favicon?: StrapiMedia | null
   socialLinks?: unknown
+  navigationLinks?: NavigationLink[]
   footer?: string
   defaultSeo?: Seo | null
 }

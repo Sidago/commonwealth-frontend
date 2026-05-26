@@ -26,12 +26,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const isDev = process.env.NODE_ENV === "development";
+  const global = await getGlobal();
   return (
     <html lang="en">
       <body className="min-h-screen flex flex-col text-black font-sans selection:bg-black selection:text-[#FFD200]">
@@ -45,7 +46,7 @@ export default function RootLayout({
             }}
           />
         )}
-        <Navigation />
+        <Navigation navLinks={global.navigationLinks} />
         <SearchModal />
         {children}
       </body>

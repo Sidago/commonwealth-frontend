@@ -1,39 +1,36 @@
 'use client'
 
 import Link from 'next/link'
-import type { ContentPage } from '@/types'
+import type { ContentPage, TeamMember, ProcessStep } from '@/types'
 
-// ── Static content ────────────────────────────────────────────────────────────
+// ── Fallbacks (used when Strapi data is absent) ───────────────────────────────
 
-const ACQUISITION_IMAGE =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuDAUi2sFrtGD48RiIwFbnaZOcDiWj5coTwhyoZo2pGIkUyZpYsS-JDBZNUgbKtaUVzDFOG05E1AZ2mIbmfx7xYDuG7SnD4QQJLoYt72vpCQeh3FPu-ZLi9ISrQ3Oz0_1nums3jOb43u6F_4nAb_CQppl7UZObdgJuqibynr4Ve1LYKP8bRThjErO94jn9SpHjFfvcx3lJbxTC5dyJWLRXH0odrnXfh30FR31h5t6jdpNpfEqhnPpNfeC2R8WtrXt3NKpk0uW_jDAP5q'
-
-const TEAM_MEMBERS = [
+const FALLBACK_TEAM: TeamMember[] = [
   {
     name: 'Elias Vant',
     role: 'Chief Archivist',
     bio: 'Directs the macro-strategy of the 2024 acquisition programme.',
-    portrait:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAGQWJZgWS-ErhFolmI3egxH49rYVLyfqX6kvRJTymocyjwFd61Noagl-As5SgfOkqQbEsCCXdmhFjkqzBLUxNX_l6dfq9DqjgNMHC7_KUSRVtp0iLd9Q5hVbgwRC7mnJ9mFwZJ4NO472lvxp4qxVTHQG5GXH2V408fRtFKrfvppfqOaN4ksVrmwr-b9Sml4Y64WvJt9Q8g-GImou5TMQ41KeHN4pT9DXaLXQq59nA51u70AoK6tCysULAesu83tBMSRfh30CZYvLm0',
+    portrait: { id: 1, url: 'https://picsum.photos/seed/team001/600/700', alternativeText: 'Elias Vant' },
   },
   {
     name: 'Sarah Chen',
     role: 'Head of Provenance',
     bio: 'Verifies the authenticity and historical trail of every incoming acquisition.',
-    portrait:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuCi-eEp_83thYidkqwCTrz_hD9Z2kBPmZLPwoHmQnqP1n59hTmuxKSfsM9GvO2t_ueAbua4J5qcnBzMxJz3s3rCJVEwsAvgrspV4_F8nPRQtOWJ8Qe-05rT4Gdw5tQWv9H13IkmzzMkQWU_6bYVMhtBKoIF6bn32ovaoLpNGY_TryLGdf_kHCWtsV58Iej5iT-x8wVs_EoqKr_1hwAwfEl1GA45SSzY6MJ7Y5RIkjSnNu-BN5EAEMc4gDgeYwKV71Lgrce7Z8seFAph',
+    portrait: { id: 2, url: 'https://picsum.photos/seed/team002/600/700', alternativeText: 'Sarah Chen' },
   },
   {
     name: 'Marcus Thorne',
     role: 'Director of Preservation',
     bio: 'Maintains the physical and archival integrity of the collection.',
-    portrait:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuD2J3dr_q6Ce47cRTwojSQaM2-RL7P1bSpoCGPH-tyZu2jen7qU9gfXqhD8ORoHon5SY0CgeLQRnpG6crG_qk1gQJNIXvKZ5bkD02AgCIoxgz3Dxz5QyzcSP1cFDqfDsaf_s6EFhd-rseukmkhVs-LpHr2MuEe9DM6VJq7k1lxQj-VOBz8M32AYDs-btIXpz7cqGS5GnRk4L8sW_IT1sZEasw2R3fDNG1PAaaoDpDx3Ifd0MwOlUkwbjqLw3awt9cB-FPnF93L_Ieqp',
+    portrait: { id: 3, url: 'https://picsum.photos/seed/team003/600/700', alternativeText: 'Marcus Thorne' },
   },
 ]
 
-const PRESERVATION_IMAGE =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuDSWn6lISqVlJ0x0c9Dr-tv1EsqG53qLRLyl-jxsQ9WOSf57eOm1kcowxDSYGnuKKE59vzNq1O8YxkllDDTRfpBgSewWirOPxByZKFlA51UolnahWqF9-xq4GvlXUcifLsSnSMt6q3u1Rge8xr9aExyctfXyVQna-6HrRO9Cc2p_hesV9ebccPes0Bi4H4937MdAZZbxvCcE3Qp_OR9zXS5Q8cTwzcva63-aVNslbqYjn5lSMOCbjg5Vv9QVYRBb_VpQzp7pMDBOJFz'
+const FALLBACK_STEPS: ProcessStep[] = [
+  { stepNumber: '01', title: 'Identification', description: 'Rigorous curation. We scour global networks to locate cultural artifacts that define epochs, regardless of medium or origin.', dark: false },
+  { stepNumber: '02', title: 'Acquisition', description: 'Securing provenance. We transition cultural assets from precarious private hands into institutional stability.', dark: true },
+  { stepNumber: '03', title: 'Preservation', description: 'Immutable storage. Utilising physical climate control and meticulous archival practice to guarantee longevity.', dark: false },
+]
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
@@ -45,6 +42,19 @@ export default function AboutClient({ page }: Props) {
   const [leadPara, ...bodyParas] = page.body
     ? page.body.split(/\n\n+/).filter(Boolean)
     : ['Eagle Commonwealth was founded to serve art, not own it.']
+
+  const teamMembers = page.teamMembers?.length ? page.teamMembers : FALLBACK_TEAM
+  const processSteps = page.processSteps?.length ? page.processSteps : FALLBACK_STEPS
+
+  // Use the first two images from Strapi for the process section cards.
+  // images[0] → dark/acquisition card background
+  // images[1] → standalone image card
+  const acquisitionImage = page.images?.[0]?.url ?? processSteps.find(s => s.dark && s.image)?.image?.url
+  const preservationImage = page.images?.[1]?.url ?? processSteps.find(s => !s.dark && s.image)?.image?.url
+
+  // Split process steps: light steps render as text cards, dark step as overlay card
+  const lightSteps = processSteps.filter(s => !s.dark)
+  const darkStep = processSteps.find(s => s.dark)
 
   return (
     <main className="max-w-[1300px] mx-auto px-6 md:px-20">
@@ -101,89 +111,99 @@ export default function AboutClient({ page }: Props) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 auto-rows-[minmax(260px,auto)] lg:auto-rows-[minmax(300px,auto)]">
 
-          {/* 01 — Identification */}
-          <article
-            className="lg:col-span-4 bg-white border-2 border-black p-6 md:p-7 flex flex-col justify-between hover:bg-[#FFD200] transition-colors duration-300 group"
-            style={{ boxShadow: '4px 4px 0 0 #000' }}
-          >
-            <div className="flex items-start justify-between">
-              <span className="inline-block bg-black text-[#FFD200] text-[10px] font-black uppercase tracking-[0.28em] px-2 py-1">
-                01
-              </span>
-              <span className="text-black/30 group-hover:text-black/50 group-hover:rotate-12 transition-all duration-300">
-                <IconSearch />
-              </span>
-            </div>
-            <div>
-              <h3 className="text-[1.4rem] font-black uppercase tracking-[-0.01em] mb-3 text-black">
-                Identification
-              </h3>
-              <p className="text-[14px] leading-[1.75] text-black/60">
-                Rigorous curation. We scour global networks to locate cultural artifacts that define epochs, regardless of medium or origin.
-              </p>
-            </div>
-          </article>
+          {/* First light step */}
+          {lightSteps[0] && (
+            <article
+              className="lg:col-span-4 bg-white border-2 border-black p-6 md:p-7 flex flex-col justify-between hover:bg-[#FFD200] transition-colors duration-300 group"
+              style={{ boxShadow: '4px 4px 0 0 #000' }}
+            >
+              <div className="flex items-start justify-between">
+                <span className="inline-block bg-black text-[#FFD200] text-[10px] font-black uppercase tracking-[0.28em] px-2 py-1">
+                  {lightSteps[0].stepNumber}
+                </span>
+                <span className="text-black/30 group-hover:text-black/50 group-hover:rotate-12 transition-all duration-300">
+                  <IconSearch />
+                </span>
+              </div>
+              <div>
+                <h3 className="text-[1.4rem] font-black uppercase tracking-[-0.01em] mb-3 text-black">
+                  {lightSteps[0].title}
+                </h3>
+                <p className="text-[14px] leading-[1.75] text-black/60">
+                  {lightSteps[0].description}
+                </p>
+              </div>
+            </article>
+          )}
 
-          {/* 02 — Acquisition (dark + image) */}
-          <article
-            className="lg:col-span-8 bg-black border-2 border-black p-6 md:p-7 flex flex-col justify-between relative overflow-hidden group"
-            style={{ boxShadow: '4px 4px 0 0 #000' }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={ACQUISITION_IMAGE}
-              alt="Archival acquisition"
-              className="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-luminosity group-hover:scale-105 transition-transform duration-700"
-            />
-            <div className="relative z-10 flex items-start justify-between">
-              <span className="inline-block bg-[#FFD200] text-black text-[10px] font-black uppercase tracking-[0.28em] px-2 py-1 border border-black/20">
-                02
-              </span>
-              <IconDocument className="text-[#FFD200]/50" />
-            </div>
-            <div className="relative z-10 w-full md:w-2/3">
-              <h3 className="text-[1.4rem] font-black uppercase tracking-[-0.01em] mb-3 text-[#FFD200]">
-                Acquisition
-              </h3>
-              <p className="text-[14px] leading-[1.75] text-white/55">
-                Securing provenance. We transition cultural assets from precarious private hands into institutional stability.
-              </p>
-            </div>
-          </article>
+          {/* Dark step with image */}
+          {darkStep && (
+            <article
+              className="lg:col-span-8 bg-black border-2 border-black p-6 md:p-7 flex flex-col justify-between relative overflow-hidden group"
+              style={{ boxShadow: '4px 4px 0 0 #000' }}
+            >
+              {acquisitionImage && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={acquisitionImage}
+                  alt={darkStep.image?.alternativeText ?? 'Archival acquisition'}
+                  className="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-luminosity group-hover:scale-105 transition-transform duration-700"
+                />
+              )}
+              <div className="relative z-10 flex items-start justify-between">
+                <span className="inline-block bg-[#FFD200] text-black text-[10px] font-black uppercase tracking-[0.28em] px-2 py-1 border border-black/20">
+                  {darkStep.stepNumber}
+                </span>
+                <IconDocument className="text-[#FFD200]/50" />
+              </div>
+              <div className="relative z-10 w-full md:w-2/3">
+                <h3 className="text-[1.4rem] font-black uppercase tracking-[-0.01em] mb-3 text-[#FFD200]">
+                  {darkStep.title}
+                </h3>
+                <p className="text-[14px] leading-[1.75] text-white/55">
+                  {darkStep.description}
+                </p>
+              </div>
+            </article>
+          )}
 
-          {/* 03 — Image card */}
-          <article className="lg:col-span-8 border-2 border-black overflow-hidden min-h-65 lg:min-h-0" style={{ boxShadow: '4px 4px 0 0 #000' }}>
-            <div className="relative w-full h-full min-h-65 lg:min-h-0 max-h-125">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={PRESERVATION_IMAGE}
-                alt="Digital preservation infrastructure"
-                className="w-full h-full object-cover"
-                style={{ filter: 'grayscale(100%) contrast(1.1)' }}
-              />
-            </div>
-          </article>
+          {/* Preservation image card */}
+          {preservationImage && (
+            <article className="lg:col-span-8 border-2 border-black overflow-hidden min-h-65 lg:min-h-0" style={{ boxShadow: '4px 4px 0 0 #000' }}>
+              <div className="relative w-full h-full min-h-65 lg:min-h-0 max-h-125">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={preservationImage}
+                  alt={page.images?.[1]?.alternativeText ?? 'Digital preservation infrastructure'}
+                  className="w-full h-full object-cover"
+                  style={{ filter: 'grayscale(100%) contrast(1.1)' }}
+                />
+              </div>
+            </article>
+          )}
 
-          {/* 04 — Preservation */}
-          <article
-            className="lg:col-span-4 bg-white border-2 border-black p-6 md:p-7 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-200"
-            style={{ boxShadow: '4px 4px 0 0 #000' }}
-          >
-            <div className="flex items-start justify-between">
-              <span className="inline-block bg-black text-[#FFD200] text-[10px] font-black uppercase tracking-[0.28em] px-2 py-1">
-                03
-              </span>
-              <IconArchive />
-            </div>
-            <div>
-              <h3 className="text-[1.4rem] font-black uppercase tracking-[-0.01em] mb-3 text-black">
-                Preservation
-              </h3>
-              <p className="text-[14px] leading-[1.75] text-black/60">
-                Immutable storage. Utilising physical climate control and meticulous archival practice to guarantee longevity.
-              </p>
-            </div>
-          </article>
+          {/* Second light step */}
+          {lightSteps[1] && (
+            <article
+              className="lg:col-span-4 bg-white border-2 border-black p-6 md:p-7 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-200"
+              style={{ boxShadow: '4px 4px 0 0 #000' }}
+            >
+              <div className="flex items-start justify-between">
+                <span className="inline-block bg-black text-[#FFD200] text-[10px] font-black uppercase tracking-[0.28em] px-2 py-1">
+                  {lightSteps[1].stepNumber}
+                </span>
+                <IconArchive />
+              </div>
+              <div>
+                <h3 className="text-[1.4rem] font-black uppercase tracking-[-0.01em] mb-3 text-black">
+                  {lightSteps[1].title}
+                </h3>
+                <p className="text-[14px] leading-[1.75] text-black/60">
+                  {lightSteps[1].description}
+                </p>
+              </div>
+            </article>
+          )}
 
         </div>
       </section>
@@ -200,16 +220,22 @@ export default function AboutClient({ page }: Props) {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-          {TEAM_MEMBERS.map((member) => (
+          {teamMembers.map((member) => (
             <div key={member.name} className="flex flex-col gap-3 md:gap-4">
               <div className="border-2 border-black p-1 md:p-1.5 bg-white aspect-[3/4]" style={{ boxShadow: '4px 4px 0 0 #000' }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={member.portrait}
-                  alt={`Portrait of ${member.name}`}
-                  className="w-full h-full object-cover"
-                  style={{ filter: 'grayscale(100%) contrast(1.2)' }}
-                />
+                {member.portrait?.url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={member.portrait.url}
+                    alt={member.portrait.alternativeText ?? `Portrait of ${member.name}`}
+                    className="w-full h-full object-cover"
+                    style={{ filter: 'grayscale(100%) contrast(1.2)' }}
+                  />
+                ) : (
+                  <div className="w-full h-full bg-black/5 flex items-center justify-center">
+                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-black/20">No Image</span>
+                  </div>
+                )}
               </div>
               <div>
                 <h4 className="text-[0.85rem] md:text-[1rem] font-black uppercase tracking-[-0.01em] text-black leading-tight">
@@ -218,9 +244,11 @@ export default function AboutClient({ page }: Props) {
                 <p className="text-[7px] md:text-[7.5px] font-black uppercase tracking-[0.28em] text-black/45 mb-1.5 md:mb-2 mt-0.5">
                   {member.role}
                 </p>
-                <p className="text-[12px] md:text-[13px] leading-[1.7] text-black/55">
-                  {member.bio}
-                </p>
+                {member.bio && (
+                  <p className="text-[12px] md:text-[13px] leading-[1.7] text-black/55">
+                    {member.bio}
+                  </p>
+                )}
               </div>
             </div>
           ))}

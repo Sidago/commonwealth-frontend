@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ContentPage } from "@/types";
 
-const TICKER_ITEMS = [
+const DEFAULT_TICKER_ITEMS = [
   "247 Works Preserved",
   "34 Institutional Placements",
   "18 Nations Represented",
@@ -20,6 +20,8 @@ export default function MissionClient({ page }: Props) {
   const bodyParagraphs = page.body
     ? page.body.split(/\n\n+/).filter(Boolean)
     : [];
+
+  const tickerItems = page.tickerItems?.length ? page.tickerItems : DEFAULT_TICKER_ITEMS;
 
   return (
     <main>
@@ -135,7 +137,7 @@ export default function MissionClient({ page }: Props) {
       {/* ── Ticker ── */}
       <div className="bg-[#FFD200] border-b-2 border-black overflow-hidden py-4 cursor-default">
         <div className="flex whitespace-nowrap ticker-track">
-          {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, i) => (
+          {[...tickerItems, ...tickerItems].map((item, i) => (
             <span
               key={i}
               className="inline-flex items-center gap-5 text-[10px] font-black uppercase tracking-[0.25em] text-black shrink-0 px-7"

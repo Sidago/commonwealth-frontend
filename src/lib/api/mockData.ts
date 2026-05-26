@@ -1,4 +1,4 @@
-import type { Artist, Artwork, CharityPlacement, ContentPage, Global, HomePage, NewsPost, Partner } from '@/types'
+import type { Artist, Artwork, CharityPlacement, ContentPage, Global, HomePage, NavigationLink, NewsPost, Partner, ProcessStep, TeamMember } from '@/types'
 
 export const mockArtworks: Artwork[] = [
   {
@@ -393,9 +393,19 @@ export const mockCharityPlacements: CharityPlacement[] = [
   },
 ]
 
+export const mockNavigationLinks: NavigationLink[] = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Mission', href: '/mission' },
+  { label: 'Charities', href: '/charities' },
+  { label: 'Artists', href: '/artists' },
+  { label: 'News', href: '/news' },
+]
+
 export const mockGlobal: Global = {
   siteName: 'Eagle Commonwealth',
   siteDescription: 'A curated collection of exceptional artworks supporting charitable giving.',
+  navigationLinks: mockNavigationLinks,
 }
 
 export const mockPartners: Partner[] = [
@@ -404,15 +414,75 @@ export const mockPartners: Partner[] = [
   { id: '3', name: 'Community Trust', url: '#' },
 ]
 
+export const mockTeamMembers: TeamMember[] = [
+  {
+    name: 'Elias Vant',
+    role: 'Chief Archivist',
+    bio: 'Directs the macro-strategy of the 2024 acquisition programme.',
+    portrait: { id: 1, url: 'https://picsum.photos/seed/team001/600/700', alternativeText: 'Elias Vant' },
+  },
+  {
+    name: 'Sarah Chen',
+    role: 'Head of Provenance',
+    bio: 'Verifies the authenticity and historical trail of every incoming acquisition.',
+    portrait: { id: 2, url: 'https://picsum.photos/seed/team002/600/700', alternativeText: 'Sarah Chen' },
+  },
+  {
+    name: 'Marcus Thorne',
+    role: 'Director of Preservation',
+    bio: 'Maintains the physical and archival integrity of the collection.',
+    portrait: { id: 3, url: 'https://picsum.photos/seed/team003/600/700', alternativeText: 'Marcus Thorne' },
+  },
+]
+
+export const mockProcessSteps: ProcessStep[] = [
+  {
+    stepNumber: '01',
+    title: 'Identification',
+    description: 'Rigorous curation. We scour global networks to locate cultural artifacts that define epochs, regardless of medium or origin.',
+    dark: false,
+  },
+  {
+    stepNumber: '02',
+    title: 'Acquisition',
+    description: 'Securing provenance. We transition cultural assets from precarious private hands into institutional stability.',
+    image: { id: 10, url: 'https://picsum.photos/seed/process-acq/1200/800', alternativeText: 'Archival acquisition' },
+    dark: true,
+  },
+  {
+    stepNumber: '03',
+    title: 'Preservation',
+    description: 'Immutable storage. Utilising physical climate control and meticulous archival practice to guarantee longevity.',
+    image: { id: 11, url: 'https://picsum.photos/seed/process-pres/1200/800', alternativeText: 'Digital preservation infrastructure' },
+    dark: false,
+  },
+]
+
 export const mockAboutPage: ContentPage = {
   title: 'Preserving the Authority of Design.',
   intro:
     'We are active stewards, continuously identifying, acquiring, and securing cultural artifacts of profound significance for the generations to come.',
   body: 'Eagle Commonwealth was founded in 2012 by a small group of collectors, archivists, and civic philanthropists who shared a single conviction: that art belongs to the public record, not the private vault.\n\nWhat began as an informal lending agreement among friends — a modest exchange of works between households and civic spaces — has grown into one of the most deliberate institutional collection programmes operating today. We have never sold a work. We do not deaccession for profit. Every acquisition is treated as a permanent commitment to the cultural commons.\n\nOur approach to stewardship is grounded in the belief that a collection\'s value is measured not by its appraisal price, but by how many minds it changes, how many rooms it improves, how many children see something they have never seen before.',
+  teamMembers: mockTeamMembers,
+  processSteps: mockProcessSteps,
+}
+
+export const mockCharitiesPage: ContentPage = {
+  title: 'Our Commitment',
+  intro:
+    'Art belongs to the public domain. The Eagle Commonwealth is dedicated to disseminating cultural heritage beyond the walls of our primary institution. Through our charitable placements programme, we systematically allocate select works from our deep archive to civic, educational, and medical institutions across the nation.',
 }
 
 export const mockMissionPage: ContentPage = {
   title: 'The Eagle Commonwealth Mandate',
   intro: 'Collectors who choose the Commonwealth choose immortality for their acquisitions. While the market fluctuates and auctions disperse legacies, our institution ensures that your eye and your dedication to the arts remain a permanent part of the cultural record.',
   body: 'In an era where cultural artifacts are increasingly treated as volatile financial instruments, the Eagle Commonwealth stands as a bulwark against the privatisation of history. We ask a fundamental question: Should the shared triumphs and tragedies of our species be locked in the climate-controlled vaults of high-net-worth individuals, or should they be held in trust for the public?\n\nTo us, "Access" is not a digital placeholder or a low-resolution scan. It is the radical commitment to the physical and intellectual availability of every object in our collection. We do not sell. We do not deaccession for profit. We steward.',
+  tickerItems: [
+    '247 Works Preserved',
+    '34 Institutional Placements',
+    '18 Nations Represented',
+    '100% Public Access',
+    'Est. 2012',
+    'No Private Sales. Ever.',
+  ],
 }

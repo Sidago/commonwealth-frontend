@@ -3,8 +3,9 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import type { NavigationLink } from '@/types'
 
-const NAV_LINKS = [
+const FALLBACK_links: NavigationLink[] = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
   { label: 'Mission', href: '/mission' },
@@ -31,7 +32,8 @@ function SearchIcon({ size = 20 }: { size?: number }) {
   )
 }
 
-export default function Nav() {
+export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
+  const links = navLinks?.length ? navLinks : FALLBACK_links
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
   const lastY = useRef(0)
@@ -74,7 +76,7 @@ export default function Nav() {
         {/* Desktop nav */}
         <nav className="hidden md:flex w-full px-20 py-7 items-center justify-between">
           <div className="flex items-center gap-10">
-            {NAV_LINKS.map((link) => {
+            {links.map((link) => {
               const isActive = link.href !== '/' && pathname.startsWith(link.href)
               return (
                 <Link
@@ -173,7 +175,7 @@ export default function Nav() {
           <h2 className="text-[2.6rem] font-bold leading-none mb-5">Menu</h2>
           <div className="border-t-2 border-black" />
           <ul>
-            {NAV_LINKS.map((link) => (
+            {links.map((link) => (
               <li key={link.href} className="border-b border-black/15">
                 <Link
                   href={link.href}

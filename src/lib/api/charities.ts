@@ -31,6 +31,10 @@ export async function getCharityPlacements(): Promise<CharityPlacement[]> {
       '&populate[photo][fields][0]=url&populate[photo][fields][1]=alternativeText' +
       '&pagination[pageSize]=50',
     )
+    if (!data?.length) {
+      const { mockCharityPlacements } = await import('./mockData')
+      return mockCharityPlacements
+    }
     return data.map(item => ({
       id: String(item.id),
       documentId: item.documentId,

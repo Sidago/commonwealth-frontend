@@ -1,5 +1,5 @@
-import type { Global, Partner } from '@/types'
-import { STRAPI, REVALIDATE, strapiGet, mapMedia, mapSeo, mediaUrl, S5Media, S5Seo } from './client'
+import type { Global, Partner, NavigationLink } from '@/types'
+import { strapiGet, mapMedia, mapSeo, mediaUrl, S5Media, S5Seo } from './client'
 
 // ── Raw Strapi 5 shapes ───────────────────────────────────────────────────────
 
@@ -9,6 +9,7 @@ interface S5Global {
   logo?: S5Media | null
   favicon?: S5Media | null
   socialLinks?: unknown
+  navigationLinks?: unknown
   footer?: string
   defaultSeo?: S5Seo | null
 }
@@ -30,6 +31,9 @@ export async function getGlobal(): Promise<Global> {
       logo: mapMedia(data.logo),
       favicon: mapMedia(data.favicon),
       socialLinks: data.socialLinks,
+      navigationLinks: Array.isArray(data.navigationLinks)
+        ? (data.navigationLinks as NavigationLink[])
+        : undefined,
       footer: data.footer,
       defaultSeo: mapSeo(data.defaultSeo),
     }
@@ -39,17 +43,19 @@ export async function getGlobal(): Promise<Global> {
   }
 }
 
-/** Legacy — no Partner collection type in Strapi yet; falls back to mock data. */
 export async function getPartners(): Promise<Partner[]> {
   try {
-    const res = await fetch(`${STRAPI}/api/partners?populate=logo`, REVALIDATE)
-    if (!res.ok) throw new Error(`Strapi ${res.status}: partners`)
-    const json = await res.json()
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    return (json.data as any[]).map(item => ({
+    const data = await strapiGet<Array<{ id: number; name: string; url?: string; logo?: S5Media | null }>>(
+      'partners?populate[logo][fields][0]=url'
+    )
+    if (!Array.isArray(data) || !data.length) {
+      const { mockPartners } = await import('./mockData')
+      return mockPartners
+    }
+    return data.map(item => ({
       id: String(item.id),
       name: item.name,
-      url: item.url,
+      url: item.url ?? null,
       logoUrl: item.logo?.url ? mediaUrl(item.logo.url) : undefined,
     }))
   } catch {
