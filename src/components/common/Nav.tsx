@@ -74,7 +74,7 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
           transition: "transform 0.32s cubic-bezier(0.4, 0, 0.2, 1)",
         }}>
         {/* Desktop nav */}
-        <nav className="hidden md:flex w-full px-20 py-7 items-center justify-between">
+        <nav className="hidden md:flex w-full px-20 py-7 items-center">
           <div className="flex items-center gap-10">
             {links.map((link) => {
               const isActive =
@@ -133,6 +133,23 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
           </span>
         </nav>
       </header>
+
+      {/* ── Corner logo — fixed, independent of the nav bar (desktop only) ── */}
+      <Link
+        href="/"
+        aria-label="Eagle Commonwealth — Home"
+        className="hidden md:flex fixed top-7 right-7 z-51 flex-col justify-center bg-black text-white px-3 py-4 min-w-24 min-h-20 hover:bg-black/85 transition-colors select-none align-right text-right"
+        style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>
+        <span className="text-[#FFD200] font-black uppercase leading-none text-[1.2rem] tracking-tight">
+          Eagle
+        </span>
+        <span className="font-black uppercase leading-none text-[0.8rem] tracking-tight mt-0.75">
+          Commonwealth
+        </span>
+        <span className="mt-1.25 text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-white/40">
+          Gallery
+        </span>
+      </Link>
 
       {/* ── Height spacer so content isn't hidden under fixed header ── */}
       <div className="h-15 md:h-18" aria-hidden />

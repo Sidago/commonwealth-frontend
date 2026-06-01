@@ -190,18 +190,18 @@ export default function HomePageClient({
         <div className="flex flex-col md:flex-row md:h-full md:w-max gap-10 md:gap-18 px-6 md:px-20 py-8 md:py-10">
           {/* ── Hero section ── */}
           <section className="w-full md:flex-none md:w-200 flex flex-col justify-between gap-8 md:gap-0" style={{ minHeight: "calc(100dvh - 152px)" }}>
-            <div className="flex flex-col gap-5">
-              <div
-                className="flex flex-col leading-none"
-                style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>
-                <div className="text-[3.5rem] md:text-[6rem] leading-[0.95] tracking-tight whitespace-nowrap">
-                  EAGLE
-                </div>
-                <div className="text-[2.2rem] md:text-[4rem] leading-none tracking-tight whitespace-nowrap">
-                  COMMONWEALTH
-                </div>
-              </div>
-              <p className="text-[15px] leading-relaxed font-medium opacity-100 max-w-95">
+            <div className="flex flex-col gap-6">
+              <h1
+                className="font-black tracking-tight"
+                style={{
+                  fontFamily: '"IBM Plex Sans", sans-serif',
+                  fontSize: 'clamp(3rem, 7vw, 6.5rem)',
+                  lineHeight: '1.02',
+                  wordBreak: 'break-word',
+                }}>
+                {heroTitle}
+              </h1>
+              <p className="text-[16px] leading-relaxed font-medium text-black/70 max-w-sm">
                 {heroSubtitle}
               </p>
             </div>
@@ -315,7 +315,7 @@ export default function HomePageClient({
               const href = artwork.slug ? `/artwork/${artwork.slug}` : null;
               const card = (
                 <article
-                  className="w-full md:w-75 md:flex-none rounded-2xl relative overflow-hidden group cursor-pointer shadow-xl h-80 md:h-[70vh]"
+                  className="w-full md:w-75 md:flex-none rounded-2xl relative overflow-hidden group cursor-pointer shadow-xl h-[67vh]"
                   style={{ backgroundColor: bg }}>
                   <Image
                     fill
