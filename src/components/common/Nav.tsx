@@ -1,18 +1,18 @@
-'use client'
+"use client";
 
-import { useState, useEffect, useRef } from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import type { NavigationLink } from '@/types'
+import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { NavigationLink } from "@/types";
 
 const FALLBACK_links: NavigationLink[] = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Mission', href: '/mission' },
-  { label: 'Charities', href: '/charities' },
-  { label: 'Artists', href: '/artists' },
-  { label: 'News', href: '/news' },
-]
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Mission", href: "/mission" },
+  { label: "Charities", href: "/charities" },
+  { label: "Artists", href: "/artists" },
+  { label: "News", href: "/news" },
+];
 
 function SearchIcon({ size = 20 }: { size?: number }) {
   return (
@@ -24,43 +24,44 @@ function SearchIcon({ size = 20 }: { size?: number }) {
       stroke="currentColor"
       strokeWidth="2.5"
       strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+      strokeLinejoin="round">
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.35-4.35" />
     </svg>
-  )
+  );
 }
 
 export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
-  const links = navLinks?.length ? navLinks : FALLBACK_links
-  const [open, setOpen] = useState(false)
-  const [hidden, setHidden] = useState(false)
-  const lastY = useRef(0)
-  const pathname = usePathname()
+  const links = navLinks?.length ? navLinks : FALLBACK_links;
+  const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
+  const pathname = usePathname();
 
   // Hide on scroll-down, reveal on scroll-up
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY
+      const y = window.scrollY;
       if (y < 80) {
-        setHidden(false)
+        setHidden(false);
       } else if (y > lastY.current + 6) {
-        setHidden(true)
+        setHidden(true);
       } else if (y < lastY.current - 6) {
-        setHidden(false)
+        setHidden(false);
       }
-      lastY.current = y
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+      lastY.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
-  }, [open])
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
     <>
@@ -68,38 +69,39 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
       <header
         className="fixed top-0 inset-x-0 z-50"
         style={{
-          backgroundColor: 'var(--page-bg, #FFD200)',
-          transform: hidden ? 'translateY(-100%)' : 'translateY(0)',
-          transition: 'transform 0.32s cubic-bezier(0.4, 0, 0.2, 1)',
-        }}
-      >
+          backgroundColor: "var(--page-bg, #FFD200)",
+          transform: hidden ? "translateY(-100%)" : "translateY(0)",
+          transition: "transform 0.32s cubic-bezier(0.4, 0, 0.2, 1)",
+        }}>
         {/* Desktop nav */}
         <nav className="hidden md:flex w-full px-20 py-7 items-center justify-between">
           <div className="flex items-center gap-10">
             {links.map((link) => {
-              const isActive = link.href !== '/' && pathname.startsWith(link.href)
+              const isActive =
+                link.href !== "/" && pathname.startsWith(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`nav-link text-[14px] uppercase tracking-[0.2em] font-semibold${isActive ? ' nav-link-active' : ''}`}
-                >
+                  className={`nav-link text-[14px] uppercase tracking-[0.2em] font-semibold${isActive ? " nav-link-active" : ""}`}>
                   {link.label}
                 </Link>
-              )
+              );
             })}
+            <button
+              aria-label="Search"
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent("app:open-search"))
+              }
+              className="text-black hover:opacity-70 transition-opacity flex items-center gap-2">
+              <SearchIcon />
+              <span
+                className="hidden lg:block text-[12px] border border-black/70 px-2 py-1 leading-none tracking-widest"
+                style={{ fontFamily: "monospace" }}>
+                ⌘K
+              </span>
+            </button>
           </div>
-          <button
-            aria-label="Search"
-            onClick={() => window.dispatchEvent(new CustomEvent('app:open-search'))}
-            className="text-black hover:opacity-70 transition-opacity flex items-center gap-2"
-          >
-            <SearchIcon />
-            <span className="hidden lg:block text-[12px] border border-black/70 px-2 py-1 leading-none tracking-widest"
-              style={{ fontFamily: 'monospace' }}>
-              ⌘K
-            </span>
-          </button>
         </nav>
 
         {/* Mobile top bar */}
@@ -108,25 +110,26 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
             <button
               onClick={() => setOpen(true)}
               aria-label="Open menu"
-              className="flex flex-col gap-1.5"
-            >
+              className="flex flex-col gap-1.5">
               <span className="block w-5.5 h-[1.5px] bg-black" />
               <span className="block w-5.5 h-[1.5px] bg-black" />
               <span className="block w-5.5 h-[1.5px] bg-black" />
             </button>
             <button
               aria-label="Search"
-              onClick={() => window.dispatchEvent(new CustomEvent('app:open-search'))}
-              className="text-black hover:opacity-60 transition-opacity"
-            >
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent("app:open-search"))
+              }
+              className="text-black hover:opacity-60 transition-opacity">
               <SearchIcon size={19} />
             </button>
           </div>
           <span
             className="text-[11px] font-black uppercase tracking-[0.06em] leading-snug bg-black text-[#FFD200] px-3 py-2 text-right"
-            style={{ fontFamily: 'Balonku, sans-serif' }}
-          >
-            Eagle<br />Commonwealth
+            style={{ fontFamily: "IBM Plex Sans, sans-serif" }}>
+            Eagle
+            <br />
+            Commonwealth
           </span>
         </nav>
       </header>
@@ -137,16 +140,16 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
       {/* ── Mobile full-screen menu overlay ── */}
       <div
         className={`fixed inset-0 z-60 bg-[#FFD200] flex flex-col transition-opacity duration-200 ${
-          open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
-      >
+          open
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}>
         {/* Top bar inside menu */}
         <div className="px-6 py-5 flex items-center gap-5">
           <button
             onClick={() => setOpen(false)}
             aria-label="Close menu"
-            className="hover:opacity-60 transition-opacity"
-          >
+            className="hover:opacity-60 transition-opacity">
             <svg
               width="22"
               height="22"
@@ -155,17 +158,17 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
               stroke="currentColor"
               strokeWidth="2.5"
               strokeLinecap="round"
-              strokeLinejoin="round"
-            >
+              strokeLinejoin="round">
               <path d="M18 6 6 18" />
               <path d="m6 6 12 12" />
             </svg>
           </button>
           <button
             aria-label="Search"
-            onClick={() => window.dispatchEvent(new CustomEvent('app:open-search'))}
-            className="text-black hover:opacity-60 transition-opacity"
-          >
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent("app:open-search"))
+            }
+            className="text-black hover:opacity-60 transition-opacity">
             <SearchIcon size={19} />
           </button>
         </div>
@@ -180,8 +183,7 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block py-[1.1rem] text-[1.9rem] font-medium leading-none"
-                >
+                  className="block py-[1.1rem] text-[1.9rem] font-medium leading-none">
                   {link.label}
                 </Link>
               </li>
@@ -191,5 +193,5 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
         </div>
       </div>
     </>
-  )
+  );
 }
