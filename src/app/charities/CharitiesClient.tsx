@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import type { CharityPlacement } from '@/types'
 
 interface Props {
@@ -162,13 +163,15 @@ function PlacementCard({ placement }: { placement: CharityPlacement }) {
       style={{ boxShadow: '6px 6px 0 0 rgba(0,0,0,0.35)' }}
     >
       {/* Image */}
-      <div className="aspect-[3/4] border-b-2 border-black overflow-hidden bg-black/5">
+      <div className="relative aspect-3/4 border-b-2 border-black overflow-hidden bg-black/5">
         {placement.artwork?.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
+            fill
             src={placement.artwork.imageUrl}
             alt={placement.artwork.title}
-            className="w-full h-full object-cover"
+            className="object-cover"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            loading="lazy"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">

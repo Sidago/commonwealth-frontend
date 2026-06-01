@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import Image from 'next/image'
 import type { NewsPost } from '@/types'
 
 const CATEGORIES = ['All', 'Press', 'Donations', 'Art & Culture']
@@ -219,7 +220,7 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
         )}
       </div>
 
-      <main className="max-w-[1200px] mx-auto px-6 md:px-20 overflow-x-hidden">
+      <main className="max-w-300 mx-auto px-6 md:px-20 overflow-x-hidden">
 
         {/* ── Featured ── */}
         {featured && (
@@ -237,12 +238,14 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
               </div>
 
               {featured.cover?.url && (
-                <div className="md:col-span-8 group relative overflow-hidden bg-[#eeeeee] border-2 border-[#1a1c1c]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div className="md:col-span-8 group relative aspect-video overflow-hidden bg-[#eeeeee] border-2 border-[#1a1c1c]">
+                  <Image
+                    fill
                     src={featured.cover.url}
                     alt={featured.cover.alternativeText ?? featured.title}
-                    className="w-full aspect-[16/9] object-cover grayscale transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover grayscale transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 67vw"
+                    priority
                   />
                 </div>
               )}
@@ -341,7 +344,7 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
                             style={{ fontFamily: 'var(--font-sora)', fontSize: '18px', fontWeight: 700, lineHeight: 1.2 }}>
                             {post.title}
                           </h3>
-                          <p className="mb-8 flex-grow opacity-80"
+                          <p className="mb-8 grow opacity-80"
                             style={{ fontFamily: 'var(--font-hanken)', fontSize: '14px' }}>
                             {excerpt(post)}
                           </p>
@@ -355,11 +358,13 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
                           </div>
                         </div>
                         <div className="border-l border-[#1a1c1c] relative hidden md:block overflow-hidden">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
+                          <Image
+                            fill
                             src={post.cover!.url}
                             alt={post.cover!.alternativeText ?? post.title}
-                            className="w-full h-full object-cover grayscale opacity-80 mix-blend-multiply"
+                            className="object-cover grayscale opacity-80 mix-blend-multiply"
+                            sizes="33vw"
+                            loading="lazy"
                           />
                         </div>
                       </div>
@@ -379,7 +384,7 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
                           style={{ fontFamily: 'var(--font-sora)', fontSize: '18px', fontWeight: 700, lineHeight: 1.2 }}>
                           {post.title}
                         </h3>
-                        <p className="mb-8 flex-grow opacity-80"
+                        <p className="mb-8 grow opacity-80"
                           style={{ fontFamily: 'var(--font-hanken)', fontSize: '14px' }}>
                           {excerpt(post)}
                         </p>

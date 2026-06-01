@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { Artwork } from '@/types'
 
 const statusConfig = {
@@ -23,12 +24,14 @@ export default function GalleryCard({
 
   return (
     <article className="group flex-none w-[260px] bg-[#111111] border border-[#252525] cursor-pointer transition-all duration-300 hover:border-[#C9A55A]/40">
-      <div className="aspect-[3/4] overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={artwork.imageUrl} 
+      <div className="relative aspect-3/4 overflow-hidden">
+        <Image
+          fill
+          src={artwork.imageUrl}
           alt={artwork.title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(max-width: 768px) 100vw, 260px"
+          loading="lazy"
         />
       </div>
 

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
+import Image from 'next/image'
 import type { Artwork, Artist, NewsPost } from '@/types'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -305,13 +306,13 @@ export default function SearchModal() {
                   >
                     {/* Thumbnail */}
                     <div style={{
-                      width: '56px', height: '56px', flexShrink: 0,
+                      position: 'relative', width: '56px', height: '56px', flexShrink: 0,
                       overflow: 'hidden', border: `1px solid ${isActive ? 'rgba(0,0,0,0.15)' : '#1e1e1e'}`,
                       backgroundColor: '#161616',
                     }}>
                       {img ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={img} alt="" className="w-full h-full object-cover"
+                        <Image fill src={img} alt="" className="object-cover"
+                          sizes="56px"
                           style={{ filter: isActive ? 'none' : 'grayscale(100%) brightness(0.8)' }} />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">

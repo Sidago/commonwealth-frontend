@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useActionState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import type { Artwork } from '@/types'
 import {
   submitAcquireInquiry,
@@ -116,12 +117,14 @@ export default function ArtworkDetailClient({ artwork }: Props) {
                     borderBottom: '1px solid rgba(40,25,5,0.4)',
                   }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={artwork.imageUrl}
                     alt={artwork.title}
-                    className="w-full block"
-                    style={{ display: 'block', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.06)' }}
+                    width={800}
+                    height={1000}
+                    sizes="(max-width: 1024px) 100vw, 52vw"
+                    className="w-full h-auto block"
+                    style={{ boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.06)' }}
                   />
                   {/* Mat caption */}
                   <div className="mt-5 text-center">

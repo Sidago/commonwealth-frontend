@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import type { Artist, Artwork } from '@/types'
 
 interface Props {
@@ -96,11 +97,14 @@ export default function ArtistProfileClient({ artist }: Props) {
               className="bg-white border-2 border-black p-4 self-start w-full max-w-sm"
               style={{ boxShadow: '6px 8px 0 0 rgba(0,0,0,0.12)' }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={artist.portrait.url}
                 alt={artist.portrait.alternativeText ?? artist.name}
-                className="w-full block grayscale contrast-110"
+                width={400}
+                height={500}
+                sizes="(max-width: 768px) 100vw, 384px"
+                className="w-full h-auto grayscale contrast-110"
+                loading="lazy"
               />
               <p className="mt-3 text-center text-[9px] uppercase tracking-[0.14em] text-black/50 font-semibold" style={{ fontFamily: 'serif' }}>
                 {artist.name}
@@ -230,12 +234,14 @@ function WorkCard({ work }: { work: Artwork }) {
     <Link href={`/artwork/${work.slug}`} className="group flex flex-col gap-4">
       {/* Image in white mat */}
       <div className="bg-white border border-black p-3 overflow-hidden">
-        <div className="aspect-[4/5] overflow-hidden bg-black/5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+        <div className="relative aspect-4/5 overflow-hidden bg-black/5">
+          <Image
+            fill
             src={work.imageUrl}
             alt={work.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            loading="lazy"
           />
         </div>
       </div>

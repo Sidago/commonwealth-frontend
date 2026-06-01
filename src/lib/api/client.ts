@@ -8,7 +8,7 @@ const TOKEN = process.env.STRAPI_API_TOKEN;
 // Build fetch options per-call so the token is always read at runtime.
 // `next` is a Next.js extension to RequestInit — cast to avoid TS errors.
 function fetchOpts(): RequestInit {
-  const opts = { next: { revalidate: 60 } } as RequestInit;
+  const opts = { next: { revalidate: 3600 } } as RequestInit;
   if (TOKEN)
     (opts as Record<string, unknown>).headers = {
       Authorization: `Bearer ${TOKEN}`,

@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useRef, useCallback, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Artwork, Artist, FilterState, Partner } from "@/types";
 
 /* ── Constants ──────────────────────────────────────────── */
@@ -94,6 +95,7 @@ export default function HomePageClient({
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
   const [scrollProgress, setScrollProgress] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number>(0);
 
   /* Filtering */
   const filtered = useMemo(() => {
@@ -139,27 +141,32 @@ export default function HomePageClient({
     return () => el.removeEventListener("wheel", onWheel);
   }, []);
 
-  /* Track scroll → update progress + smoothly shift page background colour */
+  /* Track scroll → update progress + smoothly shift page background colour.
+     RAF-throttled so state + DOM writes happen at most once per frame (~16 ms). */
   const handleScroll = useCallback(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    const progress = max > 0 ? el.scrollLeft / max : 0;
-    setScrollProgress(progress);
-
-    // Start colour transition in the last 25 % of scrollable distance
-    const t = Math.max(0, Math.min(1, (progress - 0.75) / 0.25));
-    document.documentElement.style.setProperty(
-      "--page-bg",
-      lerpColor(BG_START, BG_END, t),
-    );
+    if (rafRef.current) return;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = 0;
+      const el = scrollRef.current;
+      if (!el) return;
+      const max = el.scrollWidth - el.clientWidth;
+      const progress = max > 0 ? el.scrollLeft / max : 0;
+      setScrollProgress(progress);
+      const t = Math.max(0, Math.min(1, (progress - 0.75) / 0.25));
+      document.documentElement.style.setProperty(
+        "--page-bg",
+        lerpColor(BG_START, BG_END, t),
+      );
+    });
   }, []);
 
-  /* Reset background when component unmounts / filters change scroll to 0 */
+  /* Reset background on mount; cancel any pending RAF and reset on unmount */
   useEffect(() => {
     document.documentElement.style.setProperty("--page-bg", BG_START);
-    return () =>
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
       document.documentElement.style.setProperty("--page-bg", BG_START);
+    };
   }, []);
 
   /* Arrow buttons */
@@ -310,11 +317,13 @@ export default function HomePageClient({
                 <article
                   className="w-full md:w-75 md:flex-none rounded-2xl relative overflow-hidden group cursor-pointer shadow-xl h-80 md:h-[70vh]"
                   style={{ backgroundColor: bg }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
+                    fill
                     alt={artwork.title}
                     src={artwork.imageUrl}
-                    className="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-80 transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover mix-blend-multiply opacity-80 transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 300px"
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 card-gradient" />
                   <div className="absolute inset-0 p-8 flex flex-col justify-end text-white">
@@ -389,11 +398,13 @@ export default function HomePageClient({
                     href={p.url ?? "#"}
                     className="font-bold text-2xl tracking-tight hover:opacity-80 transition-opacity">
                     {p.logoUrl ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
+                      <Image
                         src={p.logoUrl}
                         alt={p.name}
-                        className="h-8 object-contain"
+                        width={120}
+                        height={32}
+                        className="h-8 w-auto object-contain"
+                        loading="lazy"
                       />
                     ) : (
                       p.name

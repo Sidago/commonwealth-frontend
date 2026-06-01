@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import type { NewsPost } from '@/types'
 
 function catLabel(cat?: string): string {
@@ -54,12 +55,14 @@ export default function NewsPostClient({ post }: { post: NewsPost }) {
       </header>
 
       {post.cover?.url && (
-        <div className="border-2 border-[#1a1c1c] mb-12 overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+        <div className="relative aspect-video border-2 border-[#1a1c1c] mb-12 overflow-hidden">
+          <Image
+            fill
             src={post.cover.url}
             alt={post.cover.alternativeText ?? post.title}
-            className="w-full aspect-video object-cover grayscale"
+            className="object-cover grayscale"
+            sizes="(max-width: 768px) 100vw, 800px"
+            priority
           />
         </div>
       )}

@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import type { ContentPage, TeamMember, ProcessStep } from '@/types'
 
 // ── Fallbacks (used when Strapi data is absent) ───────────────────────────────
@@ -57,7 +58,7 @@ export default function AboutClient({ page }: Props) {
   const darkStep = processSteps.find(s => s.dark)
 
   return (
-    <main className="max-w-[1300px] mx-auto px-6 md:px-20">
+    <main className="max-w-325 mx-auto px-6 md:px-20">
 
       {/* ── Hero ── */}
       <section className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-end py-14 md:py-28 border-b-2 border-black">
@@ -65,7 +66,7 @@ export default function AboutClient({ page }: Props) {
           <p className="text-[10px] font-black uppercase tracking-[0.45em] text-black/40">
             The Archive · About
           </p>
-          <h1 className="text-[2rem] sm:text-[2.6rem] md:text-[5rem] font-black uppercase leading-none tracking-[-0.025em] text-black">
+          <h1 className="text-[2rem] sm:text-[2.6rem] md:text-[5rem] font-black uppercase leading-none tracking-tight text-black">
             {page.title ?? 'Preserving the Authority of Design.'}
           </h1>
         </div>
@@ -143,11 +144,13 @@ export default function AboutClient({ page }: Props) {
               style={{ boxShadow: '4px 4px 0 0 #000' }}
             >
               {acquisitionImage && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <Image
+                  fill
                   src={acquisitionImage}
                   alt={darkStep.image?.alternativeText ?? 'Archival acquisition'}
-                  className="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-luminosity group-hover:scale-105 transition-transform duration-700"
+                  className="object-cover opacity-35 mix-blend-luminosity group-hover:scale-105 transition-transform duration-700"
+                  sizes="(max-width: 1024px) 100vw, 67vw"
+                  loading="lazy"
                 />
               )}
               <div className="relative z-10 flex items-start justify-between">
@@ -171,12 +174,14 @@ export default function AboutClient({ page }: Props) {
           {preservationImage && (
             <article className="lg:col-span-8 border-2 border-black overflow-hidden min-h-65 lg:min-h-0" style={{ boxShadow: '4px 4px 0 0 #000' }}>
               <div className="relative w-full h-full min-h-65 lg:min-h-0 max-h-125">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
+                  fill
                   src={preservationImage}
                   alt={page.images?.[1]?.alternativeText ?? 'Digital preservation infrastructure'}
-                  className="w-full h-full object-cover"
+                  className="object-cover"
                   style={{ filter: 'grayscale(100%) contrast(1.1)' }}
+                  sizes="(max-width: 1024px) 100vw, 67vw"
+                  loading="lazy"
                 />
               </div>
             </article>
@@ -222,14 +227,16 @@ export default function AboutClient({ page }: Props) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
           {teamMembers.map((member) => (
             <div key={member.name} className="flex flex-col gap-3 md:gap-4">
-              <div className="border-2 border-black p-1 md:p-1.5 bg-white aspect-[3/4]" style={{ boxShadow: '4px 4px 0 0 #000' }}>
+              <div className="relative border-2 border-black p-1 md:p-1.5 bg-white aspect-3/4 overflow-hidden" style={{ boxShadow: '4px 4px 0 0 #000' }}>
                 {member.portrait?.url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <Image
+                    fill
                     src={member.portrait.url}
                     alt={member.portrait.alternativeText ?? `Portrait of ${member.name}`}
-                    className="w-full h-full object-cover"
+                    className="object-cover"
                     style={{ filter: 'grayscale(100%) contrast(1.2)' }}
+                    sizes="(max-width: 640px) 50vw, 25vw"
+                    loading="lazy"
                   />
                 ) : (
                   <div className="w-full h-full bg-black/5 flex items-center justify-center">
@@ -257,7 +264,7 @@ export default function AboutClient({ page }: Props) {
           <div className="col-span-2 md:col-span-1 flex flex-col gap-3 md:gap-4">
             <Link
               href="/charities"
-              className="border-2 border-black bg-[#FFD200] p-6 flex flex-col items-center justify-center text-center aspect-[3/4] md:aspect-[3/4] hover:bg-black hover:text-[#FFD200] transition-colors duration-300 group"
+              className="border-2 border-black bg-[#FFD200] p-6 flex flex-col items-center justify-center text-center aspect-3/4 md:aspect-3/4 hover:bg-black hover:text-[#FFD200] transition-colors duration-300 group"
               style={{ boxShadow: '4px 4px 0 0 #000' }}
             >
               <div className="w-12 h-12 border-2 border-current flex items-center justify-center mb-4 group-hover:bg-[#FFD200] group-hover:border-[#FFD200] transition-colors duration-300">

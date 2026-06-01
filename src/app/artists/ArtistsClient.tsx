@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import type { Artist } from '@/types'
 
 interface Props {
@@ -138,13 +139,15 @@ function ArtistCard({ artist }: { artist: Artist }) {
         className="bg-white border-2 border-black p-3 overflow-hidden"
         style={{ boxShadow: '4px 6px 0 0 rgba(0,0,0,0.12)' }}
       >
-        <div className="aspect-[3/4] overflow-hidden bg-black/5">
+        <div className="relative aspect-3/4 overflow-hidden bg-black/5">
           {artist.portrait?.url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <Image
+              fill
               src={artist.portrait.url}
               alt={artist.portrait.alternativeText ?? artist.name}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="object-cover group-hover:scale-105 transition-transform duration-500"
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw"
+              loading="lazy"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
