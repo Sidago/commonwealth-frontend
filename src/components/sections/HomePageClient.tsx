@@ -185,8 +185,8 @@ export default function HomePageClient({
           <section className="w-full md:flex-none md:w-200 flex flex-col justify-between gap-8 md:gap-0" style={{ minHeight: "calc(100dvh - 152px)" }}>
             <div className="flex flex-col gap-5">
               <div
-                style={{ fontFamily: "Balonku, sans-serif" }}
-                className="flex flex-col leading-none">
+                className="flex flex-col leading-none"
+                style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>
                 <div className="text-[3.5rem] md:text-[6rem] leading-[0.95] tracking-tight whitespace-nowrap">
                   EAGLE
                 </div>
