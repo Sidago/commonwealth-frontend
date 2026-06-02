@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import Navigation from "@/components/common/Nav";
 import SearchModal from "@/components/search/SearchModal";
+import TopLoader from "@/components/common/TopLoader";
 import { getGlobal } from "@/lib/api/api";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -46,6 +47,7 @@ export default async function RootLayout({
             }}
           />
         )}
+        <TopLoader />
         <Navigation navLinks={global.navigationLinks} />
         <SearchModal />
         {children}

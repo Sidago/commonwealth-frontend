@@ -124,13 +124,14 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
               <SearchIcon size={19} />
             </button>
           </div>
-          <span
+          <Link
+            href="/"
             className="text-[11px] font-black uppercase tracking-[0.06em] leading-snug bg-black text-[#FFD200] px-3 py-2 text-right"
             style={{ fontFamily: "IBM Plex Sans, sans-serif" }}>
             Eagle
             <br />
             Commonwealth
-          </span>
+          </Link>
         </nav>
       </header>
 
@@ -138,12 +139,23 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
       <Link
         href="/"
         aria-label="Eagle Commonwealth — Home"
-        className="hidden md:flex fixed top-7 right-7 z-51 flex-col justify-center bg-black text-white px-3 py-4 min-w-24 min-h-20 hover:bg-black/85 transition-colors select-none align-right text-right"
-        style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>
-        <span className="text-[#FFD200] font-black uppercase leading-none text-[1.2rem] tracking-tight">
+        className="hidden md:flex fixed top-7 right-7 z-51 flex-col justify-center bg-black text-white pe-2 py-2 w-24 h-22 select-none text-right overflow-hidden"
+        style={{
+          fontFamily: '"IBM Plex Sans", sans-serif',
+          transform: hidden ? "translateY(-150%)" : "translateY(0)",
+          transition:
+            "transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease",
+        }}
+        onMouseEnter={(e) =>
+          (e.currentTarget.style.backgroundColor = "rgba(0,0,0,0.85)")
+        }
+        onMouseLeave={(e) =>
+          (e.currentTarget.style.backgroundColor = "#000000")
+        }>
+        <span className="text-[#FFD200] font-semibold uppercase leading-none text-[1.1rem] tracking-tight">
           Eagle
         </span>
-        <span className="font-black uppercase leading-none text-[0.8rem] tracking-tight mt-0.75">
+        <span className="font-black uppercase leading-none text-[0.6rem] tracking-tight mt-1">
           Commonwealth
         </span>
         <span className="mt-1.25 text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-white/40">

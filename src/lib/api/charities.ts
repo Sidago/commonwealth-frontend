@@ -28,6 +28,7 @@ export async function getCharityPlacements(): Promise<CharityPlacement[]> {
       'charity-placements' +
       '?populate[artwork][fields][0]=title&populate[artwork][fields][1]=slug' +
       '&populate[artwork][populate][images][fields][0]=url' +
+      '&populate[artwork][populate][artist][fields][0]=name' +
       '&populate[photo][fields][0]=url&populate[photo][fields][1]=alternativeText' +
       '&pagination[pageSize]=50',
     )

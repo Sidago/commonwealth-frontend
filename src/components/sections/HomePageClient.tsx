@@ -12,7 +12,7 @@ const CARD_GAP = 24;
 const CARD_STEP = CARD_WIDTH + CARD_GAP;
 
 const BG_START = "#FFD200"; // gallery yellow
-const BG_END = "#F2BDC8"; // blush pink for end section
+const BG_END = "#F596AF"; // blush pink for end section
 
 const CARD_COLORS = [
   "#C4A86B",
@@ -39,7 +39,7 @@ const EXPLORE_LINKS = [
   { label: "Browse the full collection", href: "/" },
   { label: "Read about our charities", href: "/charities" },
   { label: "Learn about Commonwealth", href: "/about" },
-  { label: "Sign up for our newsletter", href: "/news" },
+  { label: "Our lattest news", href: "/news" },
 ];
 
 const EMPTY_FILTERS: FilterState = {
@@ -192,10 +192,9 @@ export default function HomePageClient({
           <section className="w-full md:flex-none md:w-200 flex flex-col justify-between gap-8 md:gap-0" style={{ minHeight: "calc(100dvh - 152px)" }}>
             <div className="flex flex-col gap-6">
               <h1
-                className="font-black tracking-tight"
+                className="font-semibold tracking-wide leading-[1.02] max-w-xl"
                 style={{
-                  fontFamily: '"IBM Plex Sans", sans-serif',
-                  fontSize: 'clamp(3rem, 7vw, 6.5rem)',
+                  fontSize: 'clamp(2.5rem, 4.5vw, 5rem)',
                   lineHeight: '1.02',
                   wordBreak: 'break-word',
                 }}>
@@ -364,7 +363,7 @@ export default function HomePageClient({
 
           {/* ── End section — "Explore more" ── */}
           <section
-            className="w-fit md:flex-none md:h-full flex flex-col justify-between px-6 py-10 md:px-16"
+            className="w-fit md:flex-none flex flex-col justify-between px-6 py-10 md:pb-25 md:pt-10 md:px-16"
             style={{ minWidth: "70vw" }}>
             {/* Explore more links */}
             <div>
@@ -418,7 +417,7 @@ export default function HomePageClient({
       </div>
 
       {/* ── Scroll progress indicator (desktop only) ── */}
-      <div className="hidden md:block fixed bottom-8 right-8 pointer-events-none z-40">
+      <div className="hidden md:block fixed bottom-5 right-5 pointer-events-none z-40">
         <div className="flex items-center gap-3 bg-(--page-bg)/90 backdrop-blur-sm px-4 py-2.5 rounded-xl shadow-md text-sm font-bold border border-black/10">
           <span className="text-[11px] uppercase tracking-widest">
             Scroll for more
