@@ -105,7 +105,7 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
         </nav>
 
         {/* Mobile top bar */}
-        <nav className="md:hidden w-full px-6 py-5 flex items-center justify-between">
+        <nav className="md:hidden w-full px-6 py-5 flex items-center">
           <div className="flex items-center gap-5">
             <button
               onClick={() => setOpen(true)}
@@ -124,22 +124,14 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
               <SearchIcon size={19} />
             </button>
           </div>
-          <Link
-            href="/"
-            className="text-[11px] font-black uppercase tracking-[0.06em] leading-snug bg-black text-[#FFD200] px-3 py-2 text-right"
-            style={{ fontFamily: "IBM Plex Sans, sans-serif" }}>
-            Eagle
-            <br />
-            Commonwealth
-          </Link>
         </nav>
       </header>
 
-      {/* ── Corner logo — fixed, independent of the nav bar (desktop only) ── */}
+      {/* ── Corner logo — fixed, independent of the nav bar ── */}
       <Link
         href="/"
         aria-label="Eagle Commonwealth — Home"
-        className="hidden md:flex fixed top-7 right-7 z-51 flex-col justify-center bg-black text-white pe-2 py-2 w-24 h-22 select-none text-right overflow-hidden"
+        className="flex md:flex fixed top-5 right-5 z-51 flex-col justify-center bg-black text-white pe-2 py-2 w-20 md:w-22 h-18 md:h-20 select-none text-right overflow-hidden"
         style={{
           fontFamily: '"IBM Plex Sans", sans-serif',
           transform: hidden ? "translateY(-150%)" : "translateY(0)",
@@ -152,10 +144,10 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
         onMouseLeave={(e) =>
           (e.currentTarget.style.backgroundColor = "#000000")
         }>
-        <span className="text-[#FFD200] font-semibold uppercase leading-none text-[1.1rem] tracking-tight">
+        <span className="text-[#FFD200] font-semibold uppercase leading-none text-[1rem] md:text-[1.1rem] tracking-tight">
           Eagle
         </span>
-        <span className="font-black uppercase leading-none text-[0.6rem] tracking-tight mt-1">
+        <span className="font-black uppercase leading-none text-[0.5rem] md:text-[0.55rem] tracking-tight mt-1">
           Commonwealth
         </span>
         <span className="mt-1.25 text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-white/40">

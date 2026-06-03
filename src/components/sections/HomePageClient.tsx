@@ -7,7 +7,7 @@ import { Artwork, Artist, FilterState, Partner } from "@/types";
 
 /* ── Constants ──────────────────────────────────────────── */
 
-const CARD_WIDTH = 300;
+const CARD_WIDTH = 240;
 const CARD_GAP = 24;
 const CARD_STEP = CARD_WIDTH + CARD_GAP;
 
@@ -90,7 +90,7 @@ export default function HomePageClient({
   artists,
   partners,
   heroTitle = "Discover the Commonwealth Collection",
-  heroSubtitle = "A curated gallery of exceptional artworks — each piece a testament to creativity, culture, and giving back.",
+  heroSubtitle = "Welcome to the Eagle Commonwealth! Plan your visit, book tickets online. Beware of scammers, buy your tickets safely at our official site tickets.vangoghmuseum.com.",
 }: Props) {
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -187,20 +187,22 @@ export default function HomePageClient({
         ref={scrollRef}
         onScroll={handleScroll}
         className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden md:overflow-x-auto md:overflow-y-hidden no-scrollbar">
-        <div className="flex flex-col md:flex-row md:h-full md:w-max gap-10 md:gap-18 px-6 md:px-20 py-8 md:py-10">
+        <div className="flex flex-col md:flex-row md:h-full md:w-max gap-10 md:gap-18 px-6 md:px-20 py-8">
           {/* ── Hero section ── */}
-          <section className="w-full md:flex-none md:w-200 flex flex-col justify-between gap-8 md:gap-0" style={{ minHeight: "calc(100dvh - 152px)" }}>
-            <div className="flex flex-col gap-6">
+          <section
+            className="w-full md:flex-none md:w-180 flex flex-col justify-center gap-8 md:gap-4"
+            style={{ minHeight: "calc(100dvh - 152px)" }}>
+            <div className="flex flex-col gap-2">
               <h1
                 className="font-semibold tracking-wide leading-[1.02] max-w-xl"
                 style={{
-                  fontSize: 'clamp(2.5rem, 4.5vw, 5rem)',
-                  lineHeight: '1.02',
-                  wordBreak: 'break-word',
+                  fontSize: "clamp(2.2rem, 4.2vw, 4.7rem)",
+                  lineHeight: "1.02",
+                  wordBreak: "break-word",
                 }}>
                 {heroTitle}
               </h1>
-              <p className="text-[16px] leading-relaxed font-medium text-black/70 max-w-sm">
+              <p className="text-[16px] leading-relaxed font-medium text-black/70 max-w-lg">
                 {heroSubtitle}
               </p>
             </div>
@@ -208,9 +210,18 @@ export default function HomePageClient({
             <div className="flex flex-col gap-3">
               {/* Search */}
               <div className="flex items-center max-w-md mt-2 gap-2.5 border-2 border-black px-3 py-2 focus-within:bg-black/[0.05] transition-colors">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-40 shrink-0">
-                  <circle cx="11" cy="11" r="8"/>
-                  <path d="m21 21-4.35-4.35"/>
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="opacity-40 shrink-0">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
                 </svg>
                 <input
                   type="text"
@@ -223,8 +234,17 @@ export default function HomePageClient({
                   <button
                     onClick={() => setFilter("search", "")}
                     className="opacity-40 hover:opacity-100 transition-opacity shrink-0">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round">
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
                     </svg>
                   </button>
                 )}
@@ -236,9 +256,18 @@ export default function HomePageClient({
                   Medium
                 </span>
                 <div className="flex flex-wrap gap-1.5">
-                  <Pill label="All" active={!filters.medium} onClick={() => setFilter("medium", "")} />
+                  <Pill
+                    label="All"
+                    active={!filters.medium}
+                    onClick={() => setFilter("medium", "")}
+                  />
                   {mediums.map((m) => (
-                    <Pill key={m} label={m} active={filters.medium === m} onClick={() => setFilter("medium", m)} />
+                    <Pill
+                      key={m}
+                      label={m}
+                      active={filters.medium === m}
+                      onClick={() => setFilter("medium", m)}
+                    />
                   ))}
                 </div>
               </div>
@@ -249,10 +278,29 @@ export default function HomePageClient({
                   Status
                 </span>
                 <div className="flex flex-wrap gap-1.5">
-                  <Pill label="All" active={!filters.status} onClick={() => setFilter("status", "")} />
-                  <StatusPill label="Available" dot="#FFD200" active={filters.status === "available"} onClick={() => setFilter("status", "available")} />
-                  <StatusPill label="Donated" dot="#7ED8A8" active={filters.status === "donated"} onClick={() => setFilter("status", "donated")} />
-                  <StatusPill label="Sold" dot="#BDBDBD" active={filters.status === "sold"} onClick={() => setFilter("status", "sold")} />
+                  <Pill
+                    label="All"
+                    active={!filters.status}
+                    onClick={() => setFilter("status", "")}
+                  />
+                  <StatusPill
+                    label="Available"
+                    dot="#FFD200"
+                    active={filters.status === "available"}
+                    onClick={() => setFilter("status", "available")}
+                  />
+                  <StatusPill
+                    label="Donated"
+                    dot="#7ED8A8"
+                    active={filters.status === "donated"}
+                    onClick={() => setFilter("status", "donated")}
+                  />
+                  <StatusPill
+                    label="Sold"
+                    dot="#BDBDBD"
+                    active={filters.status === "sold"}
+                    onClick={() => setFilter("status", "sold")}
+                  />
                 </div>
               </div>
 
@@ -314,14 +362,14 @@ export default function HomePageClient({
               const href = artwork.slug ? `/artwork/${artwork.slug}` : null;
               const card = (
                 <article
-                  className="w-full md:w-75 md:flex-none rounded-2xl relative overflow-hidden group cursor-pointer shadow-xl h-[67vh]"
+                  className="w-full md:min-w-70 md:flex-none rounded-2xl relative overflow-hidden group cursor-pointer h-[67vh] sm:h-[110vh] md:h-[70vh]"
                   style={{ backgroundColor: bg }}>
                   <Image
                     fill
                     alt={artwork.title}
                     src={artwork.imageUrl}
                     className="object-cover mix-blend-multiply opacity-80 transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 300px"
+                    sizes="(max-width: 700px) 100vw, 280px"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 card-gradient" />
@@ -352,11 +400,11 @@ export default function HomePageClient({
                 <Link
                   key={artwork.id}
                   href={href}
-                  className="block md:flex-none md:w-75">
+                  className="block md:flex-none md:w-60 md:self-center">
                   {card}
                 </Link>
               ) : (
-                <div key={artwork.id}>{card}</div>
+                <div key={artwork.id} className="md:flex-none md:w-60 md:self-center">{card}</div>
               );
             })
           )}
@@ -418,7 +466,7 @@ export default function HomePageClient({
 
       {/* ── Scroll progress indicator (desktop only) ── */}
       <div className="hidden md:block fixed bottom-5 right-5 pointer-events-none z-40">
-        <div className="flex items-center gap-3 bg-(--page-bg)/90 backdrop-blur-sm px-4 py-2.5 rounded-xl shadow-md text-sm font-bold border border-black/10">
+        <div className="flex items-center gap-3 bg-(--page-bg)/90 px-4 py-2.5 rounded-xl text-sm font-bold">
           <span className="text-[11px] uppercase tracking-widest">
             Scroll for more
           </span>
@@ -489,7 +537,10 @@ function StatusPill({
       className={`flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide border-2 border-black transition-colors ${
         active ? "bg-black text-[#FFD200]" : "hover:bg-black/10"
       }`}>
-      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: dot }} />
+      <span
+        className="w-1.5 h-1.5 rounded-full shrink-0"
+        style={{ backgroundColor: dot }}
+      />
       {label}
     </button>
   );
