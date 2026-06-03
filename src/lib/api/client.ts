@@ -42,6 +42,21 @@ export interface S5Seo {
   structuredData?: unknown;
 }
 
+// ── Health check ─────────────────────────────────────────────────────────────
+
+export async function checkStrapiHealth(): Promise<void> {
+  try {
+    const res = await fetch(`${STRAPI}/_health`, { cache: "no-store" });
+    if (res.status === 204) {
+      console.log(`[Strapi] ✓ API reachable at ${STRAPI}`);
+    } else {
+      console.warn(`[Strapi] ⚠ API responded with unexpected status ${res.status} at ${STRAPI}`);
+    }
+  } catch (err) {
+    console.error(`[Strapi] ✗ API unreachable at ${STRAPI}`, err);
+  }
+}
+
 // ── HTTP helper ───────────────────────────────────────────────────────────────
 
 export async function strapiGet<T>(path: string): Promise<T> {

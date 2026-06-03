@@ -5,6 +5,7 @@ import Navigation from "@/components/common/Nav";
 import SearchModal from "@/components/search/SearchModal";
 import TopLoader from "@/components/common/TopLoader";
 import { getGlobal } from "@/lib/api/api";
+import { checkStrapiHealth } from "@/lib/api/client";
 
 export async function generateMetadata(): Promise<Metadata> {
   const global = await getGlobal();
@@ -33,6 +34,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const isDev = process.env.NODE_ENV === "development";
+  await checkStrapiHealth();
   const global = await getGlobal();
   return (
     <html lang="en">
