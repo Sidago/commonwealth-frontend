@@ -67,7 +67,7 @@ export async function strapiGet<T>(path: string): Promise<T> {
     console.error(`[Strapi] ✗ network error on ${path}:`, err);
     throw err;
   }
-  console.log(`[Strapi] ← ${res.status} ${path}`);
+  console.log(`[${STRAPI}] ← ${res.status} ${path}`);
   if (!res.ok) throw new Error(`Strapi ${res.status}: ${path}`);
   const json = await res.json();
   return json.data as T;
