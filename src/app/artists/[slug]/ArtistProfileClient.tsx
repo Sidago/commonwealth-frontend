@@ -104,7 +104,7 @@ export default function ArtistProfileClient({ artist }: Props) {
                 height={500}
                 sizes="(max-width: 768px) 100vw, 384px"
                 className="w-full h-auto grayscale contrast-110"
-                loading="lazy"
+                priority
               />
               <p className="mt-3 text-center text-[9px] uppercase tracking-[0.14em] text-black/50 font-semibold" style={{ fontFamily: 'serif' }}>
                 {artist.name}

@@ -76,7 +76,10 @@ export async function strapiGet<T>(path: string): Promise<T> {
 // ── Shared mappers ────────────────────────────────────────────────────────────
 
 export function mediaUrl(url: string): string {
-  return url.startsWith("http") ? url : `${STRAPI}${url}`;
+  if (url.startsWith("http")) return url;
+  // /uploads/* is proxied through Next.js rewrites → avoids private-IP block
+  if (url.startsWith("/uploads/")) return url;
+  return `${STRAPI}${url}`;
 }
 
 export function mapMedia(m: S5Media | null | undefined): StrapiMedia | null {

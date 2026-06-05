@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ArtistPage({ params }: Props) {
   const { slug } = await params
   const artist = await getArtist(slug)
+  console.log("Fetched artist for slug:", slug, artist);
   if (!artist) notFound()
   return <ArtistProfileClient artist={artist} />
 }

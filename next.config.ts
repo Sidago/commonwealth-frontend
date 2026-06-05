@@ -1,10 +1,22 @@
 import type { NextConfig } from "next";
 
+const STRAPI_INTERNAL =
+  process.env.STRAPI_INTERNAL_URL ??
+  process.env.NEXT_PUBLIC_STRAPI_URL ??
+  "http://localhost:6201";
+
 const nextConfig: NextConfig = {
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
+  async rewrites() {
+    return [
+      {
+        source: "/uploads/:path*",
+        destination: `${STRAPI_INTERNAL}/uploads/:path*`,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
-      { protocol: "http", hostname: "localhost", port: "6201" },
       { protocol: "https", hostname: "picsum.photos" },
     ],
     formats: ["image/avif", "image/webp"],
