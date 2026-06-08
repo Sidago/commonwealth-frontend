@@ -1,10 +1,11 @@
 'use client'
 
-import { useState, useMemo, useEffect, useRef, useCallback } from 'react'
+import { useState, useMemo, useEffect, useRef, useCallback, useActionState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import type { NewsPost } from '@/types'
+import type { NewsPost, NewsPage } from '@/types'
+import { subscribeToNewsletter, type NewsletterResult } from '@/app/actions/newsletter'
 
 const CATEGORIES = ['All', 'Press', 'Donations', 'Art & Culture']
 const PAGE_SIZE = 9
@@ -54,7 +55,7 @@ function ghostPos(clientX: number, clientY: number) {
 
 // ── Main component ────────────────────────────────────────────────────────────
 
-export default function NewsClient({ posts }: { posts: NewsPost[] }) {
+export default function NewsClient({ page: newsPage, posts }: { page: NewsPage; posts: NewsPost[] }) {
   const router = useRouter()
   const [activeCat, setActiveCat] = useState('All')
   const [search, setSearch] = useState('')
@@ -229,7 +230,7 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
               <div className="md:col-span-12 mb-8">
                 <span className="bg-[#ffd700] text-[#705e00] px-3 py-1 inline-block mb-4"
                   style={{ fontFamily: 'var(--font-jetbrains)', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                  FEATURED EDITORIAL
+                  {newsPage.featuredLabel ?? 'Featured Editorial'}
                 </span>
                 <h1 className="leading-none uppercase mb-8"
                   style={{ fontFamily: 'var(--font-sora)', fontSize: 'clamp(2.2rem, 6vw, 5rem)', fontWeight: 800 }}>
@@ -402,7 +403,7 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
                 )
               })}
 
-              {page === 1 && <NewsletterCard />}
+              {page === 1 && <NewsletterCard newsPage={newsPage} />}
             </div>
           )}
         </section>
@@ -448,47 +449,53 @@ export default function NewsClient({ posts }: { posts: NewsPost[] }) {
   )
 }
 
-function NewsletterCard() {
-  const [email, setEmail] = useState('')
-  const [submitted, setSubmitted] = useState(false)
+function NewsletterCard({ newsPage }: { newsPage: NewsPage }) {
+  const [state, action, pending] = useActionState<NewsletterResult | null, FormData>(
+    subscribeToNewsletter,
+    null,
+  )
 
   return (
     <article className="flex flex-col border-2 border-[#1a1c1c] p-6 bg-[#ffd700] text-[#1a1c1c]">
       <div className="mb-12">
         <span className="font-bold uppercase tracking-widest border-b border-[#1a1c1c] pb-1"
           style={{ fontFamily: 'var(--font-jetbrains)', fontSize: '11px' }}>
-          COMMUNICATIONS
+          {newsPage.newsletterBadge ?? 'Communications'}
         </span>
       </div>
       <h3 className="uppercase mb-4"
         style={{ fontFamily: 'var(--font-sora)', fontSize: '20px', fontWeight: 700, lineHeight: 1.2 }}>
-        SUBSCRIBE TO THE COMMONWEALTH JOURNAL
+        {newsPage.newsletterTitle ?? 'Subscribe to the Commonwealth Journal'}
       </h3>
       <p className="mb-8" style={{ fontFamily: 'var(--font-hanken)', fontSize: '14px' }}>
-        Weekly insights into the intersection of heritage, art, and the future of institutional curation.
+        {newsPage.newsletterSubtitle ?? 'Weekly insights into the intersection of heritage, art, and the future of institutional curation.'}
       </p>
       <div className="mt-auto">
-        {submitted ? (
+        {state?.success ? (
           <p style={{ fontFamily: 'var(--font-jetbrains)', fontSize: '11px', fontWeight: 700 }} className="uppercase">
-            THANK YOU — YOU ARE SUBSCRIBED
+            Thank you — you are subscribed
           </p>
         ) : (
-          <>
+          <form action={action}>
             <input
               type="email"
+              name="email"
               placeholder="EMAIL ADDRESS"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
+              required
               className="w-full bg-transparent border-b-2 border-[#1a1c1c] py-2 focus:outline-none mb-4 placeholder:opacity-50 lowercase"
               style={{ fontFamily: 'var(--font-jetbrains)', fontSize: '12px' }}
             />
+            {state?.error && (
+              <p className="text-red-700 text-[11px] font-bold mb-3">{state.error}</p>
+            )}
             <button
-              onClick={() => email && setSubmitted(true)}
-              className="w-full py-3 bg-[#1a1c1c] text-[#f9f9f9] font-bold uppercase border-2 border-[#1a1c1c] hover:bg-[#f9f9f9] hover:text-[#1a1c1c] transition-all"
+              type="submit"
+              disabled={pending}
+              className="w-full py-3 bg-[#1a1c1c] text-[#f9f9f9] font-bold uppercase border-2 border-[#1a1c1c] hover:bg-[#f9f9f9] hover:text-[#1a1c1c] transition-all disabled:opacity-50"
               style={{ fontFamily: 'var(--font-jetbrains)', fontSize: '11px' }}>
-              Join Dispatch
+              {pending ? 'Subscribing…' : (newsPage.newsletterBtnLabel ?? 'Join Dispatch')}
             </button>
-          </>
+          </form>
         )}
       </div>
     </article>

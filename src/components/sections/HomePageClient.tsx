@@ -46,7 +46,7 @@ const EMPTY_FILTERS: FilterState = {
   medium: "",
   type: "",
   artist: "",
-  status: "",
+  collectionStatus: "",
   search: "",
 };
 
@@ -103,7 +103,7 @@ export default function HomePageClient({
       if (filters.medium && a.medium !== filters.medium) return false;
       if (filters.type && a.type !== filters.type) return false;
       if (filters.artist && a.artist.name !== filters.artist) return false;
-      if (filters.status && a.status !== filters.status) return false;
+      if (filters.collectionStatus && a.collectionStatus !== filters.collectionStatus) return false;
       if (filters.search) {
         const q = filters.search.toLowerCase();
         return (
@@ -280,26 +280,26 @@ export default function HomePageClient({
                 <div className="flex flex-wrap gap-1.5">
                   <Pill
                     label="All"
-                    active={!filters.status}
-                    onClick={() => setFilter("status", "")}
+                    active={!filters.collectionStatus}
+                    onClick={() => setFilter("collectionStatus", "")}
                   />
                   <StatusPill
                     label="Available"
                     dot="#FFD200"
-                    active={filters.status === "available"}
-                    onClick={() => setFilter("status", "available")}
+                    active={filters.collectionStatus === "available"}
+                    onClick={() => setFilter("collectionStatus", "available")}
                   />
                   <StatusPill
                     label="Donated"
                     dot="#7ED8A8"
-                    active={filters.status === "donated"}
-                    onClick={() => setFilter("status", "donated")}
+                    active={filters.collectionStatus === "donated"}
+                    onClick={() => setFilter("collectionStatus", "donated")}
                   />
                   <StatusPill
                     label="Sold"
                     dot="#BDBDBD"
-                    active={filters.status === "sold"}
-                    onClick={() => setFilter("status", "sold")}
+                    active={filters.collectionStatus === "sold"}
+                    onClick={() => setFilter("collectionStatus", "sold")}
                   />
                 </div>
               </div>
@@ -357,7 +357,7 @@ export default function HomePageClient({
             </div>
           ) : (
             filtered.map((artwork, i) => {
-              const status = STATUS_CONFIG[artwork.status];
+              const status = STATUS_CONFIG[artwork.collectionStatus] ?? STATUS_CONFIG.available;
               const bg = CARD_COLORS[i % CARD_COLORS.length];
               const href = artwork.slug ? `/artwork/${artwork.slug}` : null;
               const card = (

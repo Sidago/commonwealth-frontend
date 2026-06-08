@@ -20,7 +20,7 @@ export default function GalleryCard({
   onFilterByMedium,
   onFilterByType,
 }: Props) {
-  const status = statusConfig[artwork.status]
+  const status = statusConfig[artwork.collectionStatus]
 
   return (
     <article className="group flex-none w-[260px] bg-[#111111] border border-[#252525] cursor-pointer transition-all duration-300 hover:border-[#C9A55A]/40">

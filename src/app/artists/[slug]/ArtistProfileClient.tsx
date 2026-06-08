@@ -224,9 +224,9 @@ function MetaBlock({ label, value }: { label: string; value: string }) {
 // ── Work card ─────────────────────────────────────────────────────────────────
 
 function WorkCard({ work }: { work: Artwork }) {
-  const badge = STATUS_CONFIG[work.status]
+  const badge = STATUS_CONFIG[work.collectionStatus]
   const badgeLabel =
-    work.status === 'donated' && work.placementOrg
+    work.collectionStatus === 'donated' && work.placementOrg
       ? `Donated — ${work.placementOrg}`
       : badge.label
 

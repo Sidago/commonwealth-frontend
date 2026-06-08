@@ -15,7 +15,7 @@ const emptyFilters: FilterState = {
   medium: '',
   type: '',
   artist: '',
-  status: '',
+  collectionStatus: '',
   search: '',
 }
 
@@ -27,7 +27,7 @@ export default function Gallery({ artworks, mediums, types, artists }: Props) {
       if (filters.medium && a.medium !== filters.medium) return false
       if (filters.type && a.type !== filters.type) return false
       if (filters.artist && a.artist.name !== filters.artist) return false
-      if (filters.status && a.status !== filters.status) return false
+      if (filters.collectionStatus && a.collectionStatus !== filters.collectionStatus) return false
       if (filters.search) {
         const q = filters.search.toLowerCase()
         return (
@@ -92,10 +92,10 @@ export default function Gallery({ artworks, mediums, types, artists }: Props) {
             />
             <FilterSelect
               label="Status"
-              value={filters.status}
+              value={filters.collectionStatus}
               options={['available', 'donated', 'sold']}
               displayMap={{ available: 'Available', donated: 'Donated', sold: 'Sold' }}
-              onChange={v => setFilter('status', v)}
+              onChange={v => setFilter('collectionStatus', v)}
             />
 
             {hasActiveFilters && (

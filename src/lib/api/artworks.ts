@@ -25,7 +25,7 @@ export interface S5Artwork {
   condition?: string
   signature?: boolean
   series?: string
-  status: 'available' | 'donated' | 'sold'
+  collectionStatus: 'available' | 'donated' | 'sold'
   placementOrg?: string
   provenance?: string
   description?: string
@@ -54,7 +54,7 @@ export function mapArtwork(item: S5Artwork): Artwork {
     condition: item.condition,
     signature: item.signature,
     series: item.series,
-    status: item.status ?? 'available',
+    collectionStatus: item.collectionStatus ?? 'available',
     placementOrg: item.placementOrg,
     provenance: item.provenance,
     description: item.description,
@@ -89,6 +89,27 @@ export async function getArtworks(): Promise<Artwork[]> {
   } catch {
     const { mockArtworks } = await import('./mockData')
     return mockArtworks
+  }
+}
+
+export async function getDonatedArtworks(): Promise<Artwork[]> {
+  try {
+    const data = await strapiGet<S5Artwork[]>(
+      'artworks' +
+        '?populate[images][fields][0]=url&populate[images][fields][1]=alternativeText' +
+        '&populate[artist][fields][0]=name' +
+        '&filters[collectionStatus][$eq]=donated' +
+        '&pagination[pageSize]=50' +
+        '&sort=title:asc',
+    )
+    if (!data?.length) {
+      const { mockArtworks } = await import('./mockData')
+      return mockArtworks.filter((a) => a.collectionStatus === 'donated')
+    }
+    return data.map(mapArtwork)
+  } catch {
+    const { mockArtworks } = await import('./mockData')
+    return mockArtworks.filter((a) => a.collectionStatus === 'donated')
   }
 }
 

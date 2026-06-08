@@ -68,9 +68,9 @@ interface Props {
 export default function ArtworkDetailClient({ artwork }: Props) {
   const [activeModal, setActiveModal] = useModalState()
 
-  const badge = STATUS_CONFIG[artwork.status]
+  const badge = STATUS_CONFIG[artwork.collectionStatus]
   const badgeLabel =
-    artwork.status === 'donated' && artwork.placementOrg
+    artwork.collectionStatus === 'donated' && artwork.placementOrg
       ? `Donated — ${artwork.placementOrg}`
       : badge.label
 

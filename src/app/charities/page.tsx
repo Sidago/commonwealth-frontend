@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { getCharityPlacements } from '@/lib/api/charities'
+import { getCharitiesPage } from '@/lib/api/pages'
+import { getDonatedArtworks } from '@/lib/api/artworks'
 import CharitiesClient from './CharitiesClient'
 
 export const metadata: Metadata = {
@@ -9,6 +10,9 @@ export const metadata: Metadata = {
 }
 
 export default async function CharitiesPage() {
-  const placements = await getCharityPlacements()
-  return <CharitiesClient placements={placements} />
+  const [page, artworks] = await Promise.all([
+    getCharitiesPage(),
+    getDonatedArtworks(),
+  ])
+  return <CharitiesClient page={page} artworks={artworks} />
 }

@@ -38,7 +38,7 @@ export interface Artwork {
   condition?: string
   signature?: boolean
   series?: string
-  status: 'available' | 'donated' | 'sold'
+  collectionStatus: 'available' | 'donated' | 'sold'
   placementOrg?: string
   provenance?: string
   description?: string
@@ -77,7 +77,7 @@ export interface FilterState {
   medium: string
   type: string
   artist: string
-  status: string
+  collectionStatus: string
   search: string
 }
 
@@ -124,6 +124,60 @@ export interface ContentPage {
   teamMembers?: TeamMember[]
   processSteps?: ProcessStep[]
   tickerItems?: string[]
+  seo?: Seo | null
+}
+
+export interface OrgType {
+  label: string
+  iconKey?: string
+}
+
+export interface CharitiesPage extends ContentPage {
+  commitmentTitle?: string
+  commitmentSubtitle?: string
+  orgTypes?: OrgType[]
+  ctaBadge?: string
+  ctaTitle?: string
+  ctaSubtitle?: string
+  ctaBtnLabel?: string
+}
+
+export interface MissionValueCard {
+  number: string
+  title: string
+  description: string
+  dark?: boolean
+}
+
+export interface MissionPage extends ContentPage {
+  heroBadge?: string
+  heroHeadlinePart1?: string
+  heroHeadlinePart2?: string
+  heroHeadlineAccent?: string
+  heroSubtitle?: string
+  heroPrimaryBtnLabel?: string
+  heroPrimaryBtnHref?: string
+  heroSecondaryBtnLabel?: string
+  heroSecondaryBtnHref?: string
+  heroCardLabel?: string
+  heroWorksCount?: string
+  heroPlacementsCount?: string
+  caseSectionLabel?: string
+  caseTitle?: string
+  blockquote?: string
+  blockquoteAuthor?: string
+  valueCards?: MissionValueCard[]
+  correspondence?: string
+  correspondenceAuthor?: string
+  correspondenceYear?: string
+}
+
+export interface NewsPage {
+  featuredLabel?: string
+  newsletterBadge?: string
+  newsletterTitle?: string
+  newsletterSubtitle?: string
+  newsletterBtnLabel?: string
   seo?: Seo | null
 }
 

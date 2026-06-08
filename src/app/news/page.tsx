@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getNewsPosts } from '@/lib/api/news'
+import { getNewsPage } from '@/lib/api/pages'
 import NewsClient from './NewsClient'
 
 export const metadata: Metadata = {
@@ -8,6 +9,6 @@ export const metadata: Metadata = {
 }
 
 export default async function NewsPage() {
-  const posts = await getNewsPosts()
-  return <NewsClient posts={posts} />
+  const [page, posts] = await Promise.all([getNewsPage(), getNewsPosts()])
+  return <NewsClient page={page} posts={posts} />
 }

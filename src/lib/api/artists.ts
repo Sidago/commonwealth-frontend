@@ -72,7 +72,7 @@ const DETAIL_POPULATE =
 
 const ARTIST_ARTWORKS_POPULATE =
   "?populate[images][fields][0]=url&populate[images][fields][1]=alternativeText" +
-  "&fields[0]=title&fields[1]=slug&fields[2]=status&fields[3]=year" +
+  "&fields[0]=title&fields[1]=slug&fields[2]=collectionStatus&fields[3]=year" +
   "&fields[4]=medium&fields[5]=type&fields[6]=placementOrg";
 
 export async function getArtists(): Promise<Artist[]> {

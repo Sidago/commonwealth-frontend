@@ -1,4 +1,4 @@
-import type { HomePage, ContentPage, TeamMember, ProcessStep } from "@/types";
+import type { HomePage, ContentPage, CharitiesPage, OrgType, MissionPage, MissionValueCard, NewsPage, TeamMember, ProcessStep } from "@/types";
 import { strapiGet, mapMedia, mapSeo, S5Media, S5Seo } from "./client";
 import { mapArtwork, S5Artwork } from "./artworks";
 
@@ -27,6 +27,10 @@ interface S5ProcessStep {
   dark?: boolean;
 }
 
+interface S5TickerItem {
+  text: string;
+}
+
 interface S5ContentPage {
   title?: string;
   body?: string;
@@ -34,8 +38,62 @@ interface S5ContentPage {
   images?: S5Media[];
   teamMembers?: S5TeamMember[];
   processSteps?: S5ProcessStep[];
-  tickerItems?: unknown;
+  tickerItems?: S5TickerItem[];
   seo?: S5Seo | null;
+}
+
+interface S5NewsPage {
+  featuredLabel?: string;
+  newsletterBadge?: string;
+  newsletterTitle?: string;
+  newsletterSubtitle?: string;
+  newsletterBtnLabel?: string;
+  seo?: S5Seo | null;
+}
+
+interface S5OrgType {
+  label: string;
+  iconKey?: string;
+}
+
+interface S5CharitiesPage extends S5ContentPage {
+  commitmentTitle?: string;
+  commitmentSubtitle?: string;
+  orgTypes?: S5OrgType[];
+  ctaBadge?: string;
+  ctaTitle?: string;
+  ctaSubtitle?: string;
+  ctaBtnLabel?: string;
+}
+
+interface S5MissionValueCard {
+  number: string;
+  title: string;
+  description: string;
+  dark?: boolean;
+}
+
+interface S5MissionPage extends S5ContentPage {
+  heroBadge?: string;
+  heroHeadlinePart1?: string;
+  heroHeadlinePart2?: string;
+  heroHeadlineAccent?: string;
+  heroSubtitle?: string;
+  heroPrimaryBtnLabel?: string;
+  heroPrimaryBtnHref?: string;
+  heroSecondaryBtnLabel?: string;
+  heroSecondaryBtnHref?: string;
+  heroCardLabel?: string;
+  heroWorksCount?: string;
+  heroPlacementsCount?: string;
+  caseSectionLabel?: string;
+  caseTitle?: string;
+  blockquote?: string;
+  blockquoteAuthor?: string;
+  valueCards?: S5MissionValueCard[];
+  correspondence?: string;
+  correspondenceAuthor?: string;
+  correspondenceYear?: string;
 }
 
 // ── Mappers ───────────────────────────────────────────────────────────────────
@@ -68,10 +126,60 @@ function mapContentPage(data: S5ContentPage | null): ContentPage {
     images: data.images?.map((m) => mapMedia(m)!).filter(Boolean),
     teamMembers: data.teamMembers?.map(mapTeamMember),
     processSteps: data.processSteps?.map(mapProcessStep),
-    tickerItems: Array.isArray(data.tickerItems)
-      ? (data.tickerItems as string[]).filter((v) => typeof v === "string")
-      : undefined,
+    tickerItems: data.tickerItems?.map((v) => v.text).filter(Boolean),
     seo: mapSeo(data.seo),
+  };
+}
+
+function mapCharitiesPage(data: S5CharitiesPage | null): CharitiesPage {
+  const base = mapContentPage(data);
+  if (!data) return base;
+  return {
+    ...base,
+    commitmentTitle: data.commitmentTitle,
+    commitmentSubtitle: data.commitmentSubtitle,
+    orgTypes: data.orgTypes?.map(
+      (o): OrgType => ({ label: o.label, iconKey: o.iconKey }),
+    ),
+    ctaBadge: data.ctaBadge,
+    ctaTitle: data.ctaTitle,
+    ctaSubtitle: data.ctaSubtitle,
+    ctaBtnLabel: data.ctaBtnLabel,
+  };
+}
+
+function mapMissionPage(data: S5MissionPage | null): MissionPage {
+  const base = mapContentPage(data);
+  if (!data) return base;
+  return {
+    ...base,
+    heroBadge: data.heroBadge,
+    heroHeadlinePart1: data.heroHeadlinePart1,
+    heroHeadlinePart2: data.heroHeadlinePart2,
+    heroHeadlineAccent: data.heroHeadlineAccent,
+    heroSubtitle: data.heroSubtitle,
+    heroPrimaryBtnLabel: data.heroPrimaryBtnLabel,
+    heroPrimaryBtnHref: data.heroPrimaryBtnHref,
+    heroSecondaryBtnLabel: data.heroSecondaryBtnLabel,
+    heroSecondaryBtnHref: data.heroSecondaryBtnHref,
+    heroCardLabel: data.heroCardLabel,
+    heroWorksCount: data.heroWorksCount,
+    heroPlacementsCount: data.heroPlacementsCount,
+    caseSectionLabel: data.caseSectionLabel,
+    caseTitle: data.caseTitle,
+    blockquote: data.blockquote,
+    blockquoteAuthor: data.blockquoteAuthor,
+    valueCards: data.valueCards?.map(
+      (vc): MissionValueCard => ({
+        number: vc.number,
+        title: vc.title,
+        description: vc.description,
+        dark: vc.dark ?? false,
+      }),
+    ),
+    correspondence: data.correspondence,
+    correspondenceAuthor: data.correspondenceAuthor,
+    correspondenceYear: data.correspondenceYear,
   };
 }
 
@@ -105,13 +213,19 @@ export async function getHomePage(): Promise<HomePage> {
   }
 }
 
-export async function getMissionPage(): Promise<ContentPage> {
+export async function getMissionPage(): Promise<MissionPage> {
   try {
-    const data = await strapiGet<S5ContentPage>(
-      "mission-page?populate[images]=*&populate[seo][populate]=metaImage",
+    const data = await strapiGet<S5MissionPage>(
+      "mission-page" +
+        "?populate[seo][populate]=metaImage" +
+        "&populate[tickerItems][fields][0]=text" +
+        "&populate[valueCards][fields][0]=number" +
+        "&populate[valueCards][fields][1]=title" +
+        "&populate[valueCards][fields][2]=description" +
+        "&populate[valueCards][fields][3]=dark",
     );
-    const mapped = mapContentPage(data);
-    if (!mapped.title && !mapped.body) {
+    const mapped = mapMissionPage(data);
+    if (!mapped.title && !mapped.body && !mapped.heroHeadlinePart1) {
       const { mockMissionPage } = await import("./mockData");
       return mockMissionPage;
     }
@@ -143,13 +257,16 @@ export async function getAboutPage(): Promise<ContentPage> {
   }
 }
 
-export async function getCharitiesPage(): Promise<ContentPage> {
+export async function getCharitiesPage(): Promise<CharitiesPage> {
   try {
-    const data = await strapiGet<S5ContentPage>(
-      "charities-page?populate[images]=*&populate[seo][populate]=metaImage",
+    const data = await strapiGet<S5CharitiesPage>(
+      "charities-page" +
+        "?populate[seo][populate]=metaImage" +
+        "&populate[orgTypes][fields][0]=label" +
+        "&populate[orgTypes][fields][1]=iconKey",
     );
-    const mapped = mapContentPage(data);
-    if (!mapped.title && !mapped.intro && !mapped.body) {
+    const mapped = mapCharitiesPage(data);
+    if (!mapped.commitmentTitle && !mapped.intro && !mapped.title) {
       const { mockCharitiesPage } = await import("./mockData");
       return mockCharitiesPage;
     }
@@ -157,5 +274,28 @@ export async function getCharitiesPage(): Promise<ContentPage> {
   } catch {
     const { mockCharitiesPage } = await import("./mockData");
     return mockCharitiesPage;
+  }
+}
+
+export async function getNewsPage(): Promise<NewsPage> {
+  try {
+    const data = await strapiGet<S5NewsPage>(
+      "news-page?populate[seo][populate]=metaImage",
+    );
+    if (!data?.featuredLabel && !data?.newsletterTitle) {
+      const { mockNewsPage } = await import("./mockData");
+      return mockNewsPage;
+    }
+    return {
+      featuredLabel: data.featuredLabel,
+      newsletterBadge: data.newsletterBadge,
+      newsletterTitle: data.newsletterTitle,
+      newsletterSubtitle: data.newsletterSubtitle,
+      newsletterBtnLabel: data.newsletterBtnLabel,
+      seo: mapSeo(data.seo),
+    };
+  } catch {
+    const { mockNewsPage } = await import("./mockData");
+    return mockNewsPage;
   }
 }

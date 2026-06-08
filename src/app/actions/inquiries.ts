@@ -53,6 +53,48 @@ export async function submitAcquireInquiry(
   }
 }
 
+export async function submitApplicationInquiry(
+  _prevState: InquiryResult | null,
+  formData: FormData,
+): Promise<InquiryResult> {
+  const submission = {
+    institutionName: formData.get('institution'),
+    contactName: formData.get('contact'),
+    email: formData.get('email'),
+    institutionType: formData.get('type') || null,
+    message: formData.get('message'),
+  }
+
+  if (!submission.institutionName || !submission.email) {
+    return { success: false, error: 'Institution name and email are required.' }
+  }
+
+  try {
+    const res = await fetch(`${STRAPI}/api/inquiries`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        data: {
+          type: 'general',
+          submission,
+          submittedAt: new Date().toISOString(),
+        },
+      }),
+    })
+
+    if (!res.ok) {
+      const text = await res.text()
+      console.error('Strapi application inquiry error:', text)
+      return { success: false, error: 'Submission failed. Please try again.' }
+    }
+
+    return { success: true }
+  } catch (err) {
+    console.error('Application inquiry submit error:', err)
+    return { success: false, error: 'Network error. Please try again.' }
+  }
+}
+
 export async function submitNonprofitInquiry(
   _prevState: InquiryResult | null,
   formData: FormData,

@@ -1,4 +1,4 @@
-import type { Artist, Artwork, CharityPlacement, ContentPage, Global, HomePage, NavigationLink, NewsPost, Partner, ProcessStep, TeamMember } from '@/types'
+import type { Artist, Artwork, CharitiesPage, CharityPlacement, ContentPage, Global, HomePage, MissionPage, NavigationLink, NewsPage, NewsPost, Partner, ProcessStep, TeamMember } from '@/types'
 
 export const mockArtworks: Artwork[] = [
   {
@@ -16,7 +16,7 @@ export const mockArtworks: Artwork[] = [
     condition: 'mint',
     signature: true,
     series: 'Liminal Light',
-    status: 'available',
+    collectionStatus: 'available',
     provenance:
       'Commissioned by Eagle Commonwealth directly from Elena Vasquez in early 2021 following her solo exhibition at the Meridian Gallery, London. The work was created over a three-month period in the artist\'s south London studio and delivered to the collection in October 2021. This is the only large-format oil from the Liminal Light series retained by the collection; the remaining works were acquired by private European collectors.',
     description:
@@ -38,7 +38,8 @@ export const mockArtworks: Artwork[] = [
     condition: 'mint',
     signature: true,
     series: 'City Spaces',
-    status: 'available',
+    collectionStatus: 'donated',
+    placementOrg: 'Hague Public Library',
     provenance:
       'Edition 2 of 5. Acquired at the 2020 Art Basel Hong Kong satellite fair through the gallery representation of Chen\'s work by Wren & Soho Projects. The print is mounted on archival aluminium dibond and housed in a custom museum-glass frame. The full edition of five is distributed across collections in Singapore, London, New York, and Toronto.',
     description:
@@ -58,7 +59,7 @@ export const mockArtworks: Artwork[] = [
     rarity: 'unique',
     condition: 'excellent',
     signature: true,
-    status: 'donated',
+    collectionStatus: 'donated',
     placementOrg: "City Children's Hospital",
     provenance:
       'Acquired directly from the artist following her residency at the Commonwealth Studios programme in 2019. The work was selected by the Eagle Commonwealth trustees as a donation candidate for its capacity to create calm within institutional environments. In November 2019 it was installed in the paediatric ward\'s family waiting area at City Children\'s Hospital, where it has remained on permanent loan.',
@@ -81,7 +82,7 @@ export const mockArtworks: Artwork[] = [
     condition: 'mint',
     signature: true,
     series: 'Fault Lines',
-    status: 'sold',
+    collectionStatus: 'sold',
     provenance:
       'Acquired at the artist\'s degree show at the Royal College of Art in June 2022 and held in the Eagle Commonwealth collection for fourteen months before being sold to a private collector in New York in August 2023. Brennan had not yet exhibited commercially at the time of acquisition; Fracture Lines was her largest mixed-media work to date.',
     description:
@@ -103,7 +104,7 @@ export const mockArtworks: Artwork[] = [
     condition: 'mint',
     signature: true,
     series: 'Liminal Light',
-    status: 'available',
+    collectionStatus: 'available',
     provenance:
       'The second work by Elena Vasquez acquired for the Eagle Commonwealth collection, Morning Ceremony was purchased from the artist\'s studio in March 2023 prior to its exhibition in the group show Threshold at Victoria Miro, London. It is the largest canvas in the Liminal Light series.',
     description:
@@ -123,7 +124,8 @@ export const mockArtworks: Artwork[] = [
     rarity: 'unique',
     condition: 'excellent',
     signature: false,
-    status: 'available',
+    collectionStatus: 'donated',
+    placementOrg: 'Commonwealth State University',
     provenance:
       'Acquired from the artist\'s representation at Craft Space Gallery, Lagos, in December 2021. Okafor chose not to sign the canvas — the absence of signature is intentional, a statement about collective authorship and the limits of individual ownership. The work was shipped directly from Lagos to the Eagle Commonwealth storage facility in London.',
     description:
@@ -467,13 +469,29 @@ export const mockAboutPage: ContentPage = {
   processSteps: mockProcessSteps,
 }
 
-export const mockCharitiesPage: ContentPage = {
+export const mockCharitiesPage: CharitiesPage = {
   title: 'Our Commitment',
   intro:
     'Art belongs to the public domain. The Eagle Commonwealth is dedicated to disseminating cultural heritage beyond the walls of our primary institution. Through our charitable placements programme, we systematically allocate select works from our deep archive to civic, educational, and medical institutions across the nation.',
+  commitmentTitle: 'Our Commitment',
+  commitmentSubtitle:
+    'Art belongs to the public domain. The Eagle Commonwealth is dedicated to disseminating cultural heritage beyond the walls of our primary institution. Through our charitable placements programme, we systematically allocate select works from our deep archive to civic, educational, and medical institutions across the nation.',
+  orgTypes: [
+    { label: 'Educational Institutions', iconKey: 'school' },
+    { label: 'Regional Hospitals', iconKey: 'hospital' },
+    { label: 'Museums & Galleries', iconKey: 'museum' },
+    { label: 'Public Libraries', iconKey: 'library' },
+    { label: 'Community Centers', iconKey: 'community' },
+    { label: 'Senior Care Facilities', iconKey: 'elderly' },
+  ],
+  ctaBadge: 'Custodianship Programme',
+  ctaTitle: 'Apply for a Donation',
+  ctaSubtitle:
+    'Is your institution interested in becoming a custodian of cultural heritage? We are currently accepting applications for the upcoming exhibition year.',
+  ctaBtnLabel: 'Submit Application',
 }
 
-export const mockMissionPage: ContentPage = {
+export const mockMissionPage: MissionPage = {
   title: 'The Eagle Commonwealth Mandate',
   intro: 'Collectors who choose the Commonwealth choose immortality for their acquisitions. While the market fluctuates and auctions disperse legacies, our institution ensures that your eye and your dedication to the arts remain a permanent part of the cultural record.',
   body: 'In an era where cultural artifacts are increasingly treated as volatile financial instruments, the Eagle Commonwealth stands as a bulwark against the privatisation of history. We ask a fundamental question: Should the shared triumphs and tragedies of our species be locked in the climate-controlled vaults of high-net-worth individuals, or should they be held in trust for the public?\n\nTo us, "Access" is not a digital placeholder or a low-resolution scan. It is the radical commitment to the physical and intellectual availability of every object in our collection. We do not sell. We do not deaccession for profit. We steward.',
@@ -485,4 +503,54 @@ export const mockMissionPage: ContentPage = {
     'Est. 2012',
     'No Private Sales. Ever.',
   ],
+  heroBadge: 'Public Mandate 01-A',
+  heroHeadlinePart1: 'Art Belongs',
+  heroHeadlinePart2: 'to the',
+  heroHeadlineAccent: 'Public.',
+  heroSubtitle: 'We are dismantling the traditional gatekeeping of cultural heritage. Our mission is to decentralize cultural capital, placing world-class masterworks where they can inspire every citizen — not just the few.',
+  heroPrimaryBtnLabel: 'Request a Placement',
+  heroPrimaryBtnHref: '/charities',
+  heroSecondaryBtnLabel: 'View Archive',
+  heroSecondaryBtnHref: '/artists',
+  heroCardLabel: 'Eagle Commonwealth\nTrust Authority',
+  heroWorksCount: '247',
+  heroPlacementsCount: '34',
+  caseSectionLabel: 'Our Position · 2024',
+  caseTitle: 'What does art access mean to us?',
+  blockquote: 'Art is not an asset class; it is a shared language.',
+  blockquoteAuthor: 'Curatorial Thesis, 2024',
+  valueCards: [
+    {
+      number: '01',
+      title: 'Cultural Equity',
+      description: 'Ensuring representation of suppressed histories and marginalized perspectives within the canon.',
+    },
+    {
+      number: '02',
+      title: 'Archival Integrity',
+      description: 'Scientific preservation techniques paired with meticulous provenance research.',
+    },
+    {
+      number: '03',
+      title: 'Decentralised Access',
+      description: 'Moving beyond physical walls through lending programmes and global digital archives.',
+    },
+    {
+      number: '04',
+      title: 'Scholarly Dedication',
+      description: 'Funding independent research that challenges traditional art historical narratives.',
+      dark: true,
+    },
+  ],
+  correspondence: "Eagle Commonwealth is more than a building; it is a promise. It is the promise that the beauty and intellect of our predecessors will be here for your children's children. We do not hold these items; we serve them. We invite you to join us in this radical act of preservation.",
+  correspondenceAuthor: 'The Curatorial Board',
+  correspondenceYear: '2024',
+}
+
+export const mockNewsPage: NewsPage = {
+  featuredLabel: 'Featured Editorial',
+  newsletterBadge: 'Communications',
+  newsletterTitle: 'Subscribe to the Commonwealth Journal',
+  newsletterSubtitle: 'Weekly insights into the intersection of heritage, art, and the future of institutional curation.',
+  newsletterBtnLabel: 'Join Dispatch',
 }
