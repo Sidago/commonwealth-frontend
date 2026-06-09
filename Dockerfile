@@ -14,6 +14,12 @@ FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+
+# NEXT_PUBLIC_* vars are baked into the client bundle at build time —
+# they must be passed as build args, not runtime env vars.
+ARG NEXT_PUBLIC_STRAPI_URL
+ENV NEXT_PUBLIC_STRAPI_URL=$NEXT_PUBLIC_STRAPI_URL
+
 ENV NEXT_DIST_DIR=.next
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm build
