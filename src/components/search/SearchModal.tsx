@@ -11,7 +11,6 @@ const BASE = process.env.NEXT_PUBLIC_STRAPI_URL ?? 'http://localhost:6201'
 function absUrl(url?: string | null): string | undefined {
   if (!url) return undefined
   if (url.startsWith('http')) return url
-  if (url.startsWith('/uploads/')) return url   // proxied by Next.js rewrites
   return `${BASE}${url}`
 }
 

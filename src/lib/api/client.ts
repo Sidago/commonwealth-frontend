@@ -77,8 +77,6 @@ export async function strapiGet<T>(path: string): Promise<T> {
 
 export function mediaUrl(url: string): string {
   if (url.startsWith("http")) return url;
-  // /uploads/* is proxied through Next.js rewrites → avoids private-IP block
-  if (url.startsWith("/uploads/")) return url;
   return `${STRAPI}${url}`;
 }
 
