@@ -1,52 +1,123 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
-import type { Artwork, Artist, NewsPost } from '@/types'
 
-// ── Types ─────────────────────────────────────────────────────────────────────
+// ── Strapi search ─────────────────────────────────────────────────────────────
 
-type Result =
-  | { kind: 'artwork'; item: Artwork }
-  | { kind: 'artist';  item: Artist }
-  | { kind: 'news';    item: NewsPost }
+const BASE = process.env.NEXT_PUBLIC_STRAPI_URL ?? 'http://localhost:6201'
 
-function resultHref(r: Result): string {
-  if (r.kind === 'artwork') return `/artwork/${r.item.slug}`
-  if (r.kind === 'artist')  return `/artists/${(r.item as Artist).slug ?? ''}`
-  return `/news/${(r.item as NewsPost).slug}`
+function absUrl(url?: string | null): string | undefined {
+  if (!url) return undefined
+  if (url.startsWith('http')) return url
+  if (url.startsWith('/uploads/')) return url   // proxied by Next.js rewrites
+  return `${BASE}${url}`
 }
 
-function resultImage(r: Result): string | undefined {
-  if (r.kind === 'artwork') return (r.item as Artwork).imageUrl
-  if (r.kind === 'artist')  return (r.item as Artist).portrait?.url
-  return (r.item as NewsPost).cover?.url
+type ResultKind = 'artwork' | 'artist' | 'news'
+
+interface SearchResult {
+  kind: ResultKind
+  id: string
+  slug: string
+  title: string
+  meta: string
+  imageUrl?: string
 }
 
-function resultTitle(r: Result): string {
-  if (r.kind === 'artwork') return (r.item as Artwork).title
-  if (r.kind === 'artist')  return (r.item as Artist).name
-  return (r.item as NewsPost).title
-}
-
-function resultMeta(r: Result): string {
-  if (r.kind === 'artwork') {
-    const a = r.item as Artwork
-    return [a.artist.name, a.medium, a.year?.toString()].filter(Boolean).join(' · ')
-  }
-  if (r.kind === 'artist') {
-    const a = r.item as Artist
-    return [a.movement, a.nationality].filter(Boolean).join(' · ')
-  }
-  const n = r.item as NewsPost
-  return [n.category?.replace('-', ' ').toUpperCase(), n.publishedAt ? new Date(n.publishedAt).getFullYear().toString() : ''].filter(Boolean).join(' · ')
-}
-
-const SECTION_LABELS: Record<Result['kind'], string> = {
+const SECTION_LABELS: Record<ResultKind, string> = {
   artwork: 'Artworks',
   artist:  'Artists',
   news:    'News',
+}
+
+function resultHref(r: SearchResult): string {
+  if (r.kind === 'artwork') return `/artwork/${r.slug}`
+  if (r.kind === 'artist')  return `/artists/${r.slug}`
+  return `/news/${r.slug}`
+}
+
+async function strapiSearch(q: string, signal: AbortSignal): Promise<SearchResult[]> {
+  const enc = encodeURIComponent(q)
+
+  const [artRes, artistRes, newsRes] = await Promise.allSettled([
+    fetch(
+      `${BASE}/api/artworks` +
+      `?filters[$or][0][title][$containsi]=${enc}` +
+      `&filters[$or][1][artist][name][$containsi]=${enc}` +
+      `&populate[images][fields][0]=url` +
+      `&populate[artist][fields][0]=name` +
+      `&fields[0]=title&fields[1]=slug&fields[2]=medium&fields[3]=year` +
+      `&pagination[pageSize]=4&sort=title:asc`,
+      { signal },
+    ).then(r => r.ok ? r.json() : null),
+
+    fetch(
+      `${BASE}/api/artists` +
+      `?filters[name][$containsi]=${enc}` +
+      `&populate[portrait][fields][0]=url` +
+      `&fields[0]=name&fields[1]=slug&fields[2]=movement&fields[3]=nationality` +
+      `&pagination[pageSize]=3`,
+      { signal },
+    ).then(r => r.ok ? r.json() : null),
+
+    fetch(
+      `${BASE}/api/news-posts` +
+      `?filters[title][$containsi]=${enc}` +
+      `&filters[publishedAt][$notNull]=true` +
+      `&populate[cover][fields][0]=url` +
+      `&fields[0]=title&fields[1]=slug&fields[2]=category&fields[3]=publishedAt` +
+      `&pagination[pageSize]=3&sort=publishedAt:desc`,
+      { signal },
+    ).then(r => r.ok ? r.json() : null),
+  ])
+
+  const results: SearchResult[] = []
+
+  if (artRes.status === 'fulfilled' && artRes.value) {
+    for (const item of (artRes.value.data ?? [])) {
+      results.push({
+        kind: 'artwork',
+        id: String(item.id),
+        slug: item.slug,
+        title: item.title,
+        meta: [item.artist?.name, item.medium, item.year?.toString()].filter(Boolean).join(' · '),
+        imageUrl: absUrl(item.images?.[0]?.url),
+      })
+    }
+  }
+
+  if (artistRes.status === 'fulfilled' && artistRes.value) {
+    for (const item of (artistRes.value.data ?? [])) {
+      results.push({
+        kind: 'artist',
+        id: String(item.id),
+        slug: item.slug ?? '',
+        title: item.name,
+        meta: [item.movement, item.nationality].filter(Boolean).join(' · '),
+        imageUrl: absUrl(item.portrait?.url),
+      })
+    }
+  }
+
+  if (newsRes.status === 'fulfilled' && newsRes.value) {
+    for (const item of (newsRes.value.data ?? [])) {
+      results.push({
+        kind: 'news',
+        id: String(item.id),
+        slug: item.slug,
+        title: item.title,
+        meta: [
+          item.category?.replace('-', ' ').toUpperCase(),
+          item.publishedAt ? new Date(item.publishedAt).getFullYear().toString() : '',
+        ].filter(Boolean).join(' · '),
+        imageUrl: absUrl(item.cover?.url),
+      })
+    }
+  }
+
+  return results
 }
 
 // ── Main component ────────────────────────────────────────────────────────────
@@ -55,38 +126,18 @@ export default function SearchModal() {
   const router = useRouter()
   const [open, setOpen]         = useState(false)
   const [query, setQuery]       = useState('')
-  const [loading, setLoading]   = useState(false)
-  const [selected, setSelected] = useState(0)
-
-  const inputRef        = useRef<HTMLInputElement>(null)
-  const dataRef         = useRef<{ artworks: Artwork[]; artists: Artist[]; news: NewsPost[] } | null>(null)
-  const [, forceUpdate] = useState(0)
   const [debouncedQuery, setDebouncedQuery] = useState('')
-
-  // ── Data ──────────────────────────────────────────────────────────────────
-
-  const loadData = useCallback(async () => {
-    if (dataRef.current) return
-    setLoading(true)
-    try {
-      const [{ getArtworks }, { getArtists }, { getNewsPosts }] = await Promise.all([
-        import('@/lib/api/artworks'),
-        import('@/lib/api/artists'),
-        import('@/lib/api/news'),
-      ])
-      const [artworks, artists, news] = await Promise.all([getArtworks(), getArtists(), getNewsPosts()])
-      dataRef.current = { artworks, artists, news }
-      forceUpdate(n => n + 1)
-    } finally {
-      setLoading(false)
-    }
-  }, [])
+  const [results, setResults]   = useState<SearchResult[]>([])
+  // Track which query the current results belong to — used to derive loading state
+  const [resultQuery, setResultQuery] = useState('')
+  const [selected, setSelected] = useState(0)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   // ── Open / close ──────────────────────────────────────────────────────────
 
   const openModal = useCallback(() => {
-    setOpen(true); setQuery(''); setSelected(0); loadData()
-  }, [loadData])
+    setOpen(true); setQuery(''); setDebouncedQuery(''); setResults([]); setResultQuery(''); setSelected(0)
+  }, [])
 
   const closeModal = useCallback(() => setOpen(false), [])
 
@@ -110,43 +161,29 @@ export default function SearchModal() {
     return () => { clearTimeout(t); document.body.style.overflow = '' }
   }, [open])
 
-  // ── Filtering ─────────────────────────────────────────────────────────────
+  // ── Debounce query ────────────────────────────────────────────────────────
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const results: Result[] = useMemo(() => {
-    const q = debouncedQuery.trim().toLowerCase()
-    if (q.length < 3 || !dataRef.current) return []
-    const out: Result[] = []
-    const { artworks, artists, news } = dataRef.current
-
-    let n = 0
-    for (const item of artworks) {
-      if (n >= 4) break
-      if (item.title.toLowerCase().includes(q) || item.artist.name.toLowerCase().includes(q) || item.medium.toLowerCase().includes(q))
-        { out.push({ kind: 'artwork', item }); n++ }
-    }
-    n = 0
-    for (const item of artists) {
-      if (n >= 3) break
-      if (item.name.toLowerCase().includes(q) || (item.movement ?? '').toLowerCase().includes(q) || (item.nationality ?? '').toLowerCase().includes(q))
-        { out.push({ kind: 'artist', item }); n++ }
-    }
-    n = 0
-    for (const item of news) {
-      if (n >= 3) break
-      if (item.title.toLowerCase().includes(q) || (item.category ?? '').toLowerCase().includes(q))
-        { out.push({ kind: 'news', item }); n++ }
-    }
-    return out
-  }, [query, dataRef.current])
-
-  // Debounce: wait 350 ms after the user stops typing before filtering
   useEffect(() => {
     const t = setTimeout(() => setDebouncedQuery(query), 350)
     return () => clearTimeout(t)
   }, [query])
 
-  useEffect(() => { setSelected(0) }, [debouncedQuery])
+  // ── Live Strapi search ────────────────────────────────────────────────────
+
+  useEffect(() => {
+    const q = debouncedQuery.trim()
+    if (q.length < 3) return
+
+    const controller = new AbortController()
+
+    void strapiSearch(q, controller.signal)
+      .then(r => { setResults(r); setResultQuery(q); setSelected(0) })
+      .catch(err => { if (err.name !== 'AbortError') { setResults([]); setResultQuery(q) } })
+
+    return () => controller.abort()
+  }, [debouncedQuery])
+
+  // ── Keyboard navigation ───────────────────────────────────────────────────
 
   useEffect(() => {
     if (!open) return
@@ -162,15 +199,17 @@ export default function SearchModal() {
 
   if (!open) return null
 
-  const groups: { kind: Result['kind']; items: Result[] }[] = []
+  const dq      = debouncedQuery.trim()
+  const loading  = dq.length >= 3 && dq !== resultQuery
+  const isTyping = query.length >= 3 && query !== debouncedQuery
+  const isIdle   = dq.length < 3
+  const isEmpty  = !loading && !isTyping && !isIdle && results.length === 0
+
+  const groups: { kind: ResultKind; items: SearchResult[] }[] = []
   for (const kind of ['artwork', 'artist', 'news'] as const) {
     const items = results.filter(r => r.kind === kind)
     if (items.length) groups.push({ kind, items })
   }
-
-  const isTyping = query.length >= 3 && query !== debouncedQuery
-  const isEmpty  = !loading && !isTyping && debouncedQuery.length >= 3 && results.length === 0
-  const isIdle   = debouncedQuery.length < 3 && !isTyping
 
   return (
     <div
@@ -202,14 +241,18 @@ export default function SearchModal() {
             ref={inputRef}
             type="text"
             value={query}
-            onChange={e => setQuery(e.target.value)}
+            onChange={e => {
+              const val = e.target.value
+              setQuery(val)
+              if (val.trim().length < 3) { setResults([]); setResultQuery('') }
+            }}
             placeholder="Search artworks, artists, news…"
             className="flex-1 bg-transparent focus:outline-none"
             style={{ fontSize: '20px', color: '#ffffff', caretColor: '#ffd700' }}
           />
           {query ? (
             <button
-              onClick={() => { setQuery(''); inputRef.current?.focus() }}
+              onClick={() => { setQuery(''); setDebouncedQuery(''); setResults([]); inputRef.current?.focus() }}
               className="shrink-0 transition-colors"
               style={{ color: '#444' }}
               onMouseEnter={e => (e.currentTarget.style.color = '#aaa')}
@@ -234,13 +277,13 @@ export default function SearchModal() {
           {loading && (
             <div style={{ padding: '56px 24px', textAlign: 'center' }}>
               <p style={{ fontSize: '12px', fontFamily: 'monospace', color: '#333', textTransform: 'uppercase', letterSpacing: '0.15em' }}>
-                Loading…
+                Searching…
               </p>
             </div>
           )}
 
           {/* Typing — debounce pending */}
-          {isTyping && (
+          {!loading && isTyping && (
             <div style={{ padding: '48px 24px', textAlign: 'center' }}>
               <p style={{ fontSize: '12px', fontFamily: 'monospace', color: '#333', textTransform: 'uppercase', letterSpacing: '0.15em' }}>
                 …
@@ -264,7 +307,7 @@ export default function SearchModal() {
           {isEmpty && (
             <div style={{ padding: '48px 24px', textAlign: 'center' }}>
               <p style={{ fontSize: '16px', color: '#555' }}>
-                No results for <span style={{ color: '#fff' }}>&ldquo;{query}&rdquo;</span>
+                No results for <span style={{ color: '#fff' }}>&ldquo;{debouncedQuery}&rdquo;</span>
               </p>
               <p style={{ fontSize: '12px', fontFamily: 'monospace', color: '#2e2e2e', marginTop: '8px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 Try a different term
@@ -273,7 +316,7 @@ export default function SearchModal() {
           )}
 
           {/* Result groups */}
-          {groups.map(({ kind, items }, gi) => (
+          {!loading && groups.map(({ kind, items }, gi) => (
             <div key={kind} style={{ borderTop: gi > 0 ? '1px solid #161616' : 'none' }}>
 
               {/* Section label */}
@@ -288,11 +331,10 @@ export default function SearchModal() {
               {items.map(r => {
                 const idx      = results.indexOf(r)
                 const isActive = idx === selected
-                const img      = resultImage(r)
 
                 return (
                   <button
-                    key={`${r.kind}-${r.item.id}`}
+                    key={`${r.kind}-${r.id}`}
                     onMouseEnter={() => setSelected(idx)}
                     onClick={() => { closeModal(); router.push(resultHref(r)) }}
                     className="w-full text-left transition-colors"
@@ -310,8 +352,8 @@ export default function SearchModal() {
                       overflow: 'hidden', border: `1px solid ${isActive ? 'rgba(0,0,0,0.15)' : '#1e1e1e'}`,
                       backgroundColor: '#161616',
                     }}>
-                      {img ? (
-                        <Image fill src={img} alt="" className="object-cover"
+                      {r.imageUrl ? (
+                        <Image fill src={r.imageUrl} alt="" className="object-cover"
                           sizes="56px"
                           style={{ filter: isActive ? 'none' : 'grayscale(100%) brightness(0.8)' }} />
                       ) : (
@@ -334,7 +376,7 @@ export default function SearchModal() {
                         lineHeight: 1.3,
                         marginBottom: '3px',
                       }}>
-                        {resultTitle(r)}
+                        {r.title}
                       </p>
                       <p style={{
                         fontSize: '12px',
@@ -344,7 +386,7 @@ export default function SearchModal() {
                         letterSpacing: '0.08em',
                         whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
                       }}>
-                        {resultMeta(r)}
+                        {r.meta}
                       </p>
                     </div>
 

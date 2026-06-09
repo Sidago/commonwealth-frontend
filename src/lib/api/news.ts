@@ -54,7 +54,8 @@ export async function getNewsPost(slug: string): Promise<NewsPost | null> {
   try {
     const data = await strapiGet<S5NewsPost[]>(
       `news-posts?filters[slug][$eq]=${encodeURIComponent(slug)}` +
-      '&populate[cover]=*&populate[seo][populate]=metaImage',
+      '&populate[cover][fields][0]=url&populate[cover][fields][1]=alternativeText' +
+      '&populate[seo][populate]=metaImage',
     )
     if (data?.[0]) return mapNewsPost(data[0])
   } catch {
