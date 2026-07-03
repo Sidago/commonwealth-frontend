@@ -77,6 +77,7 @@ export async function strapiGet<T>(path: string): Promise<T> {
 
 export function mediaUrl(url: string): string {
   if (url.startsWith("http")) return url;
+  if (url.startsWith("/uploads/")) return url; // proxied by Next.js rewrite → Strapi
   return `${STRAPI}${url}`;
 }
 

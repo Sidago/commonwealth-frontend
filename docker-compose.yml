@@ -14,5 +14,6 @@ services:
       PORT: 6200
       NEXT_DIST_DIR: .next
       NEXT_TELEMETRY_DISABLED: "1"
+      STRAPI_INTERNAL_URL: ${STRAPI_INTERNAL_URL:-http://75.119.135.164:6201}
     env_file:
       - .env

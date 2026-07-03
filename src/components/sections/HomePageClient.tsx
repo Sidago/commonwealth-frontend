@@ -132,7 +132,6 @@ export default function HomePageClient({
     const el = scrollRef.current;
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
-      if (window.innerWidth < 768) return;
       if (e.deltaX !== 0) return;
       e.preventDefault();
       el.scrollLeft += e.deltaY;
@@ -186,11 +185,11 @@ export default function HomePageClient({
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden md:overflow-x-auto md:overflow-y-hidden no-scrollbar">
-        <div className="flex flex-col md:flex-row md:h-full md:w-max gap-10 md:gap-18 px-6 md:px-20 py-8">
+        className="flex-1 min-h-0 overflow-x-auto overflow-y-hidden no-scrollbar">
+        <div className="flex flex-row h-full w-max gap-8 md:gap-18 px-6 md:px-20 py-8">
           {/* ── Hero section ── */}
           <section
-            className="w-full md:flex-none md:w-180 flex flex-col justify-center gap-8 md:gap-4"
+            className="flex-none w-[88vw] md:w-180 flex flex-col justify-center gap-8 md:gap-4"
             style={{ minHeight: "calc(100dvh - 152px)" }}>
             <div className="flex flex-col gap-2">
               <h1
@@ -362,7 +361,7 @@ export default function HomePageClient({
               const href = artwork.slug ? `/artwork/${artwork.slug}` : null;
               const card = (
                 <article
-                  className="w-full md:min-w-70 md:flex-none rounded-2xl relative overflow-hidden group cursor-pointer h-[67vh] sm:h-[110vh] md:h-[70vh]"
+                  className="w-full md:min-w-70 md:flex-none rounded-2xl relative overflow-hidden group cursor-pointer h-[72dvh] md:h-[70vh]"
                   style={{ backgroundColor: bg }}>
                   <Image
                     fill
@@ -400,11 +399,11 @@ export default function HomePageClient({
                 <Link
                   key={artwork.id}
                   href={href}
-                  className="block md:flex-none md:w-60 md:self-center">
+                  className="block flex-none w-[72vw] md:w-60 self-center">
                   {card}
                 </Link>
               ) : (
-                <div key={artwork.id} className="md:flex-none md:w-60 md:self-center">{card}</div>
+                <div key={artwork.id} className="flex-none w-[72vw] md:w-60 self-center">{card}</div>
               );
             })
           )}
