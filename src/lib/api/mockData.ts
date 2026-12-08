@@ -229,9 +229,9 @@ export const mockArtists: Artist[] = [
 ]
 
 export const mockHomePage: HomePage = {
-  heroTitle: 'Discover the Commonwealth Collection',
+  heroTitle: 'Collected to Be Shared',
   heroSubtitle:
-    'A curated gallery of exceptional artworks — each piece a testament to creativity, culture, and giving back.',
+    'The private collection of Dana & Ryan Eagle, built to be given away. Browse the works below. Pieces marked Available can be donated to schools and nonprofits that want them.',
   featuredArtworks: mockArtworks.slice(0, 4),
 }
 
@@ -418,53 +418,48 @@ export const mockPartners: Partner[] = [
 
 export const mockTeamMembers: TeamMember[] = [
   {
-    name: 'Elias Vant',
-    role: 'Chief Archivist',
-    bio: 'Directs the macro-strategy of the 2024 acquisition programme.',
-    portrait: { id: 1, url: 'https://picsum.photos/seed/team001/600/700', alternativeText: 'Elias Vant' },
+    name: 'Dana Eagle',
+    role: 'Chief Curator',
+    bio: 'Chooses every piece in the collection. Runs a construction company focused on schools and public buildings, which is where she first noticed how many walls were left bare.',
   },
   {
-    name: 'Sarah Chen',
-    role: 'Head of Provenance',
-    bio: 'Verifies the authenticity and historical trail of every incoming acquisition.',
-    portrait: { id: 2, url: 'https://picsum.photos/seed/team002/600/700', alternativeText: 'Sarah Chen' },
-  },
-  {
-    name: 'Marcus Thorne',
-    role: 'Director of Preservation',
-    bio: 'Maintains the physical and archival integrity of the collection.',
-    portrait: { id: 3, url: 'https://picsum.photos/seed/team003/600/700', alternativeText: 'Marcus Thorne' },
+    name: 'Ryan Eagle',
+    role: 'Founder, Acquisitions & Finance',
+    bio: 'Bought the two paintings that started it all. Handles the business side of the collection so Dana can focus on the art.',
   },
 ]
 
 export const mockProcessSteps: ProcessStep[] = [
   {
     stepNumber: '01',
-    title: 'Identification',
-    description: 'Rigorous curation. We scour global networks to locate cultural artifacts that define epochs, regardless of medium or origin.',
+    title: 'Discover',
+    description: 'Dana leads the search, finding artists and works with something to say, mostly American, in every medium.',
     dark: false,
   },
   {
     stepNumber: '02',
-    title: 'Acquisition',
-    description: 'Securing provenance. We transition cultural assets from precarious private hands into institutional stability.',
-    image: { id: 10, url: 'https://picsum.photos/seed/process-acq/1200/800', alternativeText: 'Archival acquisition' },
+    title: 'Collect',
+    description: 'We bring each piece into the collection, document it, and care for it until it finds the right home.',
     dark: true,
   },
   {
     stepNumber: '03',
-    title: 'Preservation',
-    description: 'Immutable storage. Utilising physical climate control and meticulous archival practice to guarantee longevity.',
-    image: { id: 11, url: 'https://picsum.photos/seed/process-pres/1200/800', alternativeText: 'Digital preservation infrastructure' },
+    title: 'Donate',
+    description: 'We give the work to schools and 501(c) nonprofits, so it can be seen every day by the people who walk past it.',
     dark: false,
   },
 ]
 
 export const mockAboutPage: ContentPage = {
-  title: 'Preserving the Authority of Design.',
+  title: 'We Collect to Give Freely',
   intro:
-    'We are active stewards, continuously identifying, acquiring, and securing cultural artifacts of profound significance for the generations to come.',
-  body: 'Eagle Commonwealth was founded in 2012 by a small group of collectors, archivists, and civic philanthropists who shared a single conviction: that art belongs to the public record, not the private vault.\n\nWhat began as an informal lending agreement among friends — a modest exchange of works between households and civic spaces — has grown into one of the most deliberate institutional collection programmes operating today. We have never sold a work. We do not deaccession for profit. Every acquisition is treated as a permanent commitment to the cultural commons.\n\nOur approach to stewardship is grounded in the belief that a collection\'s value is measured not by its appraisal price, but by how many minds it changes, how many rooms it improves, how many children see something they have never seen before.',
+    'Eagle Commonwealth is the personal art collection of Dana & Ryan Eagle. We collect work we love, then give it to the schools and nonprofits that need it most.',
+  body: [
+    "Eagle Commonwealth started with two paintings and a surprise. Nearly twenty years after Ryan Eagle bought them, he discovered they had quietly become the best investment he'd ever made, outperforming almost every other asset he owned. Art, it turned out, had been worth paying attention to all along.",
+    "So we started paying attention. Dana, whose eye has always been far better than Ryan's, became the collection's curator, while Ryan handled the business side. We explored new artists, mostly American, across every medium, and before long we owned more art than our walls could hold.",
+    "At the same time, Dana's construction company was remodeling schools and public buildings, and she kept noticing the same thing: freshly painted hallways and classrooms with nothing on the walls. The answer was sitting in our storage room. We began donating art, then buying more, then donating more. That's still the whole plan.",
+    "We have no agenda beyond this: art should be within everyone's reach. That's why it's called the Commonwealth.",
+  ].join('\n\n'),
   teamMembers: mockTeamMembers,
   processSteps: mockProcessSteps,
 }
@@ -492,59 +487,58 @@ export const mockCharitiesPage: CharitiesPage = {
 }
 
 export const mockMissionPage: MissionPage = {
-  title: 'The Eagle Commonwealth Mandate',
-  intro: 'Collectors who choose the Commonwealth choose immortality for their acquisitions. While the market fluctuates and auctions disperse legacies, our institution ensures that your eye and your dedication to the arts remain a permanent part of the cultural record.',
-  body: 'In an era where cultural artifacts are increasingly treated as volatile financial instruments, the Eagle Commonwealth stands as a bulwark against the privatisation of history. We ask a fundamental question: Should the shared triumphs and tragedies of our species be locked in the climate-controlled vaults of high-net-worth individuals, or should they be held in trust for the public?\n\nTo us, "Access" is not a digital placeholder or a low-resolution scan. It is the radical commitment to the physical and intellectual availability of every object in our collection. We do not sell. We do not deaccession for profit. We steward.',
-  tickerItems: [
-    '247 Works Preserved',
-    '34 Institutional Placements',
-    '18 Nations Represented',
-    '100% Public Access',
-    'Est. 2012',
-    'No Private Sales. Ever.',
+  "title": "Our Mission",
+  "intro": "Our mission is simple: collect art we love, then share it with the people who will see it every day.",
+  "body": "Dana and Ryan Eagle collect fine art because they love it. Dana chooses the work, mostly by American artists and across every medium, and Ryan looks after the business side. Over time the walls at home filled up, and the question became what to do with the art they could not hang.\n\nThe answer is to give it away. We donate work to schools and 501(c) nonprofits, where it can be seen every day by the people who walk past it. We have no agenda beyond making art accessible to everyone.",
+  "tickerItems": [
+    "Art Belongs to Everyone",
+    "Collected to Be Shared",
+    "Schools First",
+    "Donated to Schools & Nonprofits",
+    "Est. 2025"
   ],
-  heroBadge: 'Public Mandate 01-A',
-  heroHeadlinePart1: 'Art Belongs',
-  heroHeadlinePart2: 'to the',
-  heroHeadlineAccent: 'Public.',
-  heroSubtitle: 'We are dismantling the traditional gatekeeping of cultural heritage. Our mission is to decentralize cultural capital, placing world-class masterworks where they can inspire every citizen — not just the few.',
-  heroPrimaryBtnLabel: 'Request a Placement',
-  heroPrimaryBtnHref: '/charities',
-  heroSecondaryBtnLabel: 'View Archive',
-  heroSecondaryBtnHref: '/artists',
-  heroCardLabel: 'Eagle Commonwealth\nTrust Authority',
-  heroWorksCount: '247',
-  heroPlacementsCount: '34',
-  caseSectionLabel: 'Our Position · 2024',
-  caseTitle: 'What does art access mean to us?',
-  blockquote: 'Art is not an asset class; it is a shared language.',
-  blockquoteAuthor: 'Curatorial Thesis, 2024',
-  valueCards: [
+  "heroBadge": "Our Mission",
+  "heroHeadlinePart1": "Art Belongs",
+  "heroHeadlinePart2": "to",
+  "heroHeadlineAccent": "Everyone.",
+  "heroSubtitle": "Dana & Ryan Eagle collect fine art and donate it to schools and nonprofits. Our mission is simple: make art accessible to everyone, with no agenda beyond that.",
+  "heroPrimaryBtnLabel": "Request a Donation",
+  "heroPrimaryBtnHref": "/charities",
+  "heroSecondaryBtnLabel": "Browse the Artists",
+  "heroSecondaryBtnHref": "/artists",
+  "heroCardLabel": "Eagle Commonwealth\nPrivate Collection",
+  "heroWorksCount": "5",
+  "heroPlacementsCount": "0",
+  "caseSectionLabel": "Our Mission",
+  "caseTitle": "Why we collect",
+  "blockquote": "We collect to share. Art should be within everyone's reach.",
+  "blockquoteAuthor": "Dana & Ryan Eagle",
+  "valueCards": [
     {
-      number: '01',
-      title: 'Cultural Equity',
-      description: 'Ensuring representation of suppressed histories and marginalized perspectives within the canon.',
+      "number": "01",
+      "title": "Collect What We Love",
+      "description": "We buy work we connect with personally, mostly by American artists, in every medium."
     },
     {
-      number: '02',
-      title: 'Archival Integrity',
-      description: 'Scientific preservation techniques paired with meticulous provenance research.',
+      "number": "02",
+      "title": "Give It Away",
+      "description": "Schools and 501(c) nonprofits are first in line. Donated work is meant to be seen every day."
     },
     {
-      number: '03',
-      title: 'Decentralised Access',
-      description: 'Moving beyond physical walls through lending programmes and global digital archives.',
+      "number": "03",
+      "title": "Care for the Work",
+      "description": "Each piece is documented and looked after until it finds the right home."
     },
     {
-      number: '04',
-      title: 'Scholarly Dedication',
-      description: 'Funding independent research that challenges traditional art historical narratives.',
-      dark: true,
-    },
+      "number": "04",
+      "title": "No Agenda",
+      "description": "We have no political ideology and no message to sell. The art speaks for itself.",
+      "dark": true
+    }
   ],
-  correspondence: "Eagle Commonwealth is more than a building; it is a promise. It is the promise that the beauty and intellect of our predecessors will be here for your children's children. We do not hold these items; we serve them. We invite you to join us in this radical act of preservation.",
-  correspondenceAuthor: 'The Curatorial Board',
-  correspondenceYear: '2024',
+  "correspondence": "We are a private collection, not a gallery and not an institution with a message to push. We hold no political ideology. We believe art makes the rooms people live and learn in a little better, and that everyone deserves to have it.",
+  "correspondenceAuthor": "Dana & Ryan Eagle",
+  "correspondenceYear": "2025"
 }
 
 export const mockNewsPage: NewsPage = {

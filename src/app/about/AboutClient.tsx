@@ -6,31 +6,25 @@ import type { ContentPage, TeamMember, ProcessStep } from '@/types'
 
 // ── Fallbacks (used when Strapi data is absent) ───────────────────────────────
 
+// Portraits are intentionally left empty: real photographs of Dana and Ryan
+// should be uploaded through Strapi. Until then the card shows a "No Image" box.
 const FALLBACK_TEAM: TeamMember[] = [
   {
-    name: 'Elias Vant',
-    role: 'Chief Archivist',
-    bio: 'Directs the macro-strategy of the 2024 acquisition programme.',
-    portrait: { id: 1, url: 'https://picsum.photos/seed/team001/600/700', alternativeText: 'Elias Vant' },
+    name: 'Dana Eagle',
+    role: 'Chief Curator',
+    bio: 'Chooses every piece in the collection. Runs a construction company focused on schools and public buildings, which is where she first noticed how many walls were left bare.',
   },
   {
-    name: 'Sarah Chen',
-    role: 'Head of Provenance',
-    bio: 'Verifies the authenticity and historical trail of every incoming acquisition.',
-    portrait: { id: 2, url: 'https://picsum.photos/seed/team002/600/700', alternativeText: 'Sarah Chen' },
-  },
-  {
-    name: 'Marcus Thorne',
-    role: 'Director of Preservation',
-    bio: 'Maintains the physical and archival integrity of the collection.',
-    portrait: { id: 3, url: 'https://picsum.photos/seed/team003/600/700', alternativeText: 'Marcus Thorne' },
+    name: 'Ryan Eagle',
+    role: 'Founder, Acquisitions & Finance',
+    bio: 'Bought the two paintings that started it all. Handles the business side of the collection so Dana can focus on the art.',
   },
 ]
 
 const FALLBACK_STEPS: ProcessStep[] = [
-  { stepNumber: '01', title: 'Identification', description: 'Rigorous curation. We scour global networks to locate cultural artifacts that define epochs, regardless of medium or origin.', dark: false },
-  { stepNumber: '02', title: 'Acquisition', description: 'Securing provenance. We transition cultural assets from precarious private hands into institutional stability.', dark: true },
-  { stepNumber: '03', title: 'Preservation', description: 'Immutable storage. Utilising physical climate control and meticulous archival practice to guarantee longevity.', dark: false },
+  { stepNumber: '01', title: 'Discover', description: 'Dana leads the search, finding artists and works with something to say, mostly American, in every medium.', dark: false },
+  { stepNumber: '02', title: 'Collect', description: 'We bring each piece into the collection, document it, and care for it until it finds the right home.', dark: true },
+  { stepNumber: '03', title: 'Donate', description: 'We give the work to schools and 501(c) nonprofits, so it can be seen every day by the people who walk past it.', dark: false },
 ]
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -51,7 +45,6 @@ export default function AboutClient({ page }: Props) {
   // images[0] → dark/acquisition card background
   // images[1] → standalone image card
   const acquisitionImage = page.images?.[0]?.url ?? processSteps.find(s => s.dark && s.image)?.image?.url
-  const preservationImage = page.images?.[1]?.url ?? processSteps.find(s => !s.dark && s.image)?.image?.url
 
   // Split process steps: light steps render as text cards, dark step as overlay card
   const lightSteps = processSteps.filter(s => !s.dark)
@@ -64,16 +57,16 @@ export default function AboutClient({ page }: Props) {
       <section className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-end py-14 md:py-28 border-b-2 border-black">
         <div className="md:col-span-8 flex flex-col gap-4 md:gap-6">
           <p className="text-[10px] font-black uppercase tracking-[0.45em] text-black/40">
-            The Archive · About
+            The Collection · About
           </p>
           <h1 className="text-[2rem] sm:text-[2.6rem] md:text-[5rem] font-black uppercase leading-none tracking-tight text-black">
-            {page.title ?? 'Preserving the Authority of Design.'}
+            {page.title ?? 'We Collect to Give Freely'}
           </h1>
         </div>
         <div className="md:col-span-4 border-t-2 border-black pt-5">
           <p className="text-[15px] md:text-[16px] leading-[1.8] text-black/60">
             {page.intro ??
-              'We are active stewards, continuously identifying, acquiring, and securing cultural artifacts of profound significance for the generations to come.'}
+              'Eagle Commonwealth is the personal art collection of Dana & Ryan Eagle. We collect work we love, then give it to the schools and nonprofits that need it most.'}
           </p>
         </div>
       </section>
@@ -83,7 +76,7 @@ export default function AboutClient({ page }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10">
           <div className="md:col-span-2 pt-1">
             <p className="text-[10px] font-black uppercase tracking-[0.45em] text-black/35 leading-loose">
-              Our&nbsp;Story<br />Est.&nbsp;2012
+              Our&nbsp;Story<br />Est.&nbsp;2025
             </p>
           </div>
           <div className="md:col-span-10 space-y-5 md:space-y-6">
@@ -106,7 +99,7 @@ export default function AboutClient({ page }: Props) {
             The Process
           </h2>
           <p className="text-[10px] font-black uppercase tracking-[0.3em] text-black/35 hidden md:block">
-            How We Steward
+            How It Works
           </p>
         </div>
 
@@ -170,23 +163,6 @@ export default function AboutClient({ page }: Props) {
             </article>
           )}
 
-          {/* Preservation image card */}
-          {preservationImage && (
-            <article className="lg:col-span-8 border-2 border-black overflow-hidden min-h-65 lg:min-h-0" style={{ boxShadow: '4px 4px 0 0 #000' }}>
-              <div className="relative w-full h-full min-h-65 lg:min-h-0 max-h-125">
-                <Image
-                  fill
-                  src={preservationImage}
-                  alt={page.images?.[1]?.alternativeText ?? 'Digital preservation infrastructure'}
-                  className="object-cover"
-                  style={{ filter: 'grayscale(100%) contrast(1.1)' }}
-                  sizes="(max-width: 1024px) 100vw, 67vw"
-                  loading="lazy"
-                />
-              </div>
-            </article>
-          )}
-
           {/* Second light step */}
           {lightSteps[1] && (
             <article
@@ -210,17 +186,56 @@ export default function AboutClient({ page }: Props) {
             </article>
           )}
 
+          {/* Schools First card */}
+          <article
+            className="lg:col-span-4 bg-white border-2 border-black p-6 md:p-7 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-200"
+            style={{ boxShadow: '4px 4px 0 0 #000' }}
+          >
+            <div className="flex items-start justify-between">
+              <IconArchive />
+            </div>
+            <div>
+              <h3 className="text-[1.4rem] font-black uppercase tracking-[-0.01em] mb-3 text-black">
+                Schools First
+              </h3>
+              <p className="text-[14px] leading-[1.75] text-black/60">
+                Any 501(c) nonprofit can receive work from the collection, but schools are always first in line.
+              </p>
+            </div>
+          </article>
+
+          {/* Ask Us card (call to action) */}
+          <article
+            className="lg:col-span-4 bg-white border-[3px] border-[#FFD200] p-6 md:p-7 flex flex-col justify-between"
+            style={{ boxShadow: '4px 4px 0 0 #000' }}
+          >
+            <div>
+              <h3 className="text-[1.4rem] font-black uppercase tracking-[-0.01em] mb-3 text-black">
+                Ask Us
+              </h3>
+              <p className="text-[14px] leading-[1.75] text-black/60 mb-6">
+                Have bare walls? We welcome inquiries.
+              </p>
+            </div>
+            <Link
+              href="/charities"
+              className="self-start text-[10px] font-black uppercase tracking-[0.22em] bg-[#FFD200] text-black border-2 border-black px-4 py-2.5 hover:bg-black hover:text-[#FFD200] transition-colors"
+            >
+              → Request a Donation
+            </Link>
+          </article>
+
         </div>
       </section>
 
-      {/* ── The Stewards ── */}
+      {/* ── The Collectors ── */}
       <section className="py-12 md:py-20 pb-16 md:pb-28">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-3 md:gap-4 mb-8 md:mb-12 border-t-2 border-black pt-8">
           <h2 className="text-[2rem] md:text-[3rem] font-black uppercase tracking-[-0.02em] leading-none">
-            The Stewards
+            The Collectors
           </h2>
           <p className="text-[10px] font-black uppercase tracking-[0.3em] text-black/35 hidden md:block">
-            Guardians of the 2024 Collection
+            The Family Behind the Collection
           </p>
         </div>
 
@@ -268,13 +283,13 @@ export default function AboutClient({ page }: Props) {
               style={{ boxShadow: '4px 4px 0 0 #000' }}
             >
               <div className="w-12 h-12 border-2 border-current flex items-center justify-center mb-4 group-hover:bg-[#FFD200] group-hover:border-[#FFD200] transition-colors duration-300">
-                <IconGroupAdd className="text-current" />
+                <IconFrame className="text-current" />
               </div>
               <h4 className="text-[0.95rem] font-black uppercase tracking-[-0.01em] mb-2 leading-tight">
-                Become a Steward
+                Request a Donation
               </h4>
               <p className="text-[7.5px] font-black uppercase tracking-[0.22em] opacity-60">
-                Open Positions for 2025
+                For Schools &amp; Nonprofits
               </p>
             </Link>
           </div>
@@ -318,13 +333,11 @@ function IconArchive() {
   )
 }
 
-function IconGroupAdd({ className }: { className?: string }) {
+function IconFrame({ className }: { className?: string }) {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-      <line x1="19" y1="8" x2="19" y2="14" />
-      <line x1="22" y1="11" x2="16" y2="11" />
+      <rect x="2" y="2" width="20" height="20" />
+      <rect x="6" y="6" width="12" height="12" />
     </svg>
   )
 }

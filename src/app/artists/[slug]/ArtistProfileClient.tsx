@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import { useEffect, useState } from 'react'
 import type { Artist, Artwork } from '@/types'
 
 interface Props {
@@ -72,6 +73,9 @@ export default function ArtistProfileClient({ artist }: Props) {
               label="Works in Collection"
               value={String(artist.artworks.length)}
             />
+          )}
+          {artist.artworks && artist.artworks.length > 0 && (
+            <WorksRotator works={artist.artworks} />
           )}
         </aside>
 
@@ -205,6 +209,118 @@ export default function ArtistProfileClient({ artist }: Props) {
 
       <Separator />
     </main>
+  )
+}
+
+// ── Works rotator (sidebar) ───────────────────────────────────────────────────
+// Shows one work at a time. With more than one work it advances every 5 seconds,
+// pauses while hovered or focused, and can be driven by the dots and arrows.
+
+const ROTATE_MS = 5000
+
+function WorksRotator({ works }: { works: Artwork[] }) {
+  const count = works.length
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (count < 2 || paused) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => setIndex((i) => (i + 1) % count), ROTATE_MS)
+    return () => clearInterval(id)
+  }, [count, paused])
+
+  if (count === 0) return null
+
+  const current = index % count
+  const work = works[current]
+  const badge = STATUS_CONFIG[work.collectionStatus]
+  const badgeLabel =
+    work.collectionStatus === 'donated' && work.placementOrg
+      ? `Donated — ${work.placementOrg}`
+      : badge.label
+  const go = (step: number) => setIndex((i) => (((i + step) % count) + count) % count)
+
+  return (
+    <div
+      className="flex flex-col gap-4"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <p className="text-[8.5px] font-black uppercase tracking-[0.28em] text-black/50">
+        In the Collection
+      </p>
+
+      <Link
+        href={`/artwork/${work.slug}`}
+        className="group bg-white border-2 border-black p-3 flex flex-col gap-3"
+        style={{ boxShadow: '4px 4px 0 0 #000' }}
+      >
+        <div className="relative aspect-4/5 overflow-hidden bg-black/5">
+          <Image
+            key={work.id}
+            fill
+            src={work.imageUrl}
+            alt={work.title}
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            sizes="(max-width: 768px) 100vw, 33vw"
+          />
+        </div>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h4 className="text-[15px] font-bold text-black leading-snug group-hover:underline underline-offset-2">
+              {work.title}
+            </h4>
+            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-black/60">
+              {[work.medium, work.year].filter(Boolean).join(' · ')}
+            </p>
+          </div>
+          <span
+            className="shrink-0 mt-0.5 px-2 py-1 text-[8px] font-black uppercase tracking-[0.16em]"
+            style={{ backgroundColor: badge.bg, color: badge.fg }}
+          >
+            {badgeLabel}
+          </span>
+        </div>
+      </Link>
+
+      {count > 1 && (
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            {works.map((w, i) => (
+              <button
+                key={w.id}
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`Show ${w.title}`}
+                aria-current={i === current}
+                className={`h-2.5 w-2.5 border border-black transition-colors ${i === current ? 'bg-black' : 'bg-white hover:bg-black/20'}`}
+              />
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous work"
+              className="w-8 h-8 border-2 border-black bg-white text-[12px] font-black hover:bg-[#FFD200] transition-colors"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next work"
+              className="w-8 h-8 border-2 border-black bg-white text-[12px] font-black hover:bg-[#FFD200] transition-colors"
+            >
+              →
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
 
