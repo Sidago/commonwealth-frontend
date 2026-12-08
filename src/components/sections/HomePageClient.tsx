@@ -89,8 +89,8 @@ export default function HomePageClient({
   types,
   artists,
   partners,
-  heroTitle = "Discover the Commonwealth Collection",
-  heroSubtitle = "Welcome to the Eagle Commonwealth! Plan your visit, book tickets online. Beware of scammers, buy your tickets safely at our official site tickets.vangoghmuseum.com.",
+  heroTitle = "Collected to Be Shared",
+  heroSubtitle = "The private collection of Dana & Ryan Eagle, built to be given away. Browse the works below. Pieces marked Available can be donated to schools and nonprofits that want them.",
 }: Props) {
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -151,7 +151,8 @@ export default function HomePageClient({
       const max = el.scrollWidth - el.clientWidth;
       const progress = max > 0 ? el.scrollLeft / max : 0;
       setScrollProgress(progress);
-      const t = Math.max(0, Math.min(1, (progress - 0.75) / 0.25));
+      // Blend across the full scroll range so the colour shifts gradually from start to end.
+      const t = Math.max(0, Math.min(1, progress));
       document.documentElement.style.setProperty(
         "--page-bg",
         lerpColor(BG_START, BG_END, t),

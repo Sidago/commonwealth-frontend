@@ -36,7 +36,10 @@ export default async function RootLayout({
   const global = await getGlobal();
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col text-black font-sans selection:bg-black selection:text-[#FFD200]">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen flex flex-col text-black font-sans selection:bg-black selection:text-[#FFD200]"
+      >
         <TopLoader />
         <Navigation navLinks={global.navigationLinks} />
         <SearchModal />

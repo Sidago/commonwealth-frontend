@@ -4,19 +4,19 @@ import Link from "next/link";
 import type { MissionPage } from "@/types";
 
 const DEFAULT_TICKER_ITEMS = [
-  "247 Works Preserved",
-  "34 Institutional Placements",
-  "18 Nations Represented",
-  "100% Public Access",
-  "Est. 2012",
-  "No Private Sales. Ever.",
+  "Art Belongs to Everyone",
+  "Collected to Be Shared",
+  "Schools First",
+  "Donated to Schools & Nonprofits",
+  "Est. 2025",
+  "No Agenda. Just Art.",
 ];
 
 const DEFAULT_VALUE_CARDS = [
-  { number: "01", title: "Cultural Equity", description: "Ensuring representation of suppressed histories and marginalized perspectives within the canon." },
-  { number: "02", title: "Archival Integrity", description: "Scientific preservation techniques paired with meticulous provenance research." },
-  { number: "03", title: "Decentralised Access", description: "Moving beyond physical walls through lending programmes and global digital archives." },
-  { number: "04", title: "Scholarly Dedication", description: "Funding independent research that challenges traditional art historical narratives.", dark: true },
+  { number: "01", title: "Collect What We Love", description: "We buy work we connect with personally, mostly by American artists, in every medium." },
+  { number: "02", title: "Give It Away", description: "Schools and 501(c) nonprofits are first in line. Donated work is meant to be seen every day." },
+  { number: "03", title: "Care for the Work", description: "Each piece is documented and looked after until it finds the right home." },
+  { number: "04", title: "No Agenda", description: "We have no political ideology and no message to sell. The art speaks for itself.", dark: true },
 ];
 
 interface Props {
@@ -31,28 +31,28 @@ export default function MissionClient({ page }: Props) {
   const tickerItems = page.tickerItems?.length ? page.tickerItems : DEFAULT_TICKER_ITEMS;
   const valueCards = page.valueCards?.length ? page.valueCards : DEFAULT_VALUE_CARDS;
 
-  const heroBadge = page.heroBadge ?? "Public Mandate 01-A";
+  const heroBadge = page.heroBadge ?? "Our Mission";
   const heroLine1 = page.heroHeadlinePart1 ?? "Art Belongs";
-  const heroLine2 = page.heroHeadlinePart2 ?? "to the";
-  const heroAccent = page.heroHeadlineAccent ?? "Public.";
-  const heroSubtitle = page.heroSubtitle ?? "We are dismantling the traditional gatekeeping of cultural heritage. Our mission is to decentralize cultural capital, placing world-class masterworks where they can inspire every citizen — not just the few.";
-  const primaryBtnLabel = page.heroPrimaryBtnLabel ?? "Request a Placement";
+  const heroLine2 = page.heroHeadlinePart2 ?? "to";
+  const heroAccent = page.heroHeadlineAccent ?? "Everyone.";
+  const heroSubtitle = page.heroSubtitle ?? "Dana & Ryan Eagle collect fine art and donate it to schools and nonprofits. Our mission is simple: make art accessible to everyone, with no agenda beyond that.";
+  const primaryBtnLabel = page.heroPrimaryBtnLabel ?? "Request a Donation";
   const primaryBtnHref = page.heroPrimaryBtnHref ?? "/charities";
-  const secondaryBtnLabel = page.heroSecondaryBtnLabel ?? "View Archive";
+  const secondaryBtnLabel = page.heroSecondaryBtnLabel ?? "Browse the Artists";
   const secondaryBtnHref = page.heroSecondaryBtnHref ?? "/artists";
 
-  const heroCardLines = (page.heroCardLabel ?? "Eagle Commonwealth\nTrust Authority").split("\n");
-  const worksCount = page.heroWorksCount ?? "247";
-  const placementsCount = page.heroPlacementsCount ?? "34";
+  const heroCardLines = (page.heroCardLabel ?? "Eagle Commonwealth\nPrivate Collection").split("\n");
+  const worksCount = page.heroWorksCount ?? "5";
+  const placementsCount = page.heroPlacementsCount ?? "0";
 
-  const caseSectionLabel = page.caseSectionLabel ?? "Our Position · 2024";
-  const caseTitle = page.caseTitle ?? "What does art access mean to us?";
-  const blockquote = page.blockquote ?? "Art is not an asset class; it is a shared language.";
-  const blockquoteAuthor = page.blockquoteAuthor ?? "Curatorial Thesis, 2024";
+  const caseSectionLabel = page.caseSectionLabel ?? "Our Mission";
+  const caseTitle = page.caseTitle ?? "Why we collect";
+  const blockquote = page.blockquote ?? "We collect to share. Art should be within everyone's reach.";
+  const blockquoteAuthor = page.blockquoteAuthor ?? "Dana & Ryan Eagle";
 
-  const correspondence = page.correspondence ?? "Eagle Commonwealth is more than a building; it is a promise. It is the promise that the beauty and intellect of our predecessors will be here for your children's children. We do not hold these items; we serve them. We invite you to join us in this radical act of preservation.";
-  const correspondenceAuthor = page.correspondenceAuthor ?? "The Curatorial Board";
-  const correspondenceYear = page.correspondenceYear ?? "2024";
+  const correspondence = page.correspondence ?? "We are a private collection, not a gallery and not an institution with a message to push. We hold no political ideology. We believe art makes the rooms people live and learn in a little better, and that everyone deserves to have it.";
+  const correspondenceAuthor = page.correspondenceAuthor ?? "Dana & Ryan Eagle";
+  const correspondenceYear = page.correspondenceYear ?? "2025";
 
   return (
     <main>
@@ -199,8 +199,8 @@ export default function MissionClient({ page }: Props) {
                   ))
                 ) : (
                   <p className="text-[16px] leading-[1.82] text-black/65">
-                    Eagle Commonwealth stands as a bulwark against the
-                    privatisation of history.
+                    We collect art because we love it, and we give it away
+                    so that more people can live with it.
                   </p>
                 )}
               </div>
@@ -240,13 +240,13 @@ export default function MissionClient({ page }: Props) {
                 </p>
                 <p className="text-[14px] leading-[1.78] text-black/75 mb-7">
                   {page.intro ??
-                    "Collectors who choose the Commonwealth choose immortality for their acquisitions. While the market fluctuates and auctions disperse legacies, our institution ensures your legacy endures."}
+                    "Our mission is simple: collect art we love, then share it with the people who will see it every day."}
                 </p>
                 <Link
                   href="/about"
                   className="inline-flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.22em] border-b-2 border-black pb-1 arrow-hover group"
                 >
-                  Stewardship Guidelines
+                  Read Our Story
                   <span className="arrow-icon">→</span>
                 </Link>
               </div>
@@ -262,16 +262,16 @@ export default function MissionClient({ page }: Props) {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
             <div>
               <span className="text-[10px] font-black uppercase tracking-[0.42em] text-black/38 block mb-5">
-                Strategic Pillars
+                What We Believe
               </span>
               <h2 className="text-[2.8rem] md:text-[5.5rem] font-black uppercase leading-none tracking-tight text-black">
-                Institutional
+                Our
                 <br />
                 Values
               </h2>
             </div>
             <p className="text-[11px] font-black uppercase tracking-[0.18em] text-black/38 max-w-55 md:text-right leading-[1.9]">
-              Defining the structural core of contemporary stewardship.
+              Four simple commitments behind every work we collect and give away.
             </p>
           </div>
 
@@ -337,7 +337,7 @@ export default function MissionClient({ page }: Props) {
             </div>
 
             <p className="text-[10px] font-black uppercase tracking-[0.38em] text-black/28 mb-8 pb-5 border-b border-black/8">
-              Official Correspondence
+              A Note From Us
             </p>
 
             <div
@@ -359,7 +359,7 @@ export default function MissionClient({ page }: Props) {
                 </p>
                 <div className="w-20 h-[2px] bg-black mb-2.5" />
                 <p className="text-[7.5px] font-black uppercase tracking-[0.3em] text-black/32">
-                  Eagle Commonwealth Museum of Art
+                  Eagle Commonwealth
                 </p>
               </div>
               <div
