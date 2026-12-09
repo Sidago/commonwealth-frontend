@@ -3,7 +3,7 @@ import { getArtists } from '@/lib/api/artists'
 import ArtistsClient from './ArtistsClient'
 
 export const metadata: Metadata = {
-  title: 'Artists — Eagle Commonwealth',
+  title: 'Artists in the Collection',
   description: 'A curated archive of the creative visionaries whose work forms the Eagle Commonwealth collection.',
 }
 
