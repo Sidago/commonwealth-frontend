@@ -200,7 +200,7 @@ function PlacementCard({ artwork }: { artwork: Artwork }) {
         </h3>
         {artwork.description && (
           <p className="text-[12px] leading-[1.7] text-black/60 mb-5 line-clamp-3">
-            {artwork.description}
+            {artwork.description.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()}
           </p>
         )}
         {artwork.placementOrg && (
