@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getArtwork } from '@/lib/api/artworks'
+import { getArtist } from '@/lib/api/artists'
+import { artworkMetadata, artworkSchema, breadcrumbSchema } from '@/lib/seo'
+import JsonLd from '@/components/seo/JsonLd'
 import ArtworkDetailClient from './ArtworkDetailClient'
 
 interface Props {
@@ -11,28 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const artwork = await getArtwork(slug)
   if (!artwork) return {}
-
-  const seo = artwork.seo
-  const title = seo?.metaTitle ?? `${artwork.title} — Eagle Commonwealth`
-  const description =
-    seo?.metaDescription ??
-    `${artwork.title} by ${artwork.artist.name}. ${artwork.medium}${artwork.year ? `, ${artwork.year}` : ''}.`
-
-  return {
-    title,
-    description,
-    ...(seo?.metaKeywords && { keywords: seo.metaKeywords }),
-    ...(seo?.canonicalURL && { alternates: { canonical: seo.canonicalURL } }),
-    openGraph: {
-      title,
-      description,
-      ...(seo?.metaImage
-        ? { images: [{ url: seo.metaImage.url }] }
-        : artwork.imageUrl
-          ? { images: [{ url: artwork.imageUrl }] }
-          : {}),
-    },
-  }
+  return artworkMetadata(artwork, `/artwork/${artwork.slug}`)
 }
 
 export default async function ArtworkPage({ params }: Props) {
@@ -41,5 +23,21 @@ export default async function ArtworkPage({ params }: Props) {
 
   if (!artwork) notFound()
 
-  return <ArtworkDetailClient artwork={artwork} />
+  const artist = artwork.artist.slug ? await getArtist(artwork.artist.slug) : null
+
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    { name: 'Artwork', path: '/' },
+    ...(artwork.artist.slug
+      ? [{ name: artwork.artist.name, path: `/artists/${artwork.artist.slug}` }]
+      : []),
+    { name: artwork.title, path: `/artwork/${artwork.slug}` },
+  ]
+
+  return (
+    <>
+      <JsonLd data={[artworkSchema(artwork), breadcrumbSchema(crumbs)]} />
+      <ArtworkDetailClient artwork={artwork} artist={artist} />
+    </>
+  )
 }
