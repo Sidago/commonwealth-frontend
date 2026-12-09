@@ -3,7 +3,7 @@ import { getMissionPage } from '@/lib/api/pages'
 import MissionClient from './MissionClient'
 
 export const metadata: Metadata = {
-  title: 'The Mandate — Eagle Commonwealth',
+  title: 'The Mandate',
   description:
     'The Eagle Commonwealth exists to preserve and disseminate cultural heritage as a public good. Art is the oxygen of a democratic society.',
 }

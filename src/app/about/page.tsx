@@ -3,7 +3,7 @@ import { getAboutPage } from '@/lib/api/pages'
 import AboutClient from './AboutClient'
 
 export const metadata: Metadata = {
-  title: 'About — Eagle Commonwealth',
+  title: 'About',
   description:
     'The story behind Eagle Commonwealth, the personal art collection of Dana & Ryan Eagle: how it started, and why we collect art to give it to schools and nonprofits.',
 }

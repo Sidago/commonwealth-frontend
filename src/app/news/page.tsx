@@ -4,7 +4,7 @@ import { getNewsPage } from '@/lib/api/pages'
 import NewsClient from './NewsClient'
 
 export const metadata: Metadata = {
-  title: 'News & Editorial — Eagle Commonwealth',
+  title: 'News & Editorial',
   description: 'Press, donations, and art & culture editorial from Eagle Commonwealth.',
 }
 

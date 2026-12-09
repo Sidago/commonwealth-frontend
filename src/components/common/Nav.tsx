@@ -196,7 +196,7 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
 
         {/* Menu content */}
         <div className="flex-1 overflow-y-auto px-6 pt-4 pb-10">
-          <h2 className="text-[2.6rem] font-bold leading-none mb-5">Menu</h2>
+          <p className="text-[2.6rem] font-bold leading-none mb-5" aria-hidden="true">Menu</p>
           <div className="border-t-2 border-black" />
           <ul>
             {links.map((link) => (

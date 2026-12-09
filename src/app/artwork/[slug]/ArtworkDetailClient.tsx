@@ -3,7 +3,9 @@
 import { useState, useEffect, useActionState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import type { Artwork } from '@/types'
+import type { Artist, Artwork, GalleryItem } from '@/types'
+import { artworkAlt, join, trimDescription } from '@/lib/seo'
+import { plainText } from '@/lib/article'
 import {
   submitAcquireInquiry,
   submitNonprofitInquiry,
@@ -18,9 +20,35 @@ function capitalize(s: string) {
 
 const STATUS_CONFIG = {
   available: { label: 'Private Collection', bg: '#111111', fg: '#FFFFFF' },
+  'private-collection': { label: 'Private Collection', bg: '#111111', fg: '#FFFFFF' },
   donated: { label: 'Donated', bg: '#0f3320', fg: '#7ED8A8' },
   sold: { label: 'Sold', bg: '#2a2826', fg: '#AAAAAA' },
 } as const
+
+const FRACTIONS = ['', '¼', '½', '¾']
+
+/** Centimetres to inches, rounded to the nearest 1/4 inch, e.g. 66.4 cm → "26¼". */
+function inchesQuarter(cm: number): string {
+  const quarters = Math.round((cm / 2.54) * 4)
+  const whole = Math.floor(quarters / 4)
+  const frac = quarters % 4
+  if (whole === 0 && frac === 0) return '0'
+  return `${whole || ''}${FRACTIONS[frac]}`
+}
+
+function fmtCm(n: number): string {
+  return String(Math.round(n * 10) / 10)
+}
+
+/** Width × height (× depth) in cm and inches, e.g. "51.1 × 66.4 cm (20 × 26¼ in.)". */
+function dimensions(w?: number, h?: number, d?: number): string | null {
+  if (!w || !h) return null
+  const values = d ? [w, h, d] : [w, h]
+  return `${values.map(fmtCm).join(' × ')} cm (${values.map(inchesQuarter).join(' × ')} in.)`
+}
+
+/** Heuristic: stored rich text is HTML when it contains a tag. */
+const looksLikeHtml = (s: string) => /<[a-z][\s\S]*>/i.test(s)
 
 // ── Separator ─────────────────────────────────────────────────────────────────
 
@@ -51,10 +79,10 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 function Detail({ label, value }: { label: string; value: string }) {
   return (
     <div className="border-l-2 border-black/10 pl-3">
-      <p className="text-[8.5px] font-black uppercase tracking-[0.26em] text-black/60 mb-1.5">
+      <dt className="text-[8.5px] font-black uppercase tracking-[0.26em] text-black/60 mb-1.5">
         {label}
-      </p>
-      <p className="text-[14px] font-semibold text-black leading-snug">{value}</p>
+      </dt>
+      <dd className="text-[14px] font-semibold text-black leading-snug">{value}</dd>
     </div>
   )
 }
@@ -63,16 +91,109 @@ function Detail({ label, value }: { label: string; value: string }) {
 
 interface Props {
   artwork: Artwork
+  /** The artist entry, used for "About the Artist" and "More by". */
+  artist?: Artist | null
 }
 
-export default function ArtworkDetailClient({ artwork }: Props) {
+export default function ArtworkDetailClient({ artwork, artist }: Props) {
   const [activeModal, setActiveModal] = useModalState()
+  const [imageIndex, setImageIndex] = useState(0)
+
+  // Gallery: structured gallery (primary + additional views) when available,
+  // otherwise the legacy image list with Front/Reverse labels.
+  const legacy = (artwork.images ?? []).filter((m) => !!m.url)
+  const gallery: GalleryItem[] =
+    artwork.gallery ??
+    legacy.map((media, i) => ({
+      media,
+      label: legacy.length === 2 ? (i === 0 ? 'Front' : 'Reverse') : `View ${i + 1}`,
+    }))
+  const active = gallery[imageIndex]
+  const activeUrl = active?.media.url ?? artwork.imageUrl
+  const viewLabel = active?.label ?? `View ${imageIndex + 1}`
+
+  // "Unframed" → bare image, no black frame. isFramed (Strapi) wins when set.
+  const isFramed = artwork.isFramed ?? !/unframed/i.test(artwork.framedSize ?? '')
+  const isDonated = artwork.collectionStatus === 'donated'
+  const isSold = artwork.collectionStatus === 'sold'
+  const isAvailable = artwork.collectionStatus === 'available'
+  const isPrivate = artwork.collectionStatus === 'private-collection'
 
   const badge = STATUS_CONFIG[artwork.collectionStatus]
   const badgeLabel =
-    artwork.collectionStatus === 'donated' && artwork.placementOrg
-      ? `Donated — ${artwork.placementOrg}`
-      : badge.label
+    isDonated && artwork.placementOrg ? `Donated — ${artwork.placementOrg}` : badge.label
+
+  const sizeText = dimensions(artwork.widthCm, artwork.heightCm, artwork.depthCm) ?? artwork.size
+  const framedSizeText = isFramed
+    ? dimensions(artwork.framedWidthCm, artwork.framedHeightCm) ?? artwork.framedSize
+    : 'Unframed'
+
+  const caption = join(
+    [`${artwork.title}${artwork.year ? `, ${artwork.year}` : ''}`, artwork.artist.name, artwork.medium],
+    ' — ',
+  )
+
+  const picture = (
+    <Image
+      src={activeUrl}
+      alt={artworkAlt(artwork, active?.media ?? artwork.images?.[0])}
+      width={800}
+      height={1000}
+      priority
+      sizes="(max-width: 1024px) 100vw, 52vw"
+      className="w-full h-auto block"
+      style={{ boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.06)' }}
+    />
+  )
+
+  const captionStyle = {
+    fontFamily: 'serif',
+    fontSize: '9px',
+    letterSpacing: '0.14em',
+    color: 'rgba(0,0,0,0.58)',
+    textTransform: 'uppercase' as const,
+  }
+
+  // Other works by the same artist, excluding this one, max 6.
+  const moreWorks = (artist?.artworks ?? [])
+    .filter((w) => w.slug && w.slug !== artwork.slug)
+    .slice(0, 6)
+
+  // Provenance block shows when there is anything to say about it.
+  const showProvenance =
+    !!(artwork.provenanceSummary || artwork.provenance || artwork.provenanceEntries?.length || isDonated)
+  const donationLine = isDonated
+    ? artwork.donationRecipient
+      ? `Donated by Eagle Commonwealth to ${artwork.donationRecipient}${artwork.donationYear ? `, ${artwork.donationYear}` : ''}.`
+      : 'Donated by Eagle Commonwealth.'
+    : null
+
+  const crumbs: { label: string; href?: string }[] = [
+    { label: 'Home', href: '/' },
+    { label: 'Artwork', href: '/' },
+    ...(artwork.artist.slug
+      ? [{ label: artwork.artist.name, href: `/artists/${artwork.artist.slug}` }]
+      : []),
+    { label: artwork.title },
+  ]
+
+  const viewAvailableLink = (
+    <Link
+      href="/"
+      className="inline-block w-full sm:w-auto py-4 px-6 border border-black text-black text-center text-[10px] font-black uppercase tracking-[0.18em] hover:bg-black hover:text-[#FFD200] transition-colors"
+    >
+      View Available Works
+    </Link>
+  )
+
+  const requestButton = (
+    <button
+      onClick={() => setActiveModal('nonprofit')}
+      className="flex-1 py-4 px-6 border border-black text-black text-[10px] font-black uppercase tracking-[0.18em] hover:bg-black hover:text-[#FFD200] transition-colors"
+    >
+      Request For Your Nonprofit
+    </button>
+  )
 
   return (
     <>
@@ -80,15 +201,24 @@ export default function ArtworkDetailClient({ artwork }: Props) {
         <div className="max-w-[1400px] mx-auto px-6 md:px-20 py-8 pb-24">
 
           {/* Breadcrumb */}
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.22em] text-black/70 hover:text-black transition-colors mb-10"
-          >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m19 12H5" /><path d="m12 5-7 7 7 7" />
-            </svg>
-            Collection
-          </Link>
+          <nav aria-label="Breadcrumb" className="mb-10">
+            <ol className="flex flex-wrap items-center gap-2 text-[11px] font-black uppercase tracking-[0.22em] text-black/70">
+              {crumbs.map((c, i) => (
+                <li key={`${c.label}-${i}`} className="flex items-center gap-2">
+                  {i > 0 && <span aria-hidden="true">›</span>}
+                  {c.href ? (
+                    <Link href={c.href} className="hover:text-black transition-colors">
+                      {c.label}
+                    </Link>
+                  ) : (
+                    <span aria-current="page" className="text-black">
+                      {c.label}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
 
           {/* ── Top separator ── */}
           <Separator className="mb-12" />
@@ -96,54 +226,72 @@ export default function ArtworkDetailClient({ artwork }: Props) {
           {/* ── Two-column layout ── */}
           <div className="grid grid-cols-1 lg:grid-cols-[52%_1fr] gap-12 lg:gap-20 items-start">
 
-            {/* ── Museum frame ── */}
+            {/* ── Image gallery ── */}
             <div>
-              {/* Outer gold accent line + dark frame + cream mat */}
-              <div
-                style={{
-                  boxShadow:
-                    '0 0 0 1px rgba(180,140,60,0.45), 0 0 0 13px #1c1208, 0 0 0 14px rgba(180,140,60,0.3), 20px 28px 80px rgba(0,0,0,0.28)',
-                  border: '13px solid #1c1208',
-                }}
-              >
-                {/* Cream mat */}
-                <div
+              {isFramed ? (
+                // Outer gold accent line + dark frame + cream mat
+                <figure
+                  className="m-0"
                   style={{
-                    backgroundColor: '#F5F0E6',
-                    padding: '18px 18px 28px',
-                    borderTop: '1px solid rgba(180,140,60,0.2)',
-                    borderLeft: '1px solid rgba(180,140,60,0.2)',
-                    borderRight: '1px solid rgba(40,25,5,0.4)',
-                    borderBottom: '1px solid rgba(40,25,5,0.4)',
+                    boxShadow:
+                      '0 0 0 1px rgba(180,140,60,0.45), 0 0 0 13px #1c1208, 0 0 0 14px rgba(180,140,60,0.3), 20px 28px 80px rgba(0,0,0,0.28)',
+                    border: '13px solid #1c1208',
                   }}
                 >
-                  <Image
-                    src={artwork.imageUrl}
-                    alt={artwork.title}
-                    width={800}
-                    height={1000}
-                    sizes="(max-width: 1024px) 100vw, 52vw"
-                    className="w-full h-auto block"
-                    style={{ boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.06)' }}
-                  />
-                  {/* Mat caption */}
-                  <div className="mt-5 text-center">
-                    <p
-                      style={{
-                        fontFamily: 'serif',
-                        fontSize: '9px',
-                        letterSpacing: '0.14em',
-                        color: 'rgba(0,0,0,0.58)',
-                        textTransform: 'uppercase',
-                      }}
-                    >
-                      {artwork.title}
-                      {artwork.artist?.name ? ` · ${artwork.artist.name}` : ''}
-                      {artwork.year ? ` · ${artwork.year}` : ''}
-                    </p>
+                  <div
+                    style={{
+                      backgroundColor: '#F5F0E6',
+                      padding: '18px 18px 28px',
+                      borderTop: '1px solid rgba(180,140,60,0.2)',
+                      borderLeft: '1px solid rgba(180,140,60,0.2)',
+                      borderRight: '1px solid rgba(40,25,5,0.4)',
+                      borderBottom: '1px solid rgba(40,25,5,0.4)',
+                    }}
+                  >
+                    {picture}
+                    <figcaption className="mt-5 text-center" style={captionStyle}>
+                      {caption}
+                    </figcaption>
                   </div>
+                </figure>
+              ) : (
+                // Unframed: bare image with a soft shadow
+                <figure className="m-0">
+                  <div style={{ boxShadow: '0 18px 40px rgba(0,0,0,0.18)' }}>{picture}</div>
+                  <figcaption className="mt-5 text-center" style={captionStyle}>
+                    {caption}
+                  </figcaption>
+                </figure>
+              )}
+
+              {/* Image switcher: front / reverse / further views */}
+              {gallery.length > 1 && (
+                <div className="mt-6">
+                  <div className="flex flex-wrap gap-3" role="group" aria-label="Artwork views">
+                    {gallery.map((g, i) => (
+                      <button
+                        key={g.media.url}
+                        type="button"
+                        onClick={() => setImageIndex(i)}
+                        aria-pressed={i === imageIndex}
+                        aria-label={`Show ${(g.label ?? `view ${i + 1}`).toLowerCase()} of ${artwork.title}`}
+                        className={`w-20 h-20 overflow-hidden border-2 bg-white transition-colors ${
+                          i === imageIndex ? 'border-black' : 'border-black/25 hover:border-black'
+                        }`}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={g.media.url} alt="" className="w-full h-full object-cover" />
+                      </button>
+                    ))}
+                  </div>
+                  <p
+                    className="mt-3 text-[10px] font-black uppercase tracking-[0.2em] text-black/60"
+                    style={{ fontFamily: 'var(--font-jetbrains)' }}
+                  >
+                    {viewLabel}
+                  </p>
                 </div>
-              </div>
+              )}
             </div>
 
             {/* ── Info panel ── */}
@@ -159,27 +307,26 @@ export default function ArtworkDetailClient({ artwork }: Props) {
                 </span>
               </div>
 
-              {/* Title + artist */}
-              <div>
-                <h1 className="text-4xl md:text-5xl lg:text-[3.2rem] font-black leading-[1.04] text-black">
-                  {artwork.title}
-                </h1>
-                {artwork.artist.slug ? (
-                  <Link
-                    href={`/artists/${artwork.artist.slug}`}
-                    className="mt-3 inline-block text-[10px] font-bold uppercase tracking-[0.28em] text-black/70 hover:text-black transition-colors"
-                  >
-                    {artwork.artist.name}
-                  </Link>
-                ) : (
-                  <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.28em] text-black/70">
-                    {artwork.artist.name}
-                  </p>
-                )}
-              </div>
+              {/* Title + artist (both inside the H1) */}
+              <h1 className="text-4xl md:text-5xl lg:text-[3.2rem] font-black leading-[1.04] text-black">
+                <span className="block">{artwork.title}</span>
+                <span className="mt-3 block text-[10px] font-bold uppercase tracking-[0.28em] text-black/70">
+                  {artwork.artist.slug ? (
+                    <Link
+                      href={`/artists/${artwork.artist.slug}`}
+                      className="hover:text-black transition-colors"
+                    >
+                      {artwork.artist.name}
+                    </Link>
+                  ) : (
+                    artwork.artist.name
+                  )}
+                  {artwork.year ? `, ${artwork.year}` : ''}
+                </span>
+              </h1>
 
-              {/* Tags: medium, type, year */}
-              {(artwork.medium || artwork.type || artwork.year) && (
+              {/* Tags: medium (free text) and year */}
+              {(artwork.medium || artwork.year) && (
                 <div className="flex flex-wrap gap-2">
                   {artwork.medium && (
                     <Link
@@ -187,14 +334,6 @@ export default function ArtworkDetailClient({ artwork }: Props) {
                       className="px-3 py-1.5 text-[8.5px] font-black uppercase tracking-[0.16em] border border-black text-black hover:bg-black hover:text-[#FFD200] transition-colors"
                     >
                       {artwork.medium}
-                    </Link>
-                  )}
-                  {artwork.type && (
-                    <Link
-                      href={`/?type=${encodeURIComponent(artwork.type)}`}
-                      className="px-3 py-1.5 text-[8.5px] font-black uppercase tracking-[0.16em] border border-black text-black hover:bg-black hover:text-[#FFD200] transition-colors"
-                    >
-                      {artwork.type}
                     </Link>
                   )}
                   {artwork.year && (
@@ -209,63 +348,221 @@ export default function ArtworkDetailClient({ artwork }: Props) {
               <Separator />
 
               {/* Details grid */}
-              <div className="grid grid-cols-2 gap-x-8 gap-y-5">
-                {artwork.size && <Detail label="Size" value={artwork.size} />}
-                {artwork.framedSize && <Detail label="Framed Size" value={artwork.framedSize} />}
+              <dl className="grid grid-cols-2 gap-x-8 gap-y-5">
+                <Detail label="Artist" value={artwork.artist.name} />
+                <Detail label="Title" value={artwork.title} />
+                {artwork.year && <Detail label="Date" value={String(artwork.year)} />}
+                {artwork.medium && <Detail label="Medium" value={artwork.medium} />}
+                {sizeText && <Detail label="Size" value={sizeText} />}
+                {framedSizeText && <Detail label="Framed Size" value={framedSizeText} />}
                 {artwork.rarity && <Detail label="Rarity" value={capitalize(artwork.rarity)} />}
+                {artwork.rarity === 'limited-edition' && artwork.editionInfo && (
+                  <Detail label="Edition" value={artwork.editionInfo} />
+                )}
                 {artwork.condition && <Detail label="Condition" value={capitalize(artwork.condition)} />}
-                {artwork.signature !== undefined && (
-                  <Detail label="Signature" value={artwork.signature ? 'Signed' : 'Unsigned'} />
+                {artwork.signatureInscription ? (
+                  <Detail label="Signature" value={artwork.signatureInscription} />
+                ) : (
+                  artwork.signature !== undefined && (
+                    <Detail label="Signature" value={artwork.signature ? 'Signed' : 'Unsigned'} />
+                  )
                 )}
                 {artwork.series && <Detail label="Series" value={artwork.series} />}
-              </div>
+              </dl>
 
               {/* ── Separator ── */}
               <Separator />
 
-              {/* CTA buttons */}
-              <div className="flex flex-col sm:flex-row gap-3">
-                <button
-                  onClick={() => setActiveModal('acquire')}
-                  className="flex-1 py-4 px-6 bg-black text-[#FFD200] text-[10px] font-black uppercase tracking-[0.18em] hover:bg-black/80 transition-colors"
-                >
-                  Acquire This Piece
-                </button>
-                <button
-                  onClick={() => setActiveModal('nonprofit')}
-                  className="flex-1 py-4 px-6 border border-black text-black text-[10px] font-black uppercase tracking-[0.18em] hover:bg-black hover:text-[#FFD200] transition-colors"
-                >
-                  Request For Your Nonprofit
-                </button>
-              </div>
+              {/* CTA buttons depend on status */}
+              {isAvailable && (
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <button
+                    onClick={() => setActiveModal('acquire')}
+                    className="flex-1 py-4 px-6 bg-black text-[#FFD200] text-[10px] font-black uppercase tracking-[0.18em] hover:bg-black/80 transition-colors"
+                  >
+                    Acquire This Piece
+                  </button>
+                  {requestButton}
+                </div>
+              )}
+              {isPrivate && (
+                <div className="flex flex-col sm:flex-row gap-3">
+                  {requestButton}
+                  {viewAvailableLink}
+                </div>
+              )}
+              {(isDonated || isSold) && <div>{viewAvailableLink}</div>}
             </div>
           </div>
 
-          {/* ── Provenance section ── */}
-          {artwork.provenance && (
+          {/* ── About this piece (section 8) ── */}
+          {artwork.description && (
             <section className="mt-20">
               <Separator className="mb-10" />
               <div className="max-w-2xl">
-                <SectionHeading>Provenance</SectionHeading>
-                <p className="text-black/85 leading-[1.8] text-[15px] whitespace-pre-line">
-                  {artwork.provenance}
-                </p>
+                <SectionHeading>
+                  About {artwork.title} by {artwork.artist.name}
+                </SectionHeading>
+                {looksLikeHtml(artwork.description) ? (
+                  // Richtext from the CMS, already sanitized on the server.
+                  <div className="article-prose text-black/85 text-[15px]" dangerouslySetInnerHTML={{ __html: artwork.description }} />
+                ) : (
+                  <p className="text-black/85 leading-[1.8] text-[15px] whitespace-pre-line">
+                    {artwork.description}
+                  </p>
+                )}
               </div>
             </section>
           )}
 
-          {/* ── About section ── */}
-          {artwork.description && (
+          {/* ── Provenance (section 9) ── */}
+          {showProvenance && (
             <section className="mt-16">
               <Separator className="mb-10" />
               <div className="max-w-2xl">
-                <SectionHeading>About This Piece</SectionHeading>
-                <p className="text-black/85 leading-[1.8] text-[15px] whitespace-pre-line">
-                  {artwork.description}
-                </p>
+                <SectionHeading>Provenance of {artwork.title}</SectionHeading>
+                {artwork.provenanceSummary && (
+                  looksLikeHtml(artwork.provenanceSummary) ? (
+                    <div className="article-prose text-black/85 text-[15px]" dangerouslySetInnerHTML={{ __html: artwork.provenanceSummary }} />
+                  ) : (
+                    <p className="text-black/85 leading-[1.8] text-[15px]">{artwork.provenanceSummary}</p>
+                  )
+                )}
+                {!artwork.provenanceSummary && artwork.provenance && (
+                  <p className="text-black/85 leading-[1.8] text-[15px] whitespace-pre-line">
+                    {artwork.provenance}
+                  </p>
+                )}
+                {artwork.provenanceEntries && artwork.provenanceEntries.length > 0 && (
+                  <ol className="mt-5 list-decimal pl-5 flex flex-col gap-2 text-black/85 text-[15px] leading-[1.6]">
+                    {artwork.provenanceEntries.map((line, i) => (
+                      <li key={`${i}-${line}`}>{line}</li>
+                    ))}
+                  </ol>
+                )}
+                {donationLine && (
+                  <p className="mt-5 text-black/85 leading-[1.8] text-[15px]">{donationLine}</p>
+                )}
               </div>
             </section>
           )}
+
+          {/* ── Exhibitions (section 10) ── */}
+          {artwork.exhibitions && artwork.exhibitions.length > 0 && (
+            <section className="mt-16">
+              <Separator className="mb-10" />
+              <div className="max-w-2xl">
+                <SectionHeading>Exhibitions</SectionHeading>
+                <ul className="flex flex-col gap-3 list-none p-0 m-0 text-[15px] text-black/85">
+                  {artwork.exhibitions.map((e, i) => (
+                    <li key={`${i}-${e.title}`}>
+                      {join([e.year, e.title, e.location], ', ')}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
+
+          {/* ── Literature (section 10) ── */}
+          {artwork.literature && artwork.literature.length > 0 && (
+            <section className="mt-16">
+              <Separator className="mb-10" />
+              <div className="max-w-2xl">
+                <SectionHeading>Literature</SectionHeading>
+                <ul className="flex flex-col gap-3 list-none p-0 m-0 text-[15px] text-black/85">
+                  {artwork.literature.map((c, i) => (
+                    <li key={`${i}-${c.slice(0, 20)}`}>{c}</li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
+
+          {/* ── About the artist (section 11) ── */}
+          {artist && (
+            <section className="mt-16">
+              <Separator className="mb-10" />
+              <div className="max-w-3xl grid grid-cols-1 md:grid-cols-[160px_1fr] gap-8 items-start">
+                {artist.portrait?.url && (
+                  <Image
+                    src={artist.portrait.url}
+                    alt={artist.portrait.alternativeText ?? artist.name}
+                    width={artist.portrait.width ?? 320}
+                    height={artist.portrait.height ?? 400}
+                    sizes="160px"
+                    className="w-40 h-auto grayscale contrast-110 border border-black"
+                  />
+                )}
+                <div>
+                  <SectionHeading>About {artwork.artist.name}</SectionHeading>
+                  {artist.nationality && (
+                    <p className="mb-3 text-[10px] font-black uppercase tracking-[0.24em] text-black/60">
+                      {artist.nationality}
+                    </p>
+                  )}
+                  {artist.bio && (
+                    <p className="text-black/85 leading-[1.8] text-[15px]">
+                      {trimDescription(plainText(artist.bio), 320)}
+                    </p>
+                  )}
+                  {artist.slug && (
+                    <Link
+                      href={`/artists/${artist.slug}`}
+                      className="mt-5 inline-block text-[10px] font-black uppercase tracking-[0.2em] underline underline-offset-4 hover:opacity-70"
+                    >
+                      Read {artwork.artist.name} biography
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* ── More by this artist (section 12) ── */}
+          {moreWorks.length > 0 && (
+            <section className="mt-16">
+              <Separator className="mb-10" />
+              <SectionHeading>More by {artwork.artist.name}</SectionHeading>
+              <ul className="grid grid-cols-2 md:grid-cols-3 gap-6 list-none p-0 m-0">
+                {moreWorks.map((w) => (
+                  <li key={w.id}>
+                    <Link href={`/artwork/${w.slug}`} className="group block">
+                      <div className="relative aspect-4/5 overflow-hidden bg-black/5 border border-black">
+                        <Image
+                          fill
+                          src={w.imageUrl}
+                          alt={artworkAlt(w, w.images?.[0])}
+                          sizes="(max-width: 768px) 50vw, 33vw"
+                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <p className="mt-3 text-[9px] font-black uppercase tracking-[0.2em] text-black/60">
+                        {STATUS_CONFIG[w.collectionStatus]?.label}
+                      </p>
+                      <p className="mt-1 text-[15px] font-bold leading-tight">{w.title}</p>
+                      <p className="mt-1 text-[11px] text-black/70">
+                        {join([w.medium, w.year], ', ')}
+                      </p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* ── Request CTA (section 13) ── */}
+          <section className="mt-16 bg-black text-[#FFD200] p-8 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <p className="text-2xl md:text-3xl font-black leading-tight">
+              Have walls that need art?
+            </p>
+            <button
+              onClick={() => setActiveModal('nonprofit')}
+              className="py-4 px-6 bg-[#FFD200] text-black text-[10px] font-black uppercase tracking-[0.18em] hover:opacity-80 transition-opacity"
+            >
+              Request a Donation
+            </button>
+          </section>
 
           {/* Bottom rule */}
           <Separator className="mt-20" />

@@ -136,3 +136,274 @@ body {
   65%  { transform: scaleX(1); opacity: 1; }
   100% { transform: scaleX(1); opacity: 0; }
 }
+
+/* ── Editorial article body (news detail) ───────────────────────────── */
+.article-prose {
+  font-family: var(--font-hanken), var(--font-sans), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: #1a1c1c;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+.article-prose > * + * { margin-top: 0; }
+.article-prose p { margin: 0 0 1.35em; }
+.article-prose p.lead { font-size: 1.25rem; line-height: 1.6; }
+.article-prose p.note { font-size: 0.9375rem; color: #4b4b4b; }
+
+.article-prose h2,
+.article-prose h3,
+.article-prose h4,
+.article-prose h5,
+.article-prose h6 {
+  font-family: var(--font-sora), system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #111;
+  scroll-margin-top: 110px;
+}
+.article-prose h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 2.4em 0 0.7em; text-transform: uppercase; letter-spacing: -0.01em; }
+.article-prose h3 { font-size: clamp(1.25rem, 2.4vw, 1.5rem); margin: 2em 0 0.6em; }
+.article-prose h4 { font-size: 1.125rem; margin: 1.8em 0 0.5em; }
+.article-prose h5,
+.article-prose h6 { font-size: 0.95rem; margin: 1.6em 0 0.4em; text-transform: uppercase; letter-spacing: 0.06em; }
+.article-prose h2:first-child,
+.article-prose h3:first-child { margin-top: 0; }
+
+.article-prose a {
+  color: #111;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #ffd700;
+  text-underline-offset: 4px;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+.article-prose a:hover { background-color: #ffd700; text-decoration-color: #111; }
+.article-prose a:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+
+.article-prose strong, .article-prose b { font-weight: 700; }
+.article-prose em, .article-prose i { font-style: italic; }
+.article-prose u { text-decoration: underline; text-underline-offset: 3px; }
+.article-prose s, .article-prose del { text-decoration-thickness: 2px; color: #555; }
+.article-prose ins { text-decoration: underline; background: #fff3b0; }
+.article-prose mark { background: #ffd700; color: #111; padding: 0 0.15em; }
+.article-prose small { font-size: 0.85em; }
+.article-prose sub, .article-prose sup { font-size: 0.75em; line-height: 0; }
+.article-prose abbr[title] { text-decoration: underline dotted; cursor: help; }
+.article-prose address { font-style: normal; margin: 0 0 1.35em; }
+
+.article-prose ul,
+.article-prose ol { margin: 0 0 1.35em; padding-left: 1.6em; }
+.article-prose ul { list-style-type: disc; }
+.article-prose ol { list-style-type: decimal; }
+.article-prose ul ul { list-style-type: circle; margin: 0.5em 0 0.5em; }
+.article-prose ul ul ul { list-style-type: square; }
+.article-prose ol ol { list-style-type: lower-alpha; margin: 0.5em 0; }
+.article-prose li { margin-bottom: 0.5em; padding-left: 0.2em; }
+.article-prose li::marker { color: #705d00; font-weight: 700; }
+.article-prose dt { font-weight: 700; margin-top: 1em; }
+.article-prose dd { margin: 0.25em 0 0 1.25em; }
+
+.article-prose blockquote {
+  margin: 2.2em 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 6px solid #ffd700;
+  background: #ffffff;
+  font-family: var(--font-sora), system-ui, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.article-prose blockquote p:last-child { margin-bottom: 0; }
+.article-prose blockquote cite {
+  display: block;
+  margin-top: 0.85rem;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+.article-prose code,
+.article-prose kbd,
+.article-prose samp {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.88em;
+  background: #efefef;
+  padding: 0.1em 0.35em;
+}
+.article-prose pre {
+  margin: 2em 0;
+  padding: 1.25rem 1.5rem;
+  background: #1a1c1c;
+  color: #f5f5f5;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre;
+  tab-size: 2;
+}
+.article-prose pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+.article-prose hr {
+  border: 0;
+  border-top: 2px solid #1a1c1c;
+  margin: 3em 0;
+}
+
+.article-prose details {
+  border: 2px solid #1a1c1c;
+  background: #fff;
+  padding: 0.9rem 1.2rem;
+  margin: 1.5em 0;
+}
+.article-prose details[open] summary { margin-bottom: 0.6rem; }
+.article-prose summary {
+  cursor: pointer;
+  font-family: var(--font-sora), system-ui, sans-serif;
+  font-weight: 700;
+}
+
+/* Images, figures and galleries */
+.article-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.article-prose img.zoomable { cursor: zoom-in; transition: opacity 0.2s ease; }
+.article-prose img.zoomable:hover { opacity: 0.92; }
+.article-prose img.zoomable:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+
+.article-prose figure {
+  margin: 2.5em 0;
+  text-align: center;
+}
+.article-prose figure img { border: 2px solid #1a1c1c; }
+.article-prose figcaption {
+  margin-top: 0.75rem;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #444;
+  text-align: left;
+}
+.article-prose figure.full {
+  width: 100vw;
+  max-width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+.article-prose figure.align-left,
+.article-prose figure.align-right {
+  max-width: 45%;
+  margin-top: 0.5em;
+  margin-bottom: 1.5em;
+}
+.article-prose figure.align-left { float: left; margin-right: 1.75rem; text-align: left; }
+.article-prose figure.align-right { float: right; margin-left: 1.75rem; text-align: left; }
+
+.article-prose .gallery,
+.article-prose figure.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 1rem;
+  margin: 2.5em 0;
+  text-align: left;
+}
+.article-prose .gallery figure { margin: 0; }
+.article-prose .gallery img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+
+.article-prose picture { display: block; }
+
+/* Tables */
+.article-prose .table-wrap {
+  overflow-x: auto;
+  margin: 2em 0;
+  border: 2px solid #1a1c1c;
+  -webkit-overflow-scrolling: touch;
+}
+.article-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  min-width: max-content;
+}
+.article-prose caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.article-prose th,
+.article-prose td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid #d6d6d6;
+  text-align: left;
+  vertical-align: top;
+}
+.article-prose thead th,
+.article-prose tfoot th,
+.article-prose th[scope="col"] {
+  background: #1a1c1c;
+  color: #fff;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.article-prose tbody tr:nth-child(even) td { background: #f5f5f5; }
+
+/* Embedded media: keep aspect ratio and stay inside the column */
+.article-prose .embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 2em 0;
+  background: #000;
+}
+.article-prose .embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.article-prose video,
+.article-prose audio { display: block; width: 100%; max-width: 100%; margin: 2em 0; }
+.article-prose video { height: auto; }
+
+.article-prose .callout {
+  border: 2px solid #1a1c1c;
+  background: #ffd700;
+  padding: 1rem 1.25rem;
+  margin: 2em 0;
+}
+
+@media (max-width: 640px) {
+  .article-prose { font-size: 1rem; line-height: 1.7; }
+  .article-prose figure.align-left,
+  .article-prose figure.align-right {
+    float: none;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .article-prose blockquote { font-size: 1.1rem; padding: 1rem 1.1rem; }
+}
+
+/* Lightbox open state: keep the overlay above the page */
+@media (prefers-reduced-motion: reduce) {
+  .article-prose img.zoomable { transition: none; }
+}

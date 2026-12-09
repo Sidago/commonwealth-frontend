@@ -1,5 +1,6 @@
 import type { Artwork, Artist } from '@/types'
 import { strapiGet, mapMedia, mediaUrl, S5Media, S5Seo, mapSeo } from './client'
+import { richField } from '@/lib/article'
 
 // ── Raw Strapi 5 shapes ───────────────────────────────────────────────────────
 
@@ -25,18 +26,58 @@ export interface S5Artwork {
   condition?: string
   signature?: boolean
   series?: string
-  collectionStatus: 'available' | 'donated' | 'sold'
+  collectionStatus: 'available' | 'donated' | 'sold' | 'private-collection'
   placementOrg?: string
   provenance?: string
   description?: string
   images?: S5Media[]
   seo?: S5Seo | null
+
+  // Ticket 2 fields (only returned when the Strapi schema has them).
+  mediumCategory?: string
+  paint?: string
+  support?: string
+  heightCm?: number | string | null
+  widthCm?: number | string | null
+  depthCm?: number | string | null
+  framedHeightCm?: number | string | null
+  framedWidthCm?: number | string | null
+  isFramed?: boolean
+  editionInfo?: string
+  signatureInscription?: string
+  donationRecipient?: string
+  donationYear?: string
+  provenanceSummary?: string | null
+  provenanceEntries?: { line: string }[] | null
+  primaryImage?: S5Media | null
+  additionalImages?: { image?: S5Media | null; viewLabel?: string; caption?: string }[] | null
+  exhibitions?: { year: string; title: string; location?: string }[] | null
+  literature?: { citation: string }[] | null
+  featured?: boolean
+}
+
+function toNum(v: unknown): number | undefined {
+  const n = typeof v === 'string' ? parseFloat(v) : typeof v === 'number' ? v : NaN
+  return Number.isFinite(n) ? n : undefined
 }
 
 // ── Mapper ────────────────────────────────────────────────────────────────────
 
 export function mapArtwork(item: S5Artwork): Artwork {
   const firstImage = item.images?.[0]
+
+  // Gallery: primary (front) image first, then the additional views.
+  const primary = mapMedia(item.primaryImage)
+  const extras = (item.additionalImages ?? []).flatMap((e) => {
+    const media = mapMedia(e.image)
+    return media ? [{ media, label: e.viewLabel, caption: e.caption || undefined }] : []
+  })
+  const gallery =
+    primary || extras.length
+      ? [...(primary ? [{ media: primary, label: 'Front' }] : []), ...extras]
+      : undefined
+  const legacyImages = item.images?.map((m) => mapMedia(m)!).filter(Boolean)
+
   return {
     id: String(item.id),
     documentId: item.documentId,
@@ -57,12 +98,34 @@ export function mapArtwork(item: S5Artwork): Artwork {
     collectionStatus: item.collectionStatus ?? 'available',
     placementOrg: item.placementOrg,
     provenance: item.provenance,
-    description: item.description,
-    imageUrl: firstImage
-      ? mediaUrl(firstImage.url)
-      : `https://picsum.photos/seed/art${String(item.id).padStart(3, '0')}/400/533`,
-    images: item.images?.map((m) => mapMedia(m)!).filter(Boolean),
+    description: richField(item.description),
+    imageUrl: primary?.url
+      ? primary.url
+      : firstImage
+        ? mediaUrl(firstImage.url)
+        : `https://picsum.photos/seed/art${String(item.id).padStart(3, '0')}/400/533`,
+    images: gallery ? gallery.map((g) => g.media) : legacyImages,
     seo: mapSeo(item.seo),
+
+    mediumCategory: item.mediumCategory,
+    paint: item.paint,
+    support: item.support,
+    widthCm: toNum(item.widthCm),
+    heightCm: toNum(item.heightCm),
+    depthCm: toNum(item.depthCm),
+    framedWidthCm: toNum(item.framedWidthCm),
+    framedHeightCm: toNum(item.framedHeightCm),
+    isFramed: item.isFramed,
+    editionInfo: item.editionInfo,
+    signatureInscription: item.signatureInscription,
+    donationRecipient: item.donationRecipient,
+    donationYear: item.donationYear,
+    provenanceSummary: item.provenanceSummary ? richField(item.provenanceSummary) : undefined,
+    provenanceEntries: item.provenanceEntries?.map((p) => p.line).filter(Boolean),
+    gallery,
+    exhibitions: item.exhibitions?.filter((e) => e.title),
+    literature: item.literature?.map((l) => l.citation).filter(Boolean),
+    featured: item.featured,
   }
 }
 
@@ -72,7 +135,12 @@ const ARTWORK_POPULATE =
   '?populate[images][fields][0]=url&populate[images][fields][1]=alternativeText' +
   '&populate[images][fields][2]=width&populate[images][fields][3]=height' +
   '&populate[artist][fields][0]=name&populate[artist][fields][1]=slug' +
-  '&populate[seo][populate]=metaImage'
+  '&populate[seo][populate]=metaImage' +
+  '&populate[primaryImage]=true' +
+  '&populate[additionalImages][populate][image]=true' +
+  '&populate[provenanceEntries]=true' +
+  '&populate[exhibitions]=true' +
+  '&populate[literature]=true'
 
 // ── API ───────────────────────────────────────────────────────────────────────
 
