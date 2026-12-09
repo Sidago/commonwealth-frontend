@@ -3,6 +3,7 @@ import { Artwork } from '@/types'
 
 const statusConfig = {
   available: { label: 'Available · Private Collection', color: '#C9A55A' },
+  'private-collection': { label: 'Available · Private Collection', color: '#C9A55A' },
   donated: { label: 'Donated', color: '#4B9B78' },
   sold: { label: 'Sold', color: '#5C5855' },
 }

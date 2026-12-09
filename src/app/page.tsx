@@ -1,33 +1,44 @@
 import type { Metadata } from 'next'
 import HomePageClient from '@/components/sections/HomePageClient'
-import { getArtworks, getPartners, getHomePage, deriveFilterOptions } from '@/lib/api/api'
+import { getArtworks, getPartners, getHomePage, getGlobal, deriveFilterOptions } from '@/lib/api/api'
+import { DEFAULT_DESCRIPTION, SITE_NAME, organizationSchema, websiteSchema } from '@/lib/seo'
+import JsonLd from '@/components/seo/JsonLd'
+
+const HOME_TITLE = 'Eagle Commonwealth — Fine Art Donated to Schools and Nonprofits'
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getHomePage()
   const seo = page.seo
-  if (!seo) return {}
+  const description = seo?.metaDescription || DEFAULT_DESCRIPTION
   return {
-    title: seo.metaTitle,
-    description: seo.metaDescription,
-    ...(seo.metaKeywords && { keywords: seo.metaKeywords }),
-    ...(seo.canonicalURL && { alternates: { canonical: seo.canonicalURL } }),
+    title: { absolute: HOME_TITLE },
+    description,
+    ...(seo?.metaKeywords && { keywords: seo.metaKeywords }),
+    alternates: { canonical: '/' },
     openGraph: {
-      title: seo.metaTitle,
-      description: seo.metaDescription,
-      ...(seo.metaImage && { images: [{ url: seo.metaImage.url }] }),
+      title: HOME_TITLE,
+      description,
+      url: '/',
+      siteName: SITE_NAME,
+      type: 'website',
+      ...(seo?.metaImage && { images: [{ url: seo.metaImage.url, width: 1200 }] }),
     },
+    twitter: { card: 'summary_large_image', title: HOME_TITLE, description },
   }
 }
 
 export default async function Home() {
-  const [artworks, partners, page] = await Promise.all([
+  const [artworks, partners, page, global] = await Promise.all([
     getArtworks(),
     getPartners(),
     getHomePage(),
+    getGlobal(),
   ])
   const { mediums, types, artists } = deriveFilterOptions(artworks)
 
   return (
+    <>
+    <JsonLd data={[organizationSchema(global.logo?.url), websiteSchema()]} />
     <HomePageClient
       artworks={artworks}
       mediums={mediums}
@@ -37,5 +48,6 @@ export default async function Home() {
       heroTitle={page.heroTitle}
       heroSubtitle={page.heroSubtitle}
     />
+    </>
   )
 }

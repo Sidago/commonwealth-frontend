@@ -23,6 +23,19 @@ export interface ArtistRef {
   slug?: string
 }
 
+/** One picture in the artwork gallery, with its view label (Front, Reverse, Detail...). */
+export interface GalleryItem {
+  media: StrapiMedia
+  label?: string
+  caption?: string
+}
+
+export interface ArtworkExhibition {
+  year: string
+  title: string
+  location?: string
+}
+
 export interface Artwork {
   id: string
   documentId?: string
@@ -38,13 +51,34 @@ export interface Artwork {
   condition?: string
   signature?: boolean
   series?: string
-  collectionStatus: 'available' | 'donated' | 'sold'
+  collectionStatus: 'available' | 'donated' | 'sold' | 'private-collection'
   placementOrg?: string
   provenance?: string
   description?: string
   imageUrl: string
   images?: StrapiMedia[]
   seo?: Seo | null
+
+  // Ticket 2 fields. Optional: they are only present once the Strapi schema has them.
+  mediumCategory?: string
+  paint?: string
+  support?: string
+  widthCm?: number
+  heightCm?: number
+  depthCm?: number
+  framedWidthCm?: number
+  framedHeightCm?: number
+  isFramed?: boolean
+  editionInfo?: string
+  signatureInscription?: string
+  donationRecipient?: string
+  donationYear?: string
+  provenanceSummary?: string
+  provenanceEntries?: string[]
+  gallery?: GalleryItem[]
+  exhibitions?: ArtworkExhibition[]
+  literature?: string[]
+  featured?: boolean
 }
 
 export interface Exhibition {
@@ -59,6 +93,52 @@ export interface MuseumRep {
   museum: string
 }
 
+export interface ArtistEducation {
+  institution: string
+  degree?: string
+  year?: string
+}
+
+export interface MuseumCollection {
+  institution: string
+  city?: string
+}
+
+export interface SelectedExhibition {
+  title: string
+  venue?: string
+  city?: string
+  year: string
+  type?: 'Solo' | 'Group'
+}
+
+export interface ArtistRepresentation {
+  gallery: string
+  city?: string
+  url?: string
+}
+
+export interface ArtistPublication {
+  title: string
+  publisher?: string
+  year?: string
+  type?: 'Book' | 'Essay' | 'Criticism'
+}
+
+export interface ExternalLink {
+  label: string
+  url: string
+}
+
+/** The artwork used as the hero image when an artist has no portrait. */
+export interface HeroArtwork {
+  slug: string
+  title: string
+  year?: number
+  imageUrl: string
+  alt: string
+}
+
 export interface Artist {
   id: string
   documentId?: string
@@ -71,6 +151,22 @@ export interface Artist {
   exhibitions?: Exhibition[]
   museumReps?: MuseumRep[]
   artworks?: Artwork[]
+  seo?: Seo | null
+
+  // Ticket 3 fields. Optional: only present once the Strapi schema has them.
+  birthYear?: string
+  deathYear?: string
+  birthPlace?: string
+  basedIn?: string
+  shortBio?: string
+  artworkCount?: number
+  heroArtwork?: HeroArtwork | null
+  education?: ArtistEducation[]
+  museumCollections?: MuseumCollection[]
+  selectedExhibitions?: SelectedExhibition[]
+  representation?: ArtistRepresentation[]
+  publications?: ArtistPublication[]
+  externalLinks?: ExternalLink[]
 }
 
 export interface FilterState {
