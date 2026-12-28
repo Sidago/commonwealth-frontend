@@ -41,7 +41,7 @@ const EXPLORE_LINKS = [
   { label: "Browse the full collection", href: "/" },
   { label: "Read about our charities", href: "/charities" },
   { label: "Learn about Commonwealth", href: "/about" },
-  { label: "Our lattest news", href: "/news" },
+  { label: "Our latest news", href: "/news" },
 ];
 
 const EMPTY_FILTERS: FilterState = {
