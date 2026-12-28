@@ -146,7 +146,9 @@ const DETAIL_POPULATE =
   "&populate[externalLinks]=true";
 
 const ARTIST_ARTWORKS_POPULATE =
-  "?populate[images][fields][0]=url&populate[images][fields][1]=alternativeText" +
+  "?populate[primaryImage][fields][0]=url&populate[primaryImage][fields][1]=alternativeText" +
+  "&populate[primaryImage][fields][2]=width&populate[primaryImage][fields][3]=height" +
+  "&populate[images][fields][0]=url&populate[images][fields][1]=alternativeText" +
   "&fields[0]=title&fields[1]=slug&fields[2]=collectionStatus&fields[3]=year" +
   "&fields[4]=medium&fields[5]=type&fields[6]=placementOrg";
 
