@@ -355,7 +355,7 @@ export default function ArtworkDetailClient({ artwork, artist }: Props) {
                 {artwork.year && <Detail label="Date" value={String(artwork.year)} />}
                 {artwork.medium && <Detail label="Medium" value={artwork.medium} />}
                 {sizeText && <Detail label="Size" value={sizeText} />}
-                {framedSizeText && <Detail label="Framed Size" value={framedSizeText} />}
+                {framedSizeText && artwork.mediumCategory !== 'Sculpture' && <Detail label="Framed Size" value={framedSizeText} />}
                 {artwork.rarity && <Detail label="Rarity" value={capitalize(artwork.rarity)} />}
                 {artwork.rarity === 'limited-edition' && artwork.editionInfo && (
                   <Detail label="Edition" value={artwork.editionInfo} />
