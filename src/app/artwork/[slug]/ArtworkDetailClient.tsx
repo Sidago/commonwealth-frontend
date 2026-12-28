@@ -123,7 +123,8 @@ export default function ArtworkDetailClient({ artwork, artist }: Props) {
   const badgeLabel =
     isDonated && artwork.placementOrg ? `Donated — ${artwork.placementOrg}` : badge.label
 
-  const sizeText = dimensions(artwork.widthCm, artwork.heightCm, artwork.depthCm) ?? artwork.size
+  // Prefer the catalogued size text (height × width order per the ticket); fall back to computing it.
+  const sizeText = artwork.size || dimensions(artwork.widthCm, artwork.heightCm, artwork.depthCm)
   const framedSizeText = isFramed
     ? dimensions(artwork.framedWidthCm, artwork.framedHeightCm) ?? artwork.framedSize
     : 'Unframed'
