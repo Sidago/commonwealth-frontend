@@ -1,0 +1,85 @@
+name: Frontend CI/CD (prod)
+
+on:
+  push:
+    branches: [prod]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-frontend-prod
+  cancel-in-progress: false
+
+env:
+  SERVER_HOST: ${{ secrets.DEPLOY_HOST }}
+  SERVER_USER: ${{ secrets.DEPLOY_USER }}
+  STRAPI_PUBLIC_URL: http://75.119.135.164:6201
+  SITE_URL: http://75.119.135.164:6200
+
+jobs:
+  ci:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Production build
+        env:
+          NEXT_PUBLIC_STRAPI_URL: ${{ env.STRAPI_PUBLIC_URL }}
+          NEXT_PUBLIC_SITE_URL: ${{ env.SITE_URL }}
+        run: pnpm build
+
+  deploy:
+    name: Deploy to server
+    needs: ci
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Copy source to server (server .env is kept)
+        run: |
+          tar --exclude=.git --exclude=.env --exclude=node_modules --exclude=.next \
+            -czf - . | ssh "$SERVER_USER@$SERVER_HOST" \
+            'mkdir -p /root/commonwealth-frontend && tar -xzf - -C /root/commonwealth-frontend && rm -f /root/commonwealth-frontend/init'
+
+      - name: Rebuild and restart frontend container
+        run: |
+          ssh "$SERVER_USER@$SERVER_HOST" bash -s <<'REMOTE'
+          set -eu
+          cd /root/commonwealth-frontend
+          export NEXT_PUBLIC_STRAPI_URL="$(grep '^NEXT_PUBLIC_STRAPI_URL=' .env | cut -d= -f2-)"
+          docker compose build frontend
+          docker compose up -d --no-deps frontend
+          REMOTE
+
+      - name: Health check
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL/" || true)
+            if [ "$code" = "200" ]; then echo "frontend OK ($code)"; exit 0; fi
+            sleep 5
+          done
+          echo "frontend health check failed (last code: $code)"; exit 1
