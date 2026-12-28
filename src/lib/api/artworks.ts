@@ -165,6 +165,7 @@ export async function getDonatedArtworks(): Promise<Artwork[]> {
     const data = await strapiGet<S5Artwork[]>(
       'artworks' +
         '?populate[images][fields][0]=url&populate[images][fields][1]=alternativeText' +
+        '&populate[primaryImage][fields][0]=url&populate[primaryImage][fields][1]=alternativeText' +
         '&populate[artist][fields][0]=name' +
         '&filters[collectionStatus][$eq]=donated' +
         '&pagination[pageSize]=50' +
