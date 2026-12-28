@@ -386,12 +386,7 @@ export default function ArtworkDetailClient({ artwork, artist }: Props) {
                   {requestButton}
                 </div>
               )}
-              {isPrivate && (
-                <div className="flex flex-col sm:flex-row gap-3">
-                  {requestButton}
-                  {viewAvailableLink}
-                </div>
-              )}
+              {isPrivate && <div>{viewAvailableLink}</div>}
               {(isDonated || isSold) && <div>{viewAvailableLink}</div>}
             </div>
           </div>
