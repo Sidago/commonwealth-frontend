@@ -395,64 +395,75 @@ export default function ArtworkDetailClient({ artwork, artist }: Props) {
             </div>
           </div>
 
+          {/* ── Two columns on desktop: text left, exhibitions and literature right ── */}
+          <div className="mt-20 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] gap-x-16 items-start">
+          <div className="min-w-0">
           {/* ── About this piece (section 8) ── */}
-          {artwork.description && (
-            <section className="mt-20">
-              <Separator className="mb-10" />
-              <div className="max-w-2xl">
-                <SectionHeading>
-                  About {artwork.title} by {artwork.artist.name}
-                </SectionHeading>
-                {looksLikeHtml(artwork.description) ? (
-                  // Richtext from the CMS, already sanitized on the server.
-                  <div className="article-prose text-black/85 text-[15px]" dangerouslySetInnerHTML={{ __html: artwork.description }} />
-                ) : (
-                  <p className="text-black/85 leading-[1.8] text-[15px] whitespace-pre-line">
-                    {artwork.description}
-                  </p>
-                )}
-              </div>
-            </section>
-          )}
+          <section className="mt-16 first:mt-0">
+            <Separator className="mb-10" />
+            <div className="max-w-2xl">
+              <SectionHeading>
+                About {artwork.title} by {artwork.artist.name}
+              </SectionHeading>
+              {!artwork.description ? (
+                <p className="text-black/60 leading-[1.8] text-[15px]">No description has been added yet.</p>
+              ) : looksLikeHtml(artwork.description) ? (
+                // Richtext from the CMS, already sanitized on the server.
+                <div className="article-prose text-justify text-black/85 text-[15px]" dangerouslySetInnerHTML={{ __html: artwork.description }} />
+              ) : (
+                <p className="text-justify text-black/85 leading-[1.8] text-[15px] whitespace-pre-line">
+                  {artwork.description}
+                </p>
+              )}
+            </div>
+          </section>
 
           {/* ── Provenance (section 9) ── */}
-          {showProvenance && (
-            <section className="mt-16">
-              <Separator className="mb-10" />
-              <div className="max-w-2xl">
-                <SectionHeading>Provenance of {artwork.title}</SectionHeading>
-                {artwork.provenanceSummary && (
-                  looksLikeHtml(artwork.provenanceSummary) ? (
-                    <div className="article-prose text-black/85 text-[15px]" dangerouslySetInnerHTML={{ __html: artwork.provenanceSummary }} />
-                  ) : (
-                    <p className="text-black/85 leading-[1.8] text-[15px]">{artwork.provenanceSummary}</p>
-                  )
-                )}
-                {!artwork.provenanceSummary && artwork.provenance && (
-                  <p className="text-black/85 leading-[1.8] text-[15px] whitespace-pre-line">
-                    {artwork.provenance}
-                  </p>
-                )}
-                {artwork.provenanceEntries && artwork.provenanceEntries.length > 0 && (
-                  <ol className="mt-5 list-decimal pl-5 flex flex-col gap-2 text-black/85 text-[15px] leading-[1.6]">
-                    {artwork.provenanceEntries.map((line, i) => (
-                      <li key={`${i}-${line}`}>{line}</li>
-                    ))}
-                  </ol>
-                )}
-                {donationLine && (
-                  <p className="mt-5 text-black/85 leading-[1.8] text-[15px]">{donationLine}</p>
-                )}
-              </div>
-            </section>
-          )}
+          <section className="mt-16 first:mt-0">
+            <Separator className="mb-10" />
+            <div className="max-w-2xl">
+              <SectionHeading>Provenance of {artwork.title}</SectionHeading>
+              {!showProvenance ? (
+                <p className="text-black/60 leading-[1.8] text-[15px]">No provenance has been recorded yet.</p>
+              ) : (
+                <>
+                  {artwork.provenanceSummary && (
+                    looksLikeHtml(artwork.provenanceSummary) ? (
+                      <div className="article-prose text-justify text-black/85 text-[15px]" dangerouslySetInnerHTML={{ __html: artwork.provenanceSummary }} />
+                    ) : (
+                      <p className="text-justify text-black/85 leading-[1.8] text-[15px]">{artwork.provenanceSummary}</p>
+                    )
+                  )}
+                  {!artwork.provenanceSummary && artwork.provenance && (
+                    <p className="text-justify text-black/85 leading-[1.8] text-[15px] whitespace-pre-line">
+                      {artwork.provenance}
+                    </p>
+                  )}
+                  {artwork.provenanceEntries && artwork.provenanceEntries.length > 0 && (
+                    <ol className="mt-5 list-decimal pl-5 flex flex-col gap-2 text-black/85 text-[15px] leading-[1.6]">
+                      {artwork.provenanceEntries.map((line, i) => (
+                        <li key={`${i}-${line}`}>{line}</li>
+                      ))}
+                    </ol>
+                  )}
+                  {donationLine && (
+                    <p className="mt-5 text-justify text-black/85 leading-[1.8] text-[15px]">{donationLine}</p>
+                  )}
+                </>
+              )}
+            </div>
+          </section>
 
+
+          </div>
+
+          <aside className="min-w-0 lg:sticky lg:top-28">
           {/* ── Exhibitions (section 10) ── */}
-          {artwork.exhibitions && artwork.exhibitions.length > 0 && (
-            <section className="mt-16">
-              <Separator className="mb-10" />
-              <div className="max-w-2xl">
-                <SectionHeading>Exhibitions</SectionHeading>
+          <section className="mt-16 first:mt-0">
+            <Separator className="mb-10" />
+            <div className="max-w-2xl">
+              <SectionHeading>Exhibitions</SectionHeading>
+              {artwork.exhibitions && artwork.exhibitions.length > 0 ? (
                 <ul className="flex flex-col gap-3 list-none p-0 m-0 text-[15px] text-black/85">
                   {artwork.exhibitions.map((e, i) => (
                     <li key={`${i}-${e.title}`}>
@@ -460,30 +471,41 @@ export default function ArtworkDetailClient({ artwork, artist }: Props) {
                     </li>
                   ))}
                 </ul>
-              </div>
-            </section>
-          )}
+              ) : (
+                <p className="text-black/60 leading-[1.8] text-[15px]">No exhibitions have been recorded yet.</p>
+              )}
+            </div>
+          </section>
 
           {/* ── Literature (section 10) ── */}
-          {artwork.literature && artwork.literature.length > 0 && (
-            <section className="mt-16">
-              <Separator className="mb-10" />
-              <div className="max-w-2xl">
-                <SectionHeading>Literature</SectionHeading>
+          <section className="mt-16 first:mt-0">
+            <Separator className="mb-10" />
+            <div className="max-w-2xl">
+              <SectionHeading>Literature</SectionHeading>
+              {artwork.literature && artwork.literature.length > 0 ? (
                 <ul className="flex flex-col gap-3 list-none p-0 m-0 text-[15px] text-black/85">
                   {artwork.literature.map((c, i) => (
                     <li key={`${i}-${c.slice(0, 20)}`}>{c}</li>
                   ))}
                 </ul>
-              </div>
-            </section>
-          )}
+              ) : (
+                <p className="text-black/60 leading-[1.8] text-[15px]">No literature has been recorded yet.</p>
+              )}
+            </div>
+          </section>
+
+          </aside>
+          </div>
 
           {/* ── About the artist (section 11) ── */}
           {artist && (
             <section className="mt-16">
               <Separator className="mb-10" />
-              <div className="max-w-3xl grid grid-cols-1 md:grid-cols-[160px_1fr] gap-8 items-start">
+              <div
+                className={`max-w-5xl grid grid-cols-1 gap-8 items-start ${
+                  artist.portrait?.url ? "md:grid-cols-[160px_1fr]" : ""
+                }`}
+              >
                 {artist.portrait?.url && (
                   <Image
                     src={artist.portrait.url}
@@ -502,7 +524,7 @@ export default function ArtworkDetailClient({ artwork, artist }: Props) {
                     </p>
                   )}
                   {artist.bio && (
-                    <p className="text-black/85 leading-[1.8] text-[15px]">
+                    <p className="text-justify text-black/85 leading-[1.8] text-[15px]">
                       {trimDescription(plainText(artist.bio), 320)}
                     </p>
                   )}
