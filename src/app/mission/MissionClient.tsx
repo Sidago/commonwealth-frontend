@@ -135,7 +135,7 @@ export default function MissionClient({ page }: Props) {
                 {/* Card label */}
                 <div className="flex items-center gap-3">
                   <div className="w-6 h-px bg-black/20" />
-                  <p className="text-[7.5px] font-black uppercase tracking-[0.28em] text-black/40 text-center leading-snug">
+                  <p className="text-[7.5px] font-black uppercase tracking-[0.28em] text-black/70 text-center leading-snug">
                     {heroCardLines.map((line, i) => (
                       <span key={i}>
                         {line}
@@ -149,11 +149,11 @@ export default function MissionClient({ page }: Props) {
                 <div className="grid grid-cols-2 gap-3 w-full border-t border-black/10 pt-5">
                   <div className="text-center">
                     <p className="text-[1.4rem] font-black text-black leading-none">{worksCount}</p>
-                    <p className="text-[7px] font-black uppercase tracking-[0.18em] text-black/40 mt-1">Works</p>
+                    <p className="text-[7px] font-black uppercase tracking-[0.18em] text-black/70 mt-1">Works</p>
                   </div>
                   <div className="text-center border-l border-black/10">
                     <p className="text-[1.4rem] font-black text-black leading-none">{placementsCount}</p>
-                    <p className="text-[7px] font-black uppercase tracking-[0.18em] text-black/40 mt-1">Placements</p>
+                    <p className="text-[7px] font-black uppercase tracking-[0.18em] text-black/70 mt-1">Placements</p>
                   </div>
                 </div>
               </div>
@@ -430,7 +430,7 @@ function MuseumIcon() {
       strokeWidth="1.25"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="text-black/40"
+      className="text-black/70"
     >
       <path d="M3 22h18" />
       <path d="M6 18V9" />

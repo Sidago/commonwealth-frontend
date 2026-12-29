@@ -56,7 +56,7 @@ export default function AboutClient({ page }: Props) {
       {/* ── Hero ── */}
       <section className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-end py-14 md:py-28 border-b-2 border-black">
         <div className="md:col-span-8 flex flex-col gap-4 md:gap-6">
-          <p className="text-[10px] font-black uppercase tracking-[0.45em] text-black/40">
+          <p className="text-[10px] font-black uppercase tracking-[0.45em] text-black/70">
             The Collection · About
           </p>
           <h1 className="text-[2rem] sm:text-[2.6rem] md:text-[5rem] font-black uppercase leading-none tracking-tight text-black">

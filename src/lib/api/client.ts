@@ -46,7 +46,7 @@ export interface S5Seo {
 
 export async function checkStrapiHealth(): Promise<void> {
   try {
-    const res = await fetch(`${STRAPI}/_health`, { cache: "no-store" });
+    const res = await fetch(`${STRAPI}/_health`, { next: { revalidate: 300 } });
     if (res.status === 204) {
       console.log(`[Strapi] ✓ API reachable at ${STRAPI}`);
     } else {
