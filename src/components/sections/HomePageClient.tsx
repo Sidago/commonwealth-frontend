@@ -253,7 +253,7 @@ export default function HomePageClient({
 
               {/* Medium filter */}
               <div className="flex flex-col gap-1">
-                <span className="text-[9px] font-black uppercase tracking-[0.32em] text-black/40">
+                <span className="text-[9px] font-black uppercase tracking-[0.32em] text-black/70">
                   Medium
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -275,7 +275,7 @@ export default function HomePageClient({
 
               {/* Status filter */}
               <div className="flex flex-col gap-1">
-                <span className="text-[9px] font-black uppercase tracking-[0.32em] text-black/40">
+                <span className="text-[9px] font-black uppercase tracking-[0.32em] text-black/70">
                   Status
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -371,7 +371,8 @@ export default function HomePageClient({
                     src={artwork.imageUrl}
                     className="object-cover mix-blend-multiply opacity-80 transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 700px) 100vw, 280px"
-                    loading="lazy"
+                    priority={i === 0}
+                    loading={i === 0 ? undefined : "lazy"}
                   />
                   <div className="absolute inset-0 card-gradient" />
                   <div className="absolute inset-0 p-8 flex flex-col justify-end text-white">
@@ -380,9 +381,9 @@ export default function HomePageClient({
                       style={{ color: status.color }}>
                       {status.label}
                     </p>
-                    <h3 className="text-3xl font-bold mb-2 leading-tight">
+                    <h2 className="text-3xl font-bold mb-2 leading-tight">
                       {artwork.title}
-                    </h3>
+                    </h2>
                     <p className="text-xs mb-0.5 opacity-100 uppercase tracking-widest font-semibold">
                       {artwork.artist.name}
                     </p>

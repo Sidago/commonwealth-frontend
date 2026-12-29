@@ -8,6 +8,12 @@
     "start": "next start -p 6200",
     "lint": "eslint"
   },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 115",
+    "safari >= 16.4"
+  ],
   "dependencies": {
     "next": "^16.5.1",
     "react": "19.2.4",

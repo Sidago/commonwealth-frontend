@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
+import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
+
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-ibm-plex-sans",
+  display: "swap",
+});
 import Navigation from "@/components/common/Nav";
 import SearchModal from "@/components/search/SearchModal";
 import TopLoader from "@/components/common/TopLoader";
@@ -42,7 +51,7 @@ export default async function RootLayout({
   await checkStrapiHealth();
   const global = await getGlobal();
   return (
-    <html lang="en">
+    <html lang="en" className={ibmPlexSans.variable}>
       <body
         suppressHydrationWarning
         className="min-h-screen flex flex-col text-black font-sans selection:bg-black selection:text-[#FFD200]"

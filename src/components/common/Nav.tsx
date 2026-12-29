@@ -130,10 +130,9 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
       {/* ── Corner logo — fixed, independent of the nav bar ── */}
       <Link
         href="/"
-        aria-label="Eagle Commonwealth — Home"
         className="flex md:flex fixed top-5 right-5 z-51 flex-col justify-center bg-black text-white pe-2 py-2 w-20 md:w-22 h-18 md:h-20 select-none text-right overflow-hidden"
         style={{
-          fontFamily: '"IBM Plex Sans", sans-serif',
+          fontFamily: 'var(--font-ibm-plex-sans), sans-serif',
           transform: hidden ? "translateY(-150%)" : "translateY(0)",
           transition:
             "transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease",
@@ -150,7 +149,7 @@ export default function Nav({ navLinks }: { navLinks?: NavigationLink[] }) {
         <span className="font-black uppercase leading-none text-[0.5rem] md:text-[0.55rem] tracking-tight mt-1">
           Commonwealth
         </span>
-        <span className="mt-1.25 text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-white/40">
+        <span className="mt-1.25 text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-white/75">
           Gallery
         </span>
       </Link>
